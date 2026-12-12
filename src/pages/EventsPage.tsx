@@ -41,7 +41,7 @@ export const EventsPage: React.FC<EventsPageProps> = ({
   return (
     <div className="pb-10">
       {/* Subpage Banner */}
-      <section className="relative h-56 sm:h-64 flex items-center overflow-hidden bg-[#06182c]">
+      <section className="relative h-56 sm:h-64 flex items-center overflow-hidden bg-[#021428] border-b border-cyan-400/25">
         <SafeImage
           src={IMAGES.campEvent}
           alt={isAr ? 'فعاليات نادي إرث' : 'Erth Club Events'}
@@ -50,8 +50,8 @@ export const EventsPage: React.FC<EventsPageProps> = ({
         <div
           className={`absolute inset-0 ${
             isAr
-              ? 'bg-gradient-to-l from-[#041324]/95 via-[#06182c]/75 to-[#06182c]/45'
-              : 'bg-gradient-to-r from-[#041324]/95 via-[#06182c]/75 to-[#06182c]/45'
+              ? 'bg-gradient-to-l from-[#021428]/95 via-[#041d38]/75 to-[#041d38]/45'
+              : 'bg-gradient-to-r from-[#021428]/95 via-[#041d38]/75 to-[#041d38]/45'
           }`}
         />
 
@@ -70,7 +70,7 @@ export const EventsPage: React.FC<EventsPageProps> = ({
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-xl bg-[#f97316]/15 border border-[#f97316]/40 text-[#f97316] flex items-center justify-center">
+            <div className="w-11 h-11 rounded-xl bg-[#223042]/90 border border-sky-300/25 text-[#f97316] flex items-center justify-center">
               <Calendar className="w-6 h-6" />
             </div>
             <div>
@@ -105,10 +105,10 @@ export const EventsPage: React.FC<EventsPageProps> = ({
             return (
               <article
                 key={evt.id}
-                className="rounded-2xl border border-white/50 dark:border-white/15 bg-white/75 dark:bg-[#08223f]/50 backdrop-blur-2xl shadow-[0_12px_36px_rgba(2,12,27,0.3)] overflow-hidden flex flex-col justify-between"
+                className="rounded-2xl border border-slate-200/80 dark:border-cyan-400/35 bg-white/85 dark:bg-gradient-to-b dark:from-[#073058]/92 dark:via-[#052342]/94 dark:to-[#031931]/96 backdrop-blur-2xl shadow-[0_12px_36px_rgba(2,10,24,0.28)] dark:shadow-[0_18px_48px_rgba(2,10,24,0.55),inset_0_1px_0_rgba(56,189,248,0.22)] overflow-hidden flex flex-col justify-between"
               >
                 <div>
-                  <div className="relative h-52 bg-[#06182c]">
+                  <div className="relative h-52 bg-[#021428]">
                     <SafeImage
                       src={evt.image}
                       alt={isAr ? evt.title.ar : evt.title.en}
@@ -139,7 +139,7 @@ export const EventsPage: React.FC<EventsPageProps> = ({
                       {isAr ? evt.description.ar : evt.description.en}
                     </p>
 
-                    <div className="pt-2 space-y-2 text-xs text-slate-500 dark:text-slate-400">
+                    <div className="pt-2 space-y-2 text-xs text-slate-500 dark:text-[#9cb8d4]">
                       <div className="flex items-center gap-2">
                         <MapPin className="w-4 h-4 text-[#f97316] shrink-0" />
                         <span>{isAr ? evt.location.ar : evt.location.en}</span>
@@ -165,10 +165,10 @@ export const EventsPage: React.FC<EventsPageProps> = ({
                     type="button"
                     disabled={isRegistered}
                     onClick={() => handleRegister(evt)}
-                    className={`w-full py-3 rounded-xl font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer ${
+                    className={`w-full py-3 rounded-xl font-bold text-sm inline-flex items-center justify-center gap-2 transition-all cursor-pointer ${
                       isRegistered
                         ? 'bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/40 cursor-default'
-                        : 'bg-[#f97316] hover:bg-[#ea580c] text-white'
+                        : 'bg-[#f97316] hover:bg-[#ff7f24] text-white shadow-[0_6px_24px_rgba(249,115,22,0.45)]'
                     }`}
                   >
                     <span>

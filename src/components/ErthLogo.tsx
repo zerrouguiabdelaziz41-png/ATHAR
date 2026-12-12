@@ -17,7 +17,7 @@ export const ErthLogo: React.FC<ErthLogoProps> = ({ size = 'md', className = '' 
   if (size === 'xl') {
     return (
       <div
-        className={`relative overflow-hidden ${sizeClasses} rounded-2xl bg-gradient-to-b from-[#0c2747] to-[#061528] p-4 border border-[#f97316]/40 shadow-xl flex items-center justify-center ${className}`}
+        className={`relative overflow-hidden ${sizeClasses} rounded-2xl bg-gradient-to-b from-[#073058]/95 via-[#052342]/96 to-[#031931]/98 p-4 border border-cyan-400/35 shadow-[0_18px_48px_rgba(2,10,24,0.55),inset_0_1px_0_rgba(56,189,248,0.22)] flex items-center justify-center ${className}`}
       >
         <img
           src={ERTH_LOGO_PATH}

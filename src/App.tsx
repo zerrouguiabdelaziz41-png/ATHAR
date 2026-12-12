@@ -59,10 +59,11 @@ export default function App() {
   const [selectedActivityCategory, setSelectedActivityCategory] = useState<
     ActivityCategoryId | 'all'
   >('all');
+  const [activityNavVersion, setActivityNavVersion] = useState(0);
   const [selectedNewsId, setSelectedNewsId] = useState<string>(INITIAL_NEWS[0].id);
 
   const [activities, setActivities] = useState<ClubActivity[]>(() =>
-    loadStored<ClubActivity[]>('erth_activities', INITIAL_ACTIVITIES)
+    loadStored<ClubActivity[]>('erth_activities_v2', INITIAL_ACTIVITIES)
   );
   const [news, setNews] = useState<NewsArticle[]>(() =>
     loadStored<NewsArticle[]>('erth_news', INITIAL_NEWS)
@@ -103,7 +104,7 @@ export default function App() {
 
   useEffect(() => {
     try {
-      window.localStorage.setItem('erth_activities', JSON.stringify(activities));
+      window.localStorage.setItem('erth_activities_v2', JSON.stringify(activities));
       window.localStorage.setItem('erth_news', JSON.stringify(news));
       window.localStorage.setItem('erth_requests', JSON.stringify(requests));
       window.localStorage.setItem('erth_members', JSON.stringify(members));
@@ -136,6 +137,7 @@ export default function App() {
 
   const handleSelectCategoryFromHome = (category: ActivityCategoryId) => {
     setSelectedActivityCategory(category);
+    setActivityNavVersion((prev) => prev + 1);
     navigateTo('activities');
   };
 
@@ -144,25 +146,51 @@ export default function App() {
     navigateTo('news');
   };
 
-  const handleEnrollActivity = (act: ClubActivity) => {
-    if (enrolledActivityIds.includes(act.id)) return;
-    setEnrolledActivityIds((prev) => [...prev, act.id]);
-    setActivities((prev) =>
-      prev.map((a) =>
-        a.id === act.id
-          ? { ...a, participantsCount: Math.min(a.capacity, a.participantsCount + 1) }
-          : a
-      )
-    );
+  const handleEnrollActivity = (
+    act: ClubActivity,
+    details?: {
+      fullName?: string;
+      age?: string;
+      phone?: string;
+      email?: string;
+      gender?: 'male' | 'female';
+      educationStage?: string;
+      interests?: string;
+      notes?: string;
+      avatarDataUrl?: string;
+    }
+  ) => {
+    if (!enrolledActivityIds.includes(act.id)) {
+      setEnrolledActivityIds((prev) => [...prev, act.id]);
+      setActivities((prev) =>
+        prev.map((a) =>
+          a.id === act.id
+            ? { ...a, participantsCount: Math.min(a.capacity, a.participantsCount + 1) }
+            : a
+        )
+      );
+    }
     const today = new Date().toISOString().slice(0, 10).replace(/-/g, '/');
+    const applicant = details?.fullName?.trim();
     const newReq: EnrollmentRequest = {
       id: `req-${Date.now()}`,
-      applicantName: { ar: 'أحمد محمد', en: 'Ahmed Mohammed' },
+      applicantName: applicant
+        ? { ar: applicant, en: applicant }
+        : { ar: 'أحمد محمد', en: 'Ahmed Mohammed' },
       activityId: act.id,
       activityTitle: act.title,
       date: today,
       status: 'pending',
-      gender: 'male',
+      gender: details?.gender || 'male',
+      age: details?.age,
+      phone: details?.phone,
+      email: details?.email,
+      educationStage: details?.educationStage,
+      interests: details?.interests,
+      avatarDataUrl: details?.avatarDataUrl,
+      notes: details?.notes?.trim()
+        ? { ar: details.notes.trim(), en: details.notes.trim() }
+        : undefined,
     };
     setRequests((prev) => [newReq, ...prev]);
   };
@@ -221,12 +249,13 @@ export default function App() {
   };
 
   return (
-    <div className="relative min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-[#041325] dark:text-slate-100 transition-colors overflow-x-clip">
-      {/* Subtle ambient background glow behind frosted panels */}
+    <div className="relative min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-[#021428] dark:bg-gradient-to-b dark:from-[#021428] dark:via-[#041d38] dark:to-[#03162b] dark:text-slate-100 transition-colors overflow-x-clip">
+      {/* Atmospheric oceanic sapphire & warm amber light blooms behind elevated cards */}
       <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
-        <div className="absolute -top-32 right-[10%] w-[520px] h-[520px] rounded-full bg-sky-500/15 blur-[130px]" />
-        <div className="absolute top-[36%] -left-24 w-[460px] h-[460px] rounded-full bg-[#f97316]/10 blur-[130px]" />
-        <div className="absolute -bottom-32 right-[22%] w-[520px] h-[520px] rounded-full bg-cyan-500/10 blur-[140px]" />
+        <div className="absolute -top-36 right-[8%] w-[600px] h-[600px] rounded-full bg-sky-400/22 blur-[145px]" />
+        <div className="absolute top-[34%] left-[10%] w-[560px] h-[560px] rounded-full bg-cyan-400/18 blur-[150px]" />
+        <div className="absolute top-[42%] -left-24 w-[440px] h-[440px] rounded-full bg-[#f97316]/18 blur-[135px]" />
+        <div className="absolute -bottom-36 right-[18%] w-[580px] h-[580px] rounded-full bg-sky-500/18 blur-[145px]" />
       </div>
 
       <Header
@@ -265,6 +294,7 @@ export default function App() {
 
         {currentPage === 'activities' && (
           <ActivitiesPage
+            key={activityNavVersion}
             language={language}
             activities={activities}
             selectedCategory={selectedActivityCategory}

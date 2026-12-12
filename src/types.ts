@@ -59,13 +59,17 @@ export interface ClubActivity {
   id: string;
   category: ActivityCategoryId;
   title: BilingualText;
+  tagline?: BilingualText;
   description: BilingualText;
   schedule: BilingualText;
   dateRange: string;
+  ageGroup?: BilingualText;
   supervisor: BilingualText;
   participantsCount: number;
   capacity: number;
   image: string;
+  gallery?: string[];
+  iconName?: 'book' | 'users' | 'message' | 'brain' | 'heart' | 'leaf' | 'camera' | 'compass' | 'palette' | 'trophy' | 'laptop';
   location: BilingualText;
   status: 'active' | 'upcoming' | 'closed';
 }
@@ -114,6 +118,12 @@ export interface EnrollmentRequest {
   date: string;
   status: RequestStatus;
   gender: 'male' | 'female';
+  age?: string;
+  phone?: string;
+  email?: string;
+  educationStage?: string;
+  interests?: string;
+  avatarDataUrl?: string;
   notes?: BilingualText;
 }
 
@@ -126,6 +136,10 @@ export interface ClubMemberRecord {
   joinedDate: string;
   status: 'active' | 'inactive';
   gender: 'male' | 'female';
+  age?: string;
+  phone?: string;
+  bio?: string;
+  avatarDataUrl?: string;
 }
 
 export interface ContactSubmission {

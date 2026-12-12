@@ -83,7 +83,7 @@ export const NewsPage: React.FC<NewsPageProps> = ({
   return (
     <div className="pb-10">
       {/* Banner */}
-      <section className="relative h-56 sm:h-64 flex items-center overflow-hidden bg-[#06182c]">
+      <section className="relative h-56 sm:h-64 flex items-center overflow-hidden bg-[#021428] border-b border-cyan-400/25">
         <SafeImage
           src={IMAGES.heroSunset}
           alt={isAr ? 'أخبار نادي إرث' : 'Erth Club News'}
@@ -92,8 +92,8 @@ export const NewsPage: React.FC<NewsPageProps> = ({
         <div
           className={`absolute inset-0 ${
             isAr
-              ? 'bg-gradient-to-l from-[#041324]/95 via-[#06182c]/75 to-[#06182c]/45'
-              : 'bg-gradient-to-r from-[#041324]/95 via-[#06182c]/75 to-[#06182c]/45'
+              ? 'bg-gradient-to-l from-[#021428]/95 via-[#041d38]/75 to-[#041d38]/45'
+              : 'bg-gradient-to-r from-[#021428]/95 via-[#041d38]/75 to-[#041d38]/45'
           }`}
         />
 
@@ -112,7 +112,7 @@ export const NewsPage: React.FC<NewsPageProps> = ({
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-xl bg-[#f97316]/15 border border-[#f97316]/40 text-[#f97316] flex items-center justify-center">
+            <div className="w-11 h-11 rounded-xl bg-[#223042]/90 border border-sky-300/25 text-[#f97316] flex items-center justify-center">
               <Newspaper className="w-6 h-6" />
             </div>
             <div>
@@ -133,7 +133,7 @@ export const NewsPage: React.FC<NewsPageProps> = ({
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 mt-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Right (RTL Start): News Filter & List */}
-          <div className="lg:col-span-6 rounded-2xl border border-white/50 dark:border-white/15 bg-white/75 dark:bg-[#08223f]/50 backdrop-blur-2xl shadow-[0_12px_36px_rgba(2,12,27,0.3)] p-5 space-y-4">
+          <div className="lg:col-span-6 rounded-2xl border border-slate-200/80 dark:border-cyan-400/35 bg-white/85 dark:bg-gradient-to-b dark:from-[#073058]/92 dark:via-[#052342]/94 dark:to-[#031931]/96 backdrop-blur-2xl shadow-[0_12px_36px_rgba(2,10,24,0.28)] dark:shadow-[0_18px_48px_rgba(2,10,24,0.55),inset_0_1px_0_rgba(56,189,248,0.22)] p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
                 <Newspaper className="w-5 h-5 text-[#f97316]" />
@@ -147,7 +147,7 @@ export const NewsPage: React.FC<NewsPageProps> = ({
                   value={categoryFilter}
                   onChange={(e) => setCategoryFilter(e.target.value as NewsCategoryId)}
                   aria-label={isAr ? 'تصفية حسب القسم' : 'Filter by category'}
-                  className="h-9 px-3 rounded-lg border border-slate-300 dark:border-sky-800 bg-slate-50 dark:bg-[#06182c] text-xs font-medium text-slate-800 dark:text-slate-100 focus:outline-none focus:border-[#f97316]"
+                  className="h-9 px-3 rounded-lg border border-slate-300 dark:border-cyan-400/30 bg-slate-50 dark:bg-[#03172e]/90 dark:[&>option]:bg-[#052342] dark:[&>option]:text-white text-xs font-medium text-slate-800 dark:text-slate-100 focus:outline-none focus:border-[#f97316]"
                 >
                   <option value="all">{isAr ? 'جميع الأقسام' : 'All Sections'}</option>
                   {NEWS_CATEGORIES.slice(1).map((cat) => (
@@ -164,7 +164,7 @@ export const NewsPage: React.FC<NewsPageProps> = ({
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder={isAr ? 'ابحث في الأخبار...' : 'Search news...'}
-                    className={`w-full h-9 rounded-lg border border-slate-300 dark:border-sky-800 bg-slate-50 dark:bg-[#06182c] text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#f97316] ${
+                    className={`w-full h-9 rounded-lg border border-slate-300 dark:border-cyan-400/30 bg-slate-50 dark:bg-[#03172e]/90 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-200/50 focus:outline-none focus:border-[#f97316] ${
                       isAr ? 'pr-3 pl-8' : 'pl-3 pr-8'
                     }`}
                   />
@@ -183,8 +183,8 @@ export const NewsPage: React.FC<NewsPageProps> = ({
                     onClick={() => setCategoryFilter(cat.id)}
                     className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                       active
-                        ? 'bg-[#f97316] text-white'
-                        : 'border border-slate-200 dark:border-sky-800/70 bg-slate-50 dark:bg-[#06182c] text-slate-700 dark:text-slate-300 hover:border-[#f97316]'
+                        ? 'bg-[#f97316] text-white shadow-[0_6px_18px_rgba(249,115,22,0.45)]'
+                        : 'border border-slate-200 dark:border-cyan-400/25 bg-slate-50 dark:bg-[#041d38]/85 text-slate-700 dark:text-slate-200 hover:border-[#f97316]'
                     }`}
                   >
                     {isAr ? cat.ar : cat.en}
@@ -215,8 +215,8 @@ export const NewsPage: React.FC<NewsPageProps> = ({
                       }}
                       className={`w-full text-start rounded-xl border p-3.5 transition-all flex flex-col sm:flex-row gap-3.5 cursor-pointer ${
                         isSelected
-                          ? 'border-[#f97316] bg-orange-50/40 dark:bg-[#0b2644]'
-                          : 'border-slate-200 dark:border-sky-800/60 bg-slate-50/70 dark:bg-[#06182c]/70 hover:border-[#f97316]/60'
+                          ? 'border-[#f97316] bg-orange-50/40 dark:bg-[#082d52]/90'
+                          : 'border-slate-200 dark:border-cyan-400/25 bg-slate-50/80 dark:bg-[#041d38]/85 hover:border-[#f97316]/60'
                       }`}
                     >
                       <SafeImage
@@ -260,7 +260,7 @@ export const NewsPage: React.FC<NewsPageProps> = ({
 
           {/* Left (RTL End): Selected Article Detail */}
           {activeArticle && (
-            <article className="lg:col-span-6 rounded-2xl border border-white/50 dark:border-white/15 bg-white/75 dark:bg-[#08223f]/50 backdrop-blur-2xl shadow-[0_12px_36px_rgba(2,12,27,0.3)] p-6 space-y-5">
+            <article className="lg:col-span-6 rounded-2xl border border-slate-200/80 dark:border-cyan-400/35 bg-white/85 dark:bg-gradient-to-b dark:from-[#073058]/92 dark:via-[#052342]/94 dark:to-[#031931]/96 backdrop-blur-2xl shadow-[0_12px_36px_rgba(2,10,24,0.28)] dark:shadow-[0_18px_48px_rgba(2,10,24,0.55),inset_0_1px_0_rgba(56,189,248,0.22)] p-6 space-y-5">
               <div className="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
                 <div className="flex items-center gap-1.5 flex-wrap">
                   <span>{isAr ? 'الرئيسية' : 'Home'}</span>
@@ -308,7 +308,7 @@ export const NewsPage: React.FC<NewsPageProps> = ({
               </div>
 
               {/* Hero Article Photo */}
-              <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-sky-800/60 aspect-video bg-[#06182c]">
+              <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-cyan-400/25 aspect-video bg-[#021428]">
                 <SafeImage
                   src={displayedHeroImage}
                   alt={isAr ? activeArticle.title.ar : activeArticle.title.en}
@@ -341,7 +341,7 @@ export const NewsPage: React.FC<NewsPageProps> = ({
                       className={`h-16 sm:h-20 rounded-lg overflow-hidden border-2 transition-all cursor-pointer ${
                         selected
                           ? 'border-[#f97316]'
-                          : 'border-slate-200 dark:border-sky-800/60 opacity-80 hover:opacity-100'
+                          : 'border-slate-200 dark:border-cyan-400/25 opacity-80 hover:opacity-100'
                       }`}
                     >
                       <SafeImage
@@ -357,7 +357,7 @@ export const NewsPage: React.FC<NewsPageProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('home')}
-                className="w-full py-3 rounded-xl bg-[#f97316] hover:bg-[#ea580c] text-white font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                className="w-full py-3 rounded-xl bg-[#f97316] hover:bg-[#ff7f24] text-white font-bold text-sm shadow-[0_6px_24px_rgba(249,115,22,0.45)] hover:shadow-[0_8px_28px_rgba(249,115,22,0.6)] inline-flex items-center justify-center gap-2 transition-all cursor-pointer"
               >
                 <span>{isAr ? 'العودة إلى قائمة الأخبار' : 'Back to News & Home'}</span>
                 <ArrowIcon className="w-4 h-4" />

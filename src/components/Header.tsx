@@ -36,12 +36,6 @@ const NAV_ITEMS: { id: PageId; ar: string; en: string }[] = [
   { id: 'contact', ar: 'تواصل معنا', en: 'Contact Us' },
 ];
 
-const ROLE_OPTIONS: { id: AccountRole; ar: string; en: string }[] = [
-  { id: 'member', ar: 'حساب عضو (أحمد)', en: 'Member Account (Ahmed)' },
-  { id: 'supervisor', ar: 'حساب مشرف نشاط (خالد)', en: 'Supervisor Account (Khalid)' },
-  { id: 'admin', ar: 'حساب مدير الموقع (سارة)', en: 'Site Admin (Sara)' },
-];
-
 export const Header: React.FC<HeaderProps> = ({
   currentPage,
   onNavigate,
@@ -56,7 +50,6 @@ export const Header: React.FC<HeaderProps> = ({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const [loginModalOpen, setLoginModalOpen] = useState(false);
-  const [loginRole, setLoginRole] = useState<AccountRole>(activeRole);
   const [loginEmail, setLoginEmail] = useState('ahmed@erth-club.org');
   const [loginPassword, setLoginPassword] = useState('••••••••');
 
@@ -71,21 +64,20 @@ export const Header: React.FC<HeaderProps> = ({
   const handleOpenLogin = () => {
     setAccountMenuOpen(false);
     setMobileMenuOpen(false);
-    setLoginRole(activeRole);
     setLoginModalOpen(true);
   };
 
   const handleLoginSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    onSelectRole(loginRole);
-    onSignIn(loginRole);
+    onSelectRole(activeRole);
+    onSignIn(activeRole);
     setLoginModalOpen(false);
     onNavigate('account');
   };
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-white/40 dark:border-white/15 bg-white/80 dark:bg-[#06182c]/70 backdrop-blur-2xl shadow-sm transition-colors">
+      <header className="sticky top-0 z-40 border-b border-slate-200/70 dark:border-cyan-400/35 bg-white/85 dark:bg-gradient-to-r dark:from-[#031a34]/95 dark:via-[#052342]/92 dark:to-[#031a34]/95 backdrop-blur-xl shadow-[0_4px_24px_rgba(2,10,24,0.35)] transition-colors">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           {/* Brand Zone: Erth Club Logo + Name */}
           <button
@@ -141,7 +133,7 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={onToggleLanguage}
               title={isAr ? 'Switch to English' : 'التبديل إلى العربية'}
               aria-label={isAr ? 'تبديل اللغة' : 'Switch Language'}
-              className="h-10 px-2.5 rounded-full border border-slate-200 dark:border-sky-800/70 bg-slate-50 dark:bg-[#08223f]/60 text-slate-700 dark:text-slate-200 hover:border-[#f97316] hover:text-[#f97316] transition-colors flex items-center gap-1.5 cursor-pointer"
+              className="h-10 px-2.5 rounded-full border border-slate-200 dark:border-cyan-400/35 bg-slate-50 dark:bg-[#041d38]/85 text-slate-700 dark:text-sky-100 hover:border-[#f97316] hover:text-[#f97316] transition-colors flex items-center gap-1.5 cursor-pointer"
             >
               <Globe className="w-4 h-4" />
               <span className="text-xs font-semibold tabular-nums">
@@ -158,8 +150,8 @@ export const Header: React.FC<HeaderProps> = ({
                 title={isAr ? 'تسجيل الدخول أو الانضمام' : 'Sign In or Join'}
                 className={`h-10 w-10 rounded-full border transition-colors flex items-center justify-center cursor-pointer ${
                   currentPage === 'account' || accountMenuOpen
-                    ? 'border-[#f97316] bg-[#f97316] text-white'
-                    : 'border-slate-200 dark:border-sky-800/70 bg-slate-50 dark:bg-[#08223f]/60 text-slate-700 dark:text-slate-200 hover:border-[#f97316] hover:text-[#f97316]'
+                    ? 'border-[#f97316] bg-[#f97316] text-white shadow-[0_6px_22px_rgba(249,115,22,0.45)]'
+                    : 'border-slate-200 dark:border-cyan-400/35 bg-slate-50 dark:bg-[#041d38]/85 text-slate-700 dark:text-sky-100 hover:border-[#f97316] hover:text-[#f97316]'
                 }`}
               >
                 <User className="w-4 h-4" />
@@ -174,9 +166,9 @@ export const Header: React.FC<HeaderProps> = ({
                   <div
                     className={`absolute top-12 ${
                       isAr ? 'left-0' : 'right-0'
-                    } z-40 w-64 rounded-2xl border border-white/40 dark:border-white/15 bg-white/95 dark:bg-[#06182c]/90 backdrop-blur-2xl shadow-2xl p-2`}
+                    } z-40 w-64 rounded-2xl border border-slate-200/80 dark:border-cyan-400/35 bg-white/95 dark:bg-gradient-to-b dark:from-[#073058]/95 dark:via-[#052342]/96 dark:to-[#031931]/98 backdrop-blur-2xl shadow-[0_18px_48px_rgba(2,10,24,0.6),inset_0_1px_0_rgba(56,189,248,0.22)] p-2`}
                   >
-                    <div className="px-3 py-2 border-b border-slate-100 dark:border-sky-900/60">
+                    <div className="px-3 py-2 border-b border-slate-100 dark:border-cyan-400/20">
                       <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                         {isAuthenticated
                           ? isAr
@@ -192,7 +184,7 @@ export const Header: React.FC<HeaderProps> = ({
                       <button
                         type="button"
                         onClick={handleOpenLogin}
-                        className="w-full text-start px-3 py-2.5 rounded-lg text-sm font-semibold bg-[#f97316] hover:bg-[#ea580c] text-white transition-colors flex items-center gap-2.5 cursor-pointer"
+                        className="w-full text-start px-3 py-2.5 rounded-lg text-sm font-semibold bg-[#f97316] hover:bg-[#ff7f24] text-white shadow-[0_6px_22px_rgba(249,115,22,0.45)] transition-colors flex items-center gap-2.5 cursor-pointer"
                       >
                         <LogIn className="w-4 h-4 shrink-0" />
                         <span>{isAr ? 'تسجيل الدخول' : 'Sign In'}</span>
@@ -201,7 +193,7 @@ export const Header: React.FC<HeaderProps> = ({
                       <button
                         type="button"
                         onClick={() => handleNavClick('membership')}
-                        className="w-full text-start px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-[#0d2a49] transition-colors flex items-center gap-2.5 cursor-pointer"
+                        className="w-full text-start px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-[#082d52]/90 transition-colors flex items-center gap-2.5 cursor-pointer"
                       >
                         <UserPlus className="w-4 h-4 text-[#f97316] shrink-0" />
                         <span>{isAr ? 'الانضمام' : 'Join Now'}</span>
@@ -209,11 +201,11 @@ export const Header: React.FC<HeaderProps> = ({
 
                       {isAuthenticated && (
                         <>
-                          <div className="my-1 border-t border-slate-100 dark:border-sky-900/60" />
+                          <div className="my-1 border-t border-slate-100 dark:border-cyan-400/20" />
                           <button
                             type="button"
                             onClick={() => handleNavClick('account')}
-                            className="w-full text-start px-3 py-2 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#0d2a49] transition-colors flex items-center gap-2.5 cursor-pointer"
+                            className="w-full text-start px-3 py-2 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#082d52]/90 transition-colors flex items-center gap-2.5 cursor-pointer"
                           >
                             <LayoutDashboard className="w-4 h-4 text-[#f97316] shrink-0" />
                             <span>{isAr ? 'فتح لوحة الحساب' : 'Open Account Portal'}</span>
@@ -243,7 +235,7 @@ export const Header: React.FC<HeaderProps> = ({
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label={isAr ? 'القائمة' : 'Menu'}
-              className="lg:hidden h-10 w-10 rounded-lg border border-slate-200 dark:border-sky-800/70 flex items-center justify-center text-slate-700 dark:text-slate-200 cursor-pointer"
+              className="lg:hidden h-10 w-10 rounded-lg border border-slate-200 dark:border-cyan-400/35 dark:bg-[#041d38]/85 flex items-center justify-center text-slate-700 dark:text-sky-100 cursor-pointer"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -252,7 +244,7 @@ export const Header: React.FC<HeaderProps> = ({
 
         {/* Mobile Nav Drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-slate-200 dark:border-sky-900/60 bg-white dark:bg-[#051526] px-4 py-3 space-y-1">
+          <div className="lg:hidden border-t border-slate-200 dark:border-cyan-400/30 bg-white/95 dark:bg-[#041d38]/96 backdrop-blur-xl px-4 py-3 space-y-1">
             {NAV_ITEMS.map((item) => {
               const active = currentPage === item.id;
               return (
@@ -263,18 +255,18 @@ export const Header: React.FC<HeaderProps> = ({
                   className={`w-full text-start px-3 py-2.5 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
                     active
                       ? 'bg-[#f97316] text-white'
-                      : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#09213c]'
+                      : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#082d52]/90'
                   }`}
                 >
                   {isAr ? item.ar : item.en}
                 </button>
               );
             })}
-            <div className="pt-2 border-t border-slate-200 dark:border-sky-900/60 grid grid-cols-2 gap-2">
+            <div className="pt-2 border-t border-slate-200 dark:border-cyan-400/20 grid grid-cols-2 gap-2">
               <button
                 type="button"
                 onClick={handleOpenLogin}
-                className="px-3 py-2.5 rounded-lg text-sm font-bold bg-[#f97316] text-white text-center cursor-pointer"
+                className="px-3 py-2.5 rounded-lg text-sm font-bold bg-[#f97316] hover:bg-[#ff7f24] text-white shadow-[0_6px_22px_rgba(249,115,22,0.45)] text-center cursor-pointer"
               >
                 {isAr ? 'تسجيل الدخول' : 'Sign In'}
               </button>
@@ -292,61 +284,30 @@ export const Header: React.FC<HeaderProps> = ({
 
       {/* Sign In Modal */}
       {loginModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-md">
-          <div className="w-full max-w-md rounded-2xl border border-white/30 dark:border-white/20 bg-white/90 dark:bg-[#08223f]/80 backdrop-blur-2xl p-6 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-slate-200 dark:border-sky-900/60 pb-3 mb-5">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#020c1b]/75 backdrop-blur-md">
+          <div className="w-full max-w-md rounded-2xl border border-slate-200/80 dark:border-cyan-400/35 bg-white/95 dark:bg-gradient-to-b dark:from-[#073058]/95 dark:via-[#052342]/96 dark:to-[#031931]/98 backdrop-blur-2xl p-6 shadow-[0_20px_50px_rgba(2,10,24,0.65),inset_0_1px_0_rgba(56,189,248,0.22)]">
+            <div className="flex items-center justify-between border-b border-slate-200 dark:border-cyan-400/20 pb-3 mb-5">
               <div className="flex items-center gap-2.5">
                 <ErthLogo size="sm" />
                 <div>
                   <h2 className="font-display font-bold text-base text-slate-900 dark:text-white">
                     {isAr ? 'تسجيل الدخول — نادي إرث' : 'Sign In — Erth Club'}
                   </h2>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
-                    {isAr ? 'أدخل بياناتك أو اختر نوع الحساب' : 'Sign in or select an account role'}
+                  <p className="text-xs text-slate-500 dark:text-sky-200/75">
+                    {isAr ? 'أدخل بياناتك لتسجيل الدخول' : 'Enter your credentials to sign in'}
                   </p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setLoginModalOpen(false)}
-                className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#0d2a49] cursor-pointer"
+                className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#082d52] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <form onSubmit={handleLoginSubmit} className="space-y-4">
-              <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
-                  {isAr ? 'نوع الحساب' : 'Account Role'}
-                </label>
-                <div className="space-y-1.5">
-                  {ROLE_OPTIONS.map((opt) => (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      onClick={() => {
-                        setLoginRole(opt.id);
-                        setLoginEmail(
-                          opt.id === 'member'
-                            ? 'ahmed@erth-club.org'
-                            : opt.id === 'supervisor'
-                              ? 'khalid@erth-club.org'
-                              : 'sara@erth-club.org'
-                        );
-                      }}
-                      className={`w-full text-start px-3.5 py-2.5 rounded-xl border text-xs font-bold transition-colors cursor-pointer ${
-                        loginRole === opt.id
-                          ? 'border-[#f97316] bg-[#f97316]/15 text-[#f97316]'
-                          : 'border-slate-200 dark:border-sky-800/70 bg-slate-50 dark:bg-[#06182c] text-slate-700 dark:text-slate-200'
-                      }`}
-                    >
-                      {isAr ? opt.ar : opt.en}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
               <div>
                 <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
                   {isAr ? 'البريد الإلكتروني' : 'Email'}
@@ -356,7 +317,7 @@ export const Header: React.FC<HeaderProps> = ({
                   required
                   value={loginEmail}
                   onChange={(e) => setLoginEmail(e.target.value)}
-                  className="w-full h-10 px-3.5 rounded-xl border border-slate-300 dark:border-sky-800 bg-slate-50 dark:bg-[#06182c] text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#f97316]"
+                  className="w-full h-10 px-3.5 rounded-xl border border-slate-300 dark:border-cyan-400/30 bg-slate-50 dark:bg-[#03172e]/90 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#f97316]"
                 />
               </div>
 
@@ -369,18 +330,18 @@ export const Header: React.FC<HeaderProps> = ({
                   required
                   value={loginPassword}
                   onChange={(e) => setLoginPassword(e.target.value)}
-                  className="w-full h-10 px-3.5 rounded-xl border border-slate-300 dark:border-sky-800 bg-slate-50 dark:bg-[#06182c] text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#f97316]"
+                  className="w-full h-10 px-3.5 rounded-xl border border-slate-300 dark:border-cyan-400/30 bg-slate-50 dark:bg-[#03172e]/90 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#f97316]"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full py-2.5 rounded-xl bg-[#f97316] hover:bg-[#ea580c] text-white font-bold text-sm transition-colors cursor-pointer"
+                className="w-full py-2.5 rounded-xl bg-[#f97316] hover:bg-[#ff7f24] text-white font-bold text-sm shadow-[0_6px_24px_rgba(249,115,22,0.45)] hover:shadow-[0_8px_28px_rgba(249,115,22,0.6)] transition-all cursor-pointer"
               >
                 {isAr ? 'دخول إلى الحساب' : 'Sign In'}
               </button>
 
-              <div className="pt-2 border-t border-slate-200 dark:border-sky-900/60 text-center text-xs text-slate-600 dark:text-slate-300">
+              <div className="pt-2 border-t border-slate-200 dark:border-cyan-400/20 text-center text-xs text-slate-600 dark:text-slate-300">
                 {isAr ? 'ليس لديك عضوية بعد؟' : "Don't have a membership yet?"}{' '}
                 <button
                   type="button"

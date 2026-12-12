@@ -69,7 +69,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
   return (
     <div className="pb-10">
       {/* Subpage Banner */}
-      <section className="relative h-56 sm:h-64 flex items-center overflow-hidden bg-[#06182c]">
+      <section className="relative h-56 sm:h-64 flex items-center overflow-hidden bg-[#021428] border-b border-cyan-400/25">
         <SafeImage
           src={IMAGES.clubBuilding}
           alt={isAr ? 'تواصل مع نادي إرث' : 'Contact Erth Club'}
@@ -78,8 +78,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({
         <div
           className={`absolute inset-0 ${
             isAr
-              ? 'bg-gradient-to-l from-[#041324]/95 via-[#06182c]/75 to-[#06182c]/45'
-              : 'bg-gradient-to-r from-[#041324]/95 via-[#06182c]/75 to-[#06182c]/45'
+              ? 'bg-gradient-to-l from-[#021428]/95 via-[#041d38]/75 to-[#041d38]/45'
+              : 'bg-gradient-to-r from-[#021428]/95 via-[#041d38]/75 to-[#041d38]/45'
           }`}
         />
 
@@ -98,7 +98,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-xl bg-[#f97316]/15 border border-[#f97316]/40 text-[#f97316] flex items-center justify-center">
+            <div className="w-11 h-11 rounded-xl bg-[#223042]/90 border border-sky-300/25 text-[#f97316] flex items-center justify-center">
               <MessageSquare className="w-6 h-6" />
             </div>
             <div>
@@ -118,8 +118,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 mt-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* Club Identity Card + Erth Crest + Contact Info */}
-          <div className="lg:col-span-5 rounded-2xl border border-white/50 dark:border-white/15 bg-white/75 dark:bg-[#08223f]/50 backdrop-blur-2xl shadow-[0_12px_36px_rgba(2,12,27,0.3)] p-6 flex flex-col justify-between space-y-6">
-            <div className="flex flex-col sm:flex-row items-center gap-5 pb-6 border-b border-slate-200 dark:border-sky-900/60">
+          <div className="lg:col-span-5 rounded-2xl border border-slate-200/80 dark:border-cyan-400/35 bg-white/85 dark:bg-gradient-to-b dark:from-[#073058]/92 dark:via-[#052342]/94 dark:to-[#031931]/96 backdrop-blur-2xl shadow-[0_12px_36px_rgba(2,10,24,0.28)] dark:shadow-[0_18px_48px_rgba(2,10,24,0.55),inset_0_1px_0_rgba(56,189,248,0.22)] p-6 flex flex-col justify-between space-y-6">
+            <div className="flex flex-col sm:flex-row items-center gap-5 pb-6 border-b border-slate-200 dark:border-cyan-400/20">
               <ErthLogo size="xl" />
               <div className="text-center sm:text-start">
                 <h2 className="font-display font-extrabold text-2xl text-slate-900 dark:text-white">
@@ -137,7 +137,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-              <div className="rounded-xl border border-slate-200 dark:border-sky-800/60 bg-slate-50 dark:bg-[#06182c]/70 p-4 flex items-start gap-3">
+              <div className="rounded-xl border border-slate-200 dark:border-cyan-400/25 bg-slate-50/90 dark:bg-[#041d38]/85 p-4 flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-[#f97316] shrink-0 mt-0.5" />
                 <div>
                   <div className="font-display font-bold text-slate-900 dark:text-white">
@@ -149,7 +149,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 </div>
               </div>
 
-              <div className="rounded-xl border border-slate-200 dark:border-sky-800/60 bg-slate-50 dark:bg-[#06182c]/70 p-4 flex items-start gap-3">
+              <div className="rounded-xl border border-slate-200 dark:border-cyan-400/25 bg-slate-50/90 dark:bg-[#041d38]/85 p-4 flex items-start gap-3">
                 <Clock className="w-5 h-5 text-[#f97316] shrink-0 mt-0.5" />
                 <div>
                   <div className="font-display font-bold text-slate-900 dark:text-white">
@@ -161,7 +161,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 </div>
               </div>
 
-              <div className="rounded-xl border border-slate-200 dark:border-sky-800/60 bg-slate-50 dark:bg-[#06182c]/70 p-4 flex items-start gap-3">
+              <div className="rounded-xl border border-slate-200 dark:border-cyan-400/25 bg-slate-50/90 dark:bg-[#041d38]/85 p-4 flex items-start gap-3">
                 <Phone className="w-5 h-5 text-[#f97316] shrink-0 mt-0.5" />
                 <div>
                   <div className="font-display font-bold text-slate-900 dark:text-white">
@@ -173,7 +173,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 </div>
               </div>
 
-              <div className="rounded-xl border border-slate-200 dark:border-sky-800/60 bg-slate-50 dark:bg-[#06182c]/70 p-4 flex items-start gap-3">
+              <div className="rounded-xl border border-slate-200 dark:border-cyan-400/25 bg-slate-50/90 dark:bg-[#041d38]/85 p-4 flex items-start gap-3">
                 <Mail className="w-5 h-5 text-[#f97316] shrink-0 mt-0.5" />
                 <div>
                   <div className="font-display font-bold text-slate-900 dark:text-white">
@@ -186,7 +186,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
               </div>
             </div>
 
-            <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-sky-800/60 h-44 relative">
+            <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-cyan-400/25 h-44 relative">
               <SafeImage
                 src={IMAGES.clubBuilding}
                 alt={isAr ? 'مقر نادي إرث' : 'Erth Club Headquarters'}
@@ -201,7 +201,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
           </div>
 
           {/* Interactive Contact Form */}
-          <div className="lg:col-span-7 rounded-2xl border border-white/50 dark:border-white/15 bg-white/75 dark:bg-[#08223f]/50 backdrop-blur-2xl shadow-[0_12px_36px_rgba(2,12,27,0.3)] p-6 sm:p-8">
+          <div className="lg:col-span-7 rounded-2xl border border-slate-200/80 dark:border-cyan-400/35 bg-white/85 dark:bg-gradient-to-b dark:from-[#073058]/92 dark:via-[#052342]/94 dark:to-[#031931]/96 backdrop-blur-2xl shadow-[0_12px_36px_rgba(2,10,24,0.28)] dark:shadow-[0_18px_48px_rgba(2,10,24,0.55),inset_0_1px_0_rgba(56,189,248,0.22)] p-6 sm:p-8">
             <h2 className="font-display font-bold text-xl text-slate-900 dark:text-white mb-1">
               {isAr ? 'أرسل لنا رسالة' : 'Send Us a Message'}
             </h2>
@@ -239,7 +239,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder={isAr ? 'أدخل اسمك الكامل' : 'Enter your full name'}
-                    className="w-full h-11 px-4 rounded-xl border border-slate-300 dark:border-sky-800 bg-slate-50 dark:bg-[#06182c] text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#f97316]"
+                    className="w-full h-11 px-4 rounded-xl border border-slate-300 dark:border-cyan-400/30 bg-slate-50 dark:bg-[#03172e]/90 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-200/50 focus:outline-none focus:border-[#f97316]"
                   />
                 </div>
                 <div>
@@ -251,7 +251,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="name@example.com"
-                    className="w-full h-11 px-4 rounded-xl border border-slate-300 dark:border-sky-800 bg-slate-50 dark:bg-[#06182c] text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#f97316]"
+                    className="w-full h-11 px-4 rounded-xl border border-slate-300 dark:border-cyan-400/30 bg-slate-50 dark:bg-[#03172e]/90 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-200/50 focus:outline-none focus:border-[#f97316]"
                   />
                 </div>
               </div>
@@ -265,7 +265,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
                   placeholder={isAr ? 'استفسار عن العضوية / شراكة / اقتراح' : 'Membership inquiry / Partnership / Suggestion'}
-                  className="w-full h-11 px-4 rounded-xl border border-slate-300 dark:border-sky-800 bg-slate-50 dark:bg-[#06182c] text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#f97316]"
+                  className="w-full h-11 px-4 rounded-xl border border-slate-300 dark:border-cyan-400/30 bg-slate-50 dark:bg-[#03172e]/90 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-200/50 focus:outline-none focus:border-[#f97316]"
                 />
               </div>
 
@@ -278,13 +278,13 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder={isAr ? 'اكتب رسالتك هنا...' : 'Write your message here...'}
-                  className="w-full p-4 rounded-xl border border-slate-300 dark:border-sky-800 bg-slate-50 dark:bg-[#06182c] text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#f97316]"
+                  className="w-full p-4 rounded-xl border border-slate-300 dark:border-cyan-400/30 bg-slate-50 dark:bg-[#03172e]/90 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-200/50 focus:outline-none focus:border-[#f97316]"
                 />
               </div>
 
               <button
                 type="submit"
-                className="px-7 py-3 rounded-xl bg-[#f97316] hover:bg-[#ea580c] text-white font-bold text-sm inline-flex items-center gap-2 shadow-md transition-colors cursor-pointer"
+                className="px-7 py-3 rounded-xl bg-[#f97316] hover:bg-[#ff7f24] text-white font-bold text-sm inline-flex items-center gap-2 shadow-[0_6px_24px_rgba(249,115,22,0.48)] hover:shadow-[0_8px_28px_rgba(249,115,22,0.6)] transition-all cursor-pointer"
               >
                 <Send className="w-4 h-4" />
                 <span>{isAr ? 'إرسال الرسالة' : 'Send Message'}</span>

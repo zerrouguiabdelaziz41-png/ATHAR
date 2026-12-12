@@ -1,13 +1,35 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import {
+  ArrowLeft,
+  ArrowRight,
+  BookOpen,
+  Brain,
   Calendar,
+  Camera,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Compass,
+  FileText,
+  GraduationCap,
+  Heart,
   Home,
+  Info,
+  Laptop,
+  Leaf,
+  Lightbulb,
+  Mail,
   MapPin,
+  MessageSquare,
+  Palette,
+  PenLine,
+  Phone,
   Search,
+  Trophy,
   User,
+  UserPlus,
   Users,
+  X,
 } from 'lucide-react';
 import { ACTIVITY_CATEGORIES, IMAGES } from '../data/clubData';
 import {
@@ -18,15 +40,70 @@ import {
 } from '../types';
 import { SafeImage } from '../components/SafeImage';
 
+interface ActivityRegistrationPayload {
+  fullName?: string;
+  age?: string;
+  phone?: string;
+  email?: string;
+  gender?: 'male' | 'female';
+  educationStage?: string;
+  interests?: string;
+  notes?: string;
+  avatarDataUrl?: string;
+}
+
 interface ActivitiesPageProps {
   language: Language;
   activities: ClubActivity[];
   selectedCategory: ActivityCategoryId | 'all';
   onSelectCategory: (cat: ActivityCategoryId | 'all') => void;
   enrolledActivityIds: string[];
-  onEnrollActivity: (activity: ClubActivity) => void;
+  onEnrollActivity: (activity: ClubActivity, details?: ActivityRegistrationPayload) => void;
   onNavigate: (page: PageId) => void;
 }
+
+const CATEGORY_ICONS: Record<ActivityCategoryId, React.ComponentType<{ className?: string }>> = {
+  volunteer: Heart,
+  art: Palette,
+  cultural: BookOpen,
+  sports: Trophy,
+  tech: Laptop,
+  environmental: Leaf,
+  media: Camera,
+  social: Users,
+  scouting: Compass,
+};
+
+const ACTIVITY_ICONS: Record<
+  NonNullable<ClubActivity['iconName']>,
+  React.ComponentType<{ className?: string }>
+> = {
+  book: BookOpen,
+  users: Users,
+  message: MessageSquare,
+  brain: Brain,
+  heart: Heart,
+  leaf: Leaf,
+  camera: Camera,
+  compass: Compass,
+  palette: Palette,
+  trophy: Trophy,
+  laptop: Laptop,
+};
+
+const AGE_OPTIONS = Array.from({ length: 14 }, (_, i) => String(12 + i));
+
+const CATEGORY_TITLES: Record<ActivityCategoryId, { ar: string; en: string }> = {
+  volunteer: { ar: 'الأنشطة التطوعية', en: 'Volunteer Activities' },
+  art: { ar: 'الأنشطة الفنية', en: 'Art Activities' },
+  cultural: { ar: 'الأنشطة الثقافية', en: 'Cultural Activities' },
+  sports: { ar: 'الأنشطة الرياضية', en: 'Sports Activities' },
+  tech: { ar: 'الأنشطة التقنية', en: 'Technology Activities' },
+  environmental: { ar: 'الأنشطة البيئية', en: 'Environmental Activities' },
+  media: { ar: 'الأنشطة الإعلامية', en: 'Media Activities' },
+  social: { ar: 'الأنشطة الاجتماعية', en: 'Social Activities' },
+  scouting: { ar: 'الأنشطة الكشفية', en: 'Scouting Activities' },
+};
 
 export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
   language,
@@ -38,8 +115,31 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
   onNavigate,
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
-  const [recentNotice, setRecentNotice] = useState<string | null>(null);
+  const [viewMode, setViewMode] = useState<'browse' | 'detail' | 'register'>('browse');
+  const [selectedActivityId, setSelectedActivityId] = useState<string | null>(null);
+  const [activeGalleryIdx, setActiveGalleryIdx] = useState(0);
+
+  // Activity registration form state (Screen 3)
+  const [fullName, setFullName] = useState('');
+  const [age, setAge] = useState('');
+  const [phone, setPhone] = useState('');
+  const [email, setEmail] = useState('');
+  const [gender, setGender] = useState<'' | 'male' | 'female'>('');
+  const [educationStage, setEducationStage] = useState('');
+  const [interests, setInterests] = useState('');
+  const [notes, setNotes] = useState('');
+  const [avatarDataUrl, setAvatarDataUrl] = useState<string | null>(null);
+  const [avatarFileName, setAvatarFileName] = useState('');
+  const [dragOver, setDragOver] = useState(false);
+  const [acceptedTerms, setAcceptedTerms] = useState(true);
+  const [termsModalOpen, setTermsModalOpen] = useState(false);
+  const [formError, setFormError] = useState('');
+  const [submittedNotice, setSubmittedNotice] = useState<string | null>(null);
+
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
   const isAr = language === 'ar';
+  const ArrowIcon = isAr ? ArrowLeft : ArrowRight;
+  const ChevronNav = isAr ? ChevronLeft : ChevronRight;
 
   const filteredActivities = useMemo(() => {
     return activities.filter((act) => {
@@ -54,30 +154,908 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
 
   const activeCategoryMeta = ACTIVITY_CATEGORIES.find((c) => c.id === selectedCategory);
 
-  const handleEnroll = (act: ClubActivity) => {
-    onEnrollActivity(act);
-    setRecentNotice(isAr ? act.title.ar : act.title.en);
-    window.setTimeout(() => setRecentNotice(null), 4000);
+  const activeActivity = useMemo(() => {
+    if (!selectedActivityId) return null;
+    return activities.find((a) => a.id === selectedActivityId) || null;
+  }, [activities, selectedActivityId]);
+
+  const activeActivityCategoryMeta = activeActivity
+    ? ACTIVITY_CATEGORIES.find((c) => c.id === activeActivity.category)
+    : undefined;
+
+  const openActivityDetail = (act: ClubActivity) => {
+    setSelectedActivityId(act.id);
+    setActiveGalleryIdx(0);
+    setFormError('');
+    setSubmittedNotice(null);
+    setViewMode('detail');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const openActivityRegister = () => {
+    setFormError('');
+    setSubmittedNotice(null);
+    setViewMode('register');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleCategoryChange = (cat: ActivityCategoryId | 'all') => {
+    onSelectCategory(cat);
+    setSelectedActivityId(null);
+    setViewMode('browse');
+  };
+
+  const handleFileSelected = (file: File | undefined | null) => {
+    if (!file) return;
+    if (!['image/png', 'image/jpeg', 'image/jpg'].includes(file.type)) {
+      setFormError(
+        isAr
+          ? 'يرجى اختيار صورة بصيغة PNG أو JPG فقط.'
+          : 'Please upload a PNG or JPG image only.'
+      );
+      return;
+    }
+    if (file.size > 2 * 1024 * 1024) {
+      setFormError(
+        isAr
+          ? 'الحد الأقصى لحجم الصورة الشخصية هو 2MB.'
+          : 'Maximum allowed image size is 2MB.'
+      );
+      return;
+    }
+    setFormError('');
+    setAvatarFileName(file.name);
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        setAvatarDataUrl(reader.result);
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handleRegisterSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!activeActivity) return;
+
+    if (!fullName.trim() || !age || !phone.trim() || !email.trim() || !gender) {
+      setFormError(
+        isAr
+          ? 'يرجى تعبئة الحقول المطلوبة: الاسم الكامل، العمر، رقم الهاتف، البريد الإلكتروني، والجنس.'
+          : 'Please complete all required fields: full name, age, phone, email, and gender.'
+      );
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setFormError(
+        isAr
+          ? 'يرجى إدخال بريد إلكتروني صحيح.'
+          : 'Please enter a valid email address.'
+      );
+      return;
+    }
+    if (!acceptedTerms) {
+      setFormError(
+        isAr
+          ? 'يرجى الموافقة على الشروط والأحكام وسياسة الخصوصية لإتمام التسجيل.'
+          : 'Please agree to the terms, conditions, and privacy policy to complete registration.'
+      );
+      return;
+    }
+
+    setFormError('');
+    onEnrollActivity(activeActivity, {
+      fullName: fullName.trim(),
+      age,
+      phone: phone.trim(),
+      email: email.trim(),
+      gender,
+      educationStage: educationStage || undefined,
+      interests: interests.trim() || undefined,
+      notes: notes.trim() || undefined,
+      avatarDataUrl: avatarDataUrl || undefined,
+    });
+
+    setSubmittedNotice(isAr ? activeActivity.title.ar : activeActivity.title.en);
+    setFullName('');
+    setAge('');
+    setPhone('');
+    setEmail('');
+    setGender('');
+    setEducationStage('');
+    setInterests('');
+    setNotes('');
+    setAvatarDataUrl(null);
+    setAvatarFileName('');
+  };
+
+  const getActivityTitleFormatted = (act: ClubActivity) => {
+    const raw = isAr ? act.title.ar : act.title.en;
+    if (isAr) {
+      return raw.startsWith('نشاط') || raw.startsWith('مبادرة') || raw.startsWith('استوديو') || raw.startsWith('الفرقة') || raw.startsWith('مرسم') || raw.startsWith('دوري') || raw.startsWith('ملتقى')
+        ? raw
+        : `نشاط ${raw}`;
+    }
+    return raw;
+  };
+
+  // ============================================================================
+  // VIEW 3: ACTIVITY REGISTRATION FORM (Image 3)
+  // ============================================================================
+  if (viewMode === 'register' && activeActivity) {
+    const CatIcon = CATEGORY_ICONS[activeActivity.category] || BookOpen;
+    const isAlreadyEnrolled = enrolledActivityIds.includes(activeActivity.id);
+
+    return (
+      <div className="pb-12">
+        {/* Hero Banner */}
+        <section className="relative h-56 sm:h-64 flex items-center overflow-hidden bg-[#021428] border-b border-cyan-400/25">
+          <SafeImage
+            src={IMAGES.heroSunset}
+            alt={isAr ? activeActivity.title.ar : activeActivity.title.en}
+            className="absolute inset-0 w-full h-full object-cover opacity-80"
+          />
+          <div
+            className={`absolute inset-0 ${
+              isAr
+                ? 'bg-gradient-to-l from-[#021428]/95 via-[#041d38]/75 to-[#041d38]/40'
+                : 'bg-gradient-to-r from-[#021428]/95 via-[#041d38]/75 to-[#041d38]/40'
+            }`}
+          />
+
+          <div className="relative z-10 max-w-[1400px] mx-auto w-full px-4 sm:px-6 lg:px-8 pb-4">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-300 mb-3">
+              <button
+                type="button"
+                onClick={() => onNavigate('home')}
+                className="hover:text-[#f97316] inline-flex items-center gap-1 cursor-pointer"
+              >
+                <Home className="w-3.5 h-3.5" />
+                <span>{isAr ? 'الرئيسية' : 'Home'}</span>
+              </button>
+              <span aria-hidden="true">/</span>
+              {activeActivityCategoryMeta && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => handleCategoryChange(activeActivity.category)}
+                    className="hover:text-[#f97316] cursor-pointer"
+                  >
+                    {isAr
+                      ? CATEGORY_TITLES[activeActivity.category].ar
+                      : CATEGORY_TITLES[activeActivity.category].en}
+                  </button>
+                  <span aria-hidden="true">/</span>
+                </>
+              )}
+              <button
+                type="button"
+                onClick={() => setViewMode('detail')}
+                className="hover:text-[#f97316] cursor-pointer"
+              >
+                {isAr ? activeActivity.title.ar : activeActivity.title.en}
+              </button>
+              <span aria-hidden="true">/</span>
+              <span className="text-sky-300 font-semibold">
+                {isAr ? 'تسجيل في النشاط' : 'Activity Registration'}
+              </span>
+            </div>
+
+            <div className="flex items-center gap-3.5">
+              <div className="w-12 h-12 rounded-xl bg-[#223042]/90 border border-sky-300/25 text-[#f97316] flex items-center justify-center shrink-0">
+                <CatIcon className="w-7 h-7" />
+              </div>
+              <div>
+                <h1 className="font-display font-extrabold text-2xl sm:text-4xl text-white">
+                  {getActivityTitleFormatted(activeActivity)}
+                </h1>
+                <p className="text-sm text-slate-200 mt-1">
+                  {activeActivity.tagline
+                    ? isAr
+                      ? activeActivity.tagline.ar
+                      : activeActivity.tagline.en
+                    : isAr
+                      ? activeActivity.description.ar
+                      : activeActivity.description.en}
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Main Glass Split Container */}
+        <div className="-mt-6 relative z-20 max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="rounded-3xl border border-slate-200/80 dark:border-cyan-400/35 bg-white/90 dark:bg-gradient-to-b dark:from-[#073058]/94 dark:via-[#052342]/95 dark:to-[#031931]/98 backdrop-blur-2xl shadow-[0_18px_48px_rgba(2,10,24,0.45)] dark:shadow-[0_18px_48px_rgba(2,10,24,0.6),inset_0_1px_0_rgba(56,189,248,0.22)] p-6 sm:p-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              {/* Right Column in RTL (1st in DOM): Activity Details Sidebar */}
+              <div className="lg:col-span-4 space-y-5">
+                <div className="rounded-2xl overflow-hidden border border-slate-200 dark:border-cyan-400/25 h-48 bg-[#021428]">
+                  <SafeImage
+                    src={activeActivity.image}
+                    alt={isAr ? activeActivity.title.ar : activeActivity.title.en}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+
+                <div>
+                  <div className="flex items-center gap-2.5 pb-3 border-b border-slate-200 dark:border-cyan-400/20">
+                    <div className="w-8 h-8 rounded-full border border-[#f97316]/50 bg-orange-50 dark:bg-[#223042]/90 text-[#f97316] flex items-center justify-center shrink-0">
+                      <Info className="w-4 h-4" />
+                    </div>
+                    <h2 className="font-display font-bold text-lg text-slate-900 dark:text-white">
+                      {isAr ? 'تفاصيل النشاط' : 'Activity Details'}
+                    </h2>
+                  </div>
+
+                  <div className="divide-y divide-slate-200 dark:divide-cyan-400/20 text-sm">
+                    <div className="py-3.5 flex items-start justify-between gap-4">
+                      <span className="inline-flex items-center gap-2 font-bold text-slate-800 dark:text-white shrink-0">
+                        <Users className="w-4 h-4 text-[#f97316]" />
+                        <span>{isAr ? 'الفئة العمرية' : 'Age Group'}</span>
+                      </span>
+                      <span className="text-slate-600 dark:text-[#bdd0e3] text-end tabular-nums">
+                        {activeActivity.ageGroup
+                          ? isAr
+                            ? activeActivity.ageGroup.ar
+                            : activeActivity.ageGroup.en
+                          : isAr
+                            ? 'من 12 إلى 18 سنة'
+                            : '12 to 18 Years'}
+                      </span>
+                    </div>
+
+                    <div className="py-3.5 flex items-start justify-between gap-4">
+                      <span className="inline-flex items-center gap-2 font-bold text-slate-800 dark:text-white shrink-0">
+                        <MapPin className="w-4 h-4 text-[#f97316]" />
+                        <span>{isAr ? 'المكان' : 'Location'}</span>
+                      </span>
+                      <span className="text-slate-600 dark:text-[#bdd0e3] text-end">
+                        {isAr ? activeActivity.location.ar : activeActivity.location.en}
+                      </span>
+                    </div>
+
+                    <div className="py-3.5 flex items-start justify-between gap-4">
+                      <span className="inline-flex items-center gap-2 font-bold text-slate-800 dark:text-white shrink-0">
+                        <Calendar className="w-4 h-4 text-[#f97316]" />
+                        <span>{isAr ? 'المواعيد' : 'Schedule'}</span>
+                      </span>
+                      <span className="text-slate-600 dark:text-[#bdd0e3] text-end tabular-nums">
+                        {isAr ? activeActivity.schedule.ar : activeActivity.schedule.en}
+                      </span>
+                    </div>
+
+                    <div className="py-3.5 flex items-start justify-between gap-4">
+                      <span className="inline-flex items-center gap-2 font-bold text-slate-800 dark:text-white shrink-0">
+                        <User className="w-4 h-4 text-[#f97316]" />
+                        <span>{isAr ? 'المشرف على النشاط' : 'Supervisor'}</span>
+                      </span>
+                      <span className="text-slate-600 dark:text-[#bdd0e3] text-end">
+                        {isAr ? activeActivity.supervisor.ar : activeActivity.supervisor.en}
+                      </span>
+                    </div>
+
+                    <div className="py-3.5 space-y-1.5">
+                      <div className="inline-flex items-center gap-2 font-bold text-slate-800 dark:text-white">
+                        <FileText className="w-4 h-4 text-[#f97316]" />
+                        <span>{isAr ? 'وصف النشاط' : 'Description'}</span>
+                      </div>
+                      <p className="text-xs sm:text-sm text-slate-600 dark:text-[#bdd0e3] leading-relaxed">
+                        {isAr ? activeActivity.description.ar : activeActivity.description.en}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Lightbulb Verification Callout */}
+                <div className="rounded-2xl border border-slate-200 dark:border-cyan-400/25 bg-slate-50/90 dark:bg-[#041d38]/85 p-4 flex items-start gap-3">
+                  <Lightbulb className="w-5 h-5 text-[#f97316] shrink-0 mt-0.5" />
+                  <p className="text-xs text-slate-600 dark:text-[#bdd0e3] leading-relaxed">
+                    {isAr
+                      ? 'بعد إتمام التسجيل سيتم مراجعة بياناتك والتواصل معك عبر البريد الإلكتروني أو رقم الهاتف لتأكيد مشاركتك في النشاط.'
+                      : 'After registration, our team will review your details and contact you via email or phone to confirm your seat.'}
+                  </p>
+                </div>
+              </div>
+
+              {/* Left Column in RTL (2nd in DOM): Activity Registration Form */}
+              <div className="lg:col-span-8">
+                <div className="flex items-start justify-between gap-4 pb-4 border-b border-slate-200 dark:border-cyan-400/20 mb-5">
+                  <div className="flex items-start gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-orange-50 dark:bg-[#223042]/90 border border-orange-200 dark:border-sky-300/20 text-[#f97316] flex items-center justify-center shrink-0 mt-0.5">
+                      <UserPlus className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h2 className="font-display font-extrabold text-xl sm:text-2xl text-slate-900 dark:text-white">
+                        {isAr
+                          ? `استمارة تسجيل في ${getActivityTitleFormatted(activeActivity)}`
+                          : `Registration Form — ${activeActivity.title.en}`}
+                      </h2>
+                      <p className="text-xs sm:text-sm text-slate-600 dark:text-[#bdd0e3] mt-1">
+                        {isAr
+                          ? 'يرجى تعبئة البيانات التالية لإتمام عملية التسجيل في النشاط'
+                          : 'Please complete the following information to finalize your activity registration'}
+                      </p>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setViewMode('detail')}
+                    className="text-xs font-semibold text-slate-600 dark:text-sky-200 hover:text-[#f97316] shrink-0 cursor-pointer"
+                  >
+                    {isAr ? 'العودة للتفاصيل' : 'Back to Details'}
+                  </button>
+                </div>
+
+                {submittedNotice && (
+                  <div className="mb-5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-4 flex flex-wrap items-center justify-between gap-3 text-sm text-emerald-700 dark:text-emerald-300">
+                    <div className="flex items-center gap-2.5">
+                      <CheckCircle2 className="w-5 h-5 shrink-0" />
+                      <span>
+                        {isAr
+                          ? `تم تأكيد إرسال طلب التسجيل في "${submittedNotice}" بنجاح!`
+                          : `Your registration request for "${submittedNotice}" has been submitted!`}
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('account')}
+                      className="text-xs font-bold underline cursor-pointer whitespace-nowrap"
+                    >
+                      {isAr ? 'عرض طلباتي' : 'View My Requests'}
+                    </button>
+                  </div>
+                )}
+
+                {isAlreadyEnrolled && !submittedNotice && (
+                  <div className="mb-5 rounded-xl border border-sky-400/35 bg-sky-500/10 px-4 py-3 text-xs sm:text-sm text-sky-700 dark:text-sky-200">
+                    {isAr
+                      ? 'لديك طلب تسجيل مسجل مسبقاً في هذا النشاط، ويمكنك إرسال طلب جديد أو متابعة حالة طلبك من بوابة الحساب.'
+                      : 'You already have an active registration for this activity; you may submit another entry or check status in your Account Portal.'}
+                  </div>
+                )}
+
+                {formError && (
+                  <div className="mb-5 rounded-xl border border-red-500/40 bg-red-500/10 p-3.5 text-sm text-red-600 dark:text-red-300">
+                    {formError}
+                  </div>
+                )}
+
+                <form onSubmit={handleRegisterSubmit} className="space-y-4">
+                  {/* Row 1: Full Name | Age */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-100 mb-1.5">
+                        <User className="w-3.5 h-3.5 text-[#f97316]" />
+                        <span>{isAr ? 'الاسم الكامل *' : 'Full Name *'}</span>
+                      </label>
+                      <input
+                        type="text"
+                        value={fullName}
+                        onChange={(e) => setFullName(e.target.value)}
+                        placeholder={isAr ? 'أدخل اسمك الكامل' : 'Enter your full name'}
+                        className="w-full h-11 px-4 rounded-xl border border-slate-300 dark:border-cyan-400/30 bg-slate-50 dark:bg-[#03172e]/90 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-200/45 focus:outline-none focus:border-[#f97316]"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-100 mb-1.5">
+                        <Calendar className="w-3.5 h-3.5 text-[#f97316]" />
+                        <span>{isAr ? 'العمر *' : 'Age *'}</span>
+                      </label>
+                      <select
+                        value={age}
+                        onChange={(e) => setAge(e.target.value)}
+                        className="w-full h-11 px-4 rounded-xl border border-slate-300 dark:border-cyan-400/30 bg-slate-50 dark:bg-[#03172e]/90 dark:[&>option]:bg-[#052342] dark:[&>option]:text-white text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#f97316]"
+                      >
+                        <option value="">{isAr ? 'اختر العمر' : 'Select age'}</option>
+                        {AGE_OPTIONS.map((yr) => (
+                          <option key={yr} value={yr}>
+                            {isAr ? `${yr} سنة` : `${yr} years`}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+
+                  {/* Row 2: Phone | Email */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-100 mb-1.5">
+                        <Phone className="w-3.5 h-3.5 text-[#f97316]" />
+                        <span>{isAr ? 'رقم الهاتف *' : 'Phone Number *'}</span>
+                      </label>
+                      <input
+                        type="tel"
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                        placeholder={isAr ? 'أدخل رقم الهاتف' : 'Enter phone number'}
+                        className="w-full h-11 px-4 rounded-xl border border-slate-300 dark:border-cyan-400/30 bg-slate-50 dark:bg-[#03172e]/90 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-200/45 focus:outline-none focus:border-[#f97316]"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-100 mb-1.5">
+                        <Mail className="w-3.5 h-3.5 text-[#f97316]" />
+                        <span>{isAr ? 'البريد الإلكتروني *' : 'Email Address *'}</span>
+                      </label>
+                      <input
+                        type="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder={isAr ? 'أدخل بريدك الإلكتروني' : 'Enter your email'}
+                        className="w-full h-11 px-4 rounded-xl border border-slate-300 dark:border-cyan-400/30 bg-slate-50 dark:bg-[#03172e]/90 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-200/45 focus:outline-none focus:border-[#f97316]"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Row 3: Gender | Education Stage */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-100 mb-1.5">
+                        <Users className="w-3.5 h-3.5 text-[#f97316]" />
+                        <span>{isAr ? 'الجنس *' : 'Gender *'}</span>
+                      </label>
+                      <select
+                        value={gender}
+                        onChange={(e) => setGender(e.target.value as '' | 'male' | 'female')}
+                        className="w-full h-11 px-4 rounded-xl border border-slate-300 dark:border-cyan-400/30 bg-slate-50 dark:bg-[#03172e]/90 dark:[&>option]:bg-[#052342] dark:[&>option]:text-white text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#f97316]"
+                      >
+                        <option value="">{isAr ? 'اختر الجنس' : 'Select gender'}</option>
+                        <option value="male">{isAr ? 'ذكر' : 'Male'}</option>
+                        <option value="female">{isAr ? 'أنثى' : 'Female'}</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-100 mb-1.5">
+                        <GraduationCap className="w-3.5 h-3.5 text-[#f97316]" />
+                        <span>{isAr ? 'المرحلة الدراسية' : 'Academic Stage'}</span>
+                      </label>
+                      <select
+                        value={educationStage}
+                        onChange={(e) => setEducationStage(e.target.value)}
+                        className="w-full h-11 px-4 rounded-xl border border-slate-300 dark:border-cyan-400/30 bg-slate-50 dark:bg-[#03172e]/90 dark:[&>option]:bg-[#052342] dark:[&>option]:text-white text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#f97316]"
+                      >
+                        <option value="">
+                          {isAr ? 'اختر المرحلة الدراسية' : 'Select academic stage'}
+                        </option>
+                        <option value="middle">{isAr ? 'متوسط' : 'Middle School'}</option>
+                        <option value="high">{isAr ? 'ثانوي' : 'High School'}</option>
+                        <option value="university">{isAr ? 'جامعي' : 'University'}</option>
+                        <option value="graduate">{isAr ? 'خريج' : 'Graduate'}</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  {/* Row 4: Experience & Interests | Personal Photo Dropzone */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
+                    <div className="flex flex-col">
+                      <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-100 mb-1.5">
+                        <FileText className="w-3.5 h-3.5 text-[#f97316]" />
+                        <span>
+                          {isAr
+                            ? 'الخبرات والاهتمامات (اختياري)'
+                            : 'Experience & Interests (Optional)'}
+                        </span>
+                      </label>
+                      <textarea
+                        rows={4}
+                        value={interests}
+                        onChange={(e) => setInterests(e.target.value)}
+                        placeholder={
+                          isAr
+                            ? 'أخبرنا عن خبراتك أو اهتماماتك في مجال النشاط...'
+                            : 'Share your relevant background or interests in this track...'
+                        }
+                        className="flex-1 w-full p-3.5 rounded-xl border border-slate-300 dark:border-cyan-400/30 bg-slate-50 dark:bg-[#03172e]/90 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-200/45 focus:outline-none focus:border-[#f97316]"
+                      />
+                    </div>
+
+                    <div className="flex flex-col">
+                      <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-100 mb-1.5">
+                        <Camera className="w-3.5 h-3.5 text-[#f97316]" />
+                        <span>{isAr ? 'الصورة الشخصية *' : 'Personal Photo *'}</span>
+                      </label>
+                      <input
+                        ref={fileInputRef}
+                        type="file"
+                        accept="image/png,image/jpeg"
+                        className="hidden"
+                        onChange={(e) => handleFileSelected(e.target.files?.[0])}
+                      />
+                      <div
+                        role="button"
+                        tabIndex={0}
+                        onClick={() => fileInputRef.current?.click()}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            fileInputRef.current?.click();
+                          }
+                        }}
+                        onDragOver={(e) => {
+                          e.preventDefault();
+                          setDragOver(true);
+                        }}
+                        onDragLeave={() => setDragOver(false)}
+                        onDrop={(e) => {
+                          e.preventDefault();
+                          setDragOver(false);
+                          handleFileSelected(e.dataTransfer.files?.[0]);
+                        }}
+                        className={`flex-1 rounded-xl border border-dashed px-4 py-4 flex flex-col items-center justify-center text-center transition-colors cursor-pointer ${
+                          dragOver
+                            ? 'border-[#f97316] bg-[#f97316]/10'
+                            : 'border-slate-300 dark:border-cyan-400/35 bg-slate-50 dark:bg-[#03172e]/85 hover:border-[#f97316]'
+                        }`}
+                      >
+                        {avatarDataUrl ? (
+                          <div className="flex items-center gap-3">
+                            <img
+                              src={avatarDataUrl}
+                              alt={avatarFileName || 'Preview'}
+                              className="w-12 h-12 rounded-full object-cover border border-[#f97316]"
+                            />
+                            <div className="text-start">
+                              <div className="text-xs font-semibold text-slate-900 dark:text-white truncate max-w-[160px]">
+                                {avatarFileName}
+                              </div>
+                              <button
+                                type="button"
+                                onClick={(ev) => {
+                                  ev.stopPropagation();
+                                  setAvatarDataUrl(null);
+                                  setAvatarFileName('');
+                                }}
+                                className="text-[11px] text-[#f97316] hover:underline cursor-pointer"
+                              >
+                                {isAr ? 'تغيير الصورة' : 'Change photo'}
+                              </button>
+                            </div>
+                          </div>
+                        ) : (
+                          <>
+                            <div className="w-10 h-10 rounded-full bg-slate-200/80 dark:bg-[#223042]/90 border border-slate-300 dark:border-sky-300/25 flex items-center justify-center text-slate-600 dark:text-sky-200 mb-1.5">
+                              <User className="w-5 h-5" />
+                            </div>
+                            <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
+                              {isAr ? 'اضغط لرفع الصورة أو اسحبها هنا' : 'Click to upload or drag & drop'}
+                            </span>
+                            <span className="text-[10px] text-slate-500 dark:text-[#9cb8d4] mt-0.5">
+                              {isAr
+                                ? 'الصيغ المقبولة: PNG, JPG | الحد الأقصى للحجم: 2MB'
+                                : 'Accepted: PNG, JPG | Max size: 2MB'}
+                            </span>
+                          </>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Row 5: Additional Notes (Optional) */}
+                  <div>
+                    <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-100 mb-1.5">
+                      <MessageSquare className="w-3.5 h-3.5 text-[#f97316]" />
+                      <span>{isAr ? 'ملاحظات إضافية (اختياري)' : 'Additional Notes (Optional)'}</span>
+                    </label>
+                    <input
+                      type="text"
+                      value={notes}
+                      onChange={(e) => setNotes(e.target.value)}
+                      placeholder={
+                        isAr
+                          ? 'أي ملاحظات أخرى ترغب في توضيحها...'
+                          : 'Any additional notes you would like to share...'
+                      }
+                      className="w-full h-11 px-4 rounded-xl border border-slate-300 dark:border-cyan-400/30 bg-slate-50 dark:bg-[#03172e]/90 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-200/45 focus:outline-none focus:border-[#f97316]"
+                    />
+                  </div>
+
+                  {/* Terms & Privacy Checkbox */}
+                  <div className="flex items-center justify-end gap-2 text-xs text-slate-600 dark:text-[#bdd0e3]">
+                    <input
+                      id="activity-terms"
+                      type="checkbox"
+                      checked={acceptedTerms}
+                      onChange={(e) => setAcceptedTerms(e.target.checked)}
+                      className="w-4 h-4 rounded accent-[#f97316] cursor-pointer"
+                    />
+                    <label htmlFor="activity-terms" className="cursor-pointer">
+                      {isAr ? 'أوافق على ' : 'I agree to the '}
+                      <button
+                        type="button"
+                        onClick={() => setTermsModalOpen(true)}
+                        className="text-sky-600 dark:text-sky-300 underline hover:text-[#f97316] cursor-pointer"
+                      >
+                        {isAr ? 'الشروط والأحكام' : 'Terms & Conditions'}
+                      </button>
+                      {isAr ? ' وسياسة ' : ' and '}
+                      <button
+                        type="button"
+                        onClick={() => setTermsModalOpen(true)}
+                        className="text-sky-600 dark:text-sky-300 underline hover:text-[#f97316] cursor-pointer"
+                      >
+                        {isAr ? 'الخصوصية' : 'Privacy Policy'}
+                      </button>
+                      {isAr ? ' الخاصة بالنادي' : ' of Erth Club'}
+                    </label>
+                  </div>
+
+                  {/* Submit CTA */}
+                  <button
+                    type="submit"
+                    className="w-full py-3.5 rounded-xl bg-[#f97316] hover:bg-[#ff7f24] text-white font-bold text-sm inline-flex items-center justify-center gap-2.5 shadow-[0_6px_24px_rgba(249,115,22,0.48)] hover:shadow-[0_8px_28px_rgba(249,115,22,0.62)] transition-all cursor-pointer"
+                  >
+                    <UserPlus className="w-4 h-4" />
+                    <span>{isAr ? 'تأكيد التسجيل' : 'Confirm Registration'}</span>
+                    <ArrowIcon className="w-4 h-4" />
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Terms & Privacy Modal */}
+        {termsModalOpen && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#020c1b]/75 backdrop-blur-md">
+            <div className="w-full max-w-lg rounded-2xl border border-slate-200/80 dark:border-cyan-400/35 bg-white/95 dark:bg-gradient-to-b dark:from-[#073058]/95 dark:via-[#052342]/96 dark:to-[#031931]/98 backdrop-blur-2xl p-6 shadow-[0_20px_50px_rgba(2,10,24,0.65),inset_0_1px_0_rgba(56,189,248,0.22)]">
+              <div className="flex items-center justify-between border-b border-slate-200 dark:border-cyan-400/20 pb-3 mb-4">
+                <h3 className="font-display font-bold text-lg text-slate-900 dark:text-white">
+                  {isAr ? 'الشروط والأحكام وسياسة الخصوصية' : 'Terms & Privacy Policy'}
+                </h3>
+                <button
+                  type="button"
+                  onClick={() => setTermsModalOpen(false)}
+                  className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#082d52] cursor-pointer"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+              <p className="text-sm text-slate-600 dark:text-[#bdd0e3] leading-relaxed">
+                {isAr
+                  ? 'تُستخدم بيانات التسجيل في النشاط للتواصل مع المشاركين وتنظيم الحضور وإصدار الشهادات. يلتزم المشارك بحضور الجلسات وفق المواعيد المحددة واحترام آداب الحوار والعمل الجماعي.'
+                  : 'Registration information is used to coordinate attendance, communicate updates, and issue participation certificates. Participants agree to attend scheduled sessions and uphold respectful conduct.'}
+              </p>
+              <div className="mt-5 flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => setTermsModalOpen(false)}
+                  className="px-5 py-2 rounded-lg bg-[#f97316] hover:bg-[#ff7f24] text-white text-xs font-bold shadow-[0_6px_22px_rgba(249,115,22,0.45)] cursor-pointer"
+                >
+                  {isAr ? 'موافق' : 'Understood'}
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  // ============================================================================
+  // VIEW 2: ACTIVITY DETAIL PAGE (Image 2 Right Screen)
+  // ============================================================================
+  if (viewMode === 'detail' && activeActivity) {
+    const gallery =
+      activeActivity.gallery && activeActivity.gallery.length >= 3
+        ? activeActivity.gallery
+        : [activeActivity.image, IMAGES.workshopSeminar, IMAGES.outdoorTeam];
+    const mainPhoto = gallery[activeGalleryIdx] || activeActivity.image;
+    const sidePhotos = gallery
+      .map((src, idx) => ({ src, idx }))
+      .filter((item) => item.idx !== activeGalleryIdx)
+      .slice(0, 2);
+
+    return (
+      <div className="pb-12">
+        {/* Banner */}
+        <section className="relative h-52 sm:h-60 flex items-center overflow-hidden bg-[#021428] border-b border-cyan-400/25">
+          <SafeImage
+            src={IMAGES.heroSunset}
+            alt={isAr ? activeActivity.title.ar : activeActivity.title.en}
+            className="absolute inset-0 w-full h-full object-cover opacity-80"
+          />
+          <div
+            className={`absolute inset-0 ${
+              isAr
+                ? 'bg-gradient-to-l from-[#021428]/95 via-[#041d38]/75 to-[#041d38]/40'
+                : 'bg-gradient-to-r from-[#021428]/95 via-[#041d38]/75 to-[#041d38]/40'
+            }`}
+          />
+
+          <div className="relative z-10 max-w-[1400px] mx-auto w-full px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-300 mb-3">
+              <button
+                type="button"
+                onClick={() => onNavigate('home')}
+                className="hover:text-[#f97316] inline-flex items-center gap-1 cursor-pointer"
+              >
+                <Home className="w-3.5 h-3.5" />
+                <span>{isAr ? 'الرئيسية' : 'Home'}</span>
+              </button>
+              <span aria-hidden="true">/</span>
+              <button
+                type="button"
+                onClick={() => handleCategoryChange('all')}
+                className="hover:text-[#f97316] cursor-pointer"
+              >
+                {isAr ? 'أنشطة النادي' : 'Club Activities'}
+              </button>
+              {activeActivityCategoryMeta && (
+                <>
+                  <span aria-hidden="true">/</span>
+                  <button
+                    type="button"
+                    onClick={() => handleCategoryChange(activeActivity.category)}
+                    className="hover:text-[#f97316] cursor-pointer"
+                  >
+                    {isAr
+                      ? activeActivityCategoryMeta.name.ar
+                      : activeActivityCategoryMeta.name.en}
+                  </button>
+                </>
+              )}
+              <span aria-hidden="true">/</span>
+              <span className="text-white font-semibold">
+                {isAr ? activeActivity.title.ar : activeActivity.title.en}
+              </span>
+            </div>
+
+            <h1 className="font-display font-extrabold text-3xl sm:text-4xl text-white">
+              {getActivityTitleFormatted(activeActivity)}
+            </h1>
+            <div className="mt-2.5 w-16 h-1 rounded-full bg-[#f97316]" />
+          </div>
+        </section>
+
+        {/* Detail Content */}
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 mt-6 space-y-6">
+          {/* Gallery Mosaic: Main 8-col Photo + 2 Stacked Side Photos */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+            <div className="lg:col-span-8 relative h-64 sm:h-[340px] rounded-2xl overflow-hidden border border-slate-200 dark:border-cyan-400/30 bg-[#021428] shadow-[0_14px_38px_rgba(2,10,24,0.45)]">
+              <SafeImage
+                src={mainPhoto}
+                alt={isAr ? activeActivity.title.ar : activeActivity.title.en}
+                className="w-full h-full object-cover"
+              />
+            </div>
+
+            <div className="lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-4">
+              {sidePhotos.map((item) => (
+                <button
+                  key={item.idx}
+                  type="button"
+                  onClick={() => setActiveGalleryIdx(item.idx)}
+                  className="relative h-32 lg:h-[162px] rounded-2xl overflow-hidden border border-slate-200 dark:border-cyan-400/30 hover:border-[#f97316] transition-all cursor-pointer group bg-[#021428]"
+                >
+                  <SafeImage
+                    src={item.src}
+                    alt={`${isAr ? activeActivity.title.ar : activeActivity.title.en} ${item.idx + 1}`}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Info Breakdown Card */}
+          <div className="rounded-3xl border border-slate-200/80 dark:border-cyan-400/35 bg-white/85 dark:bg-gradient-to-b dark:from-[#073058]/92 dark:via-[#052342]/94 dark:to-[#031931]/96 backdrop-blur-2xl shadow-[0_12px_36px_rgba(2,10,24,0.28)] dark:shadow-[0_18px_48px_rgba(2,10,24,0.55),inset_0_1px_0_rgba(56,189,248,0.22)] p-6 sm:p-8">
+            <div className="divide-y divide-slate-200 dark:divide-cyan-400/20 text-sm sm:text-base">
+              <div className="py-4 first:pt-0 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-start">
+                <div className="sm:col-span-3 flex items-center gap-2.5 font-bold text-slate-900 dark:text-white">
+                  <FileText className="w-5 h-5 text-[#f97316] shrink-0" />
+                  <span>{isAr ? 'وصف النشاط' : 'Activity Description'}</span>
+                </div>
+                <div className="sm:col-span-9 text-slate-600 dark:text-[#bdd0e3] leading-relaxed">
+                  {isAr ? activeActivity.description.ar : activeActivity.description.en}
+                </div>
+              </div>
+
+              <div className="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-center">
+                <div className="sm:col-span-3 flex items-center gap-2.5 font-bold text-slate-900 dark:text-white">
+                  <Users className="w-5 h-5 text-[#f97316] shrink-0" />
+                  <span>{isAr ? 'الفئة العمرية' : 'Age Group'}</span>
+                </div>
+                <div className="sm:col-span-9 text-slate-600 dark:text-[#bdd0e3] tabular-nums">
+                  {activeActivity.ageGroup
+                    ? isAr
+                      ? activeActivity.ageGroup.ar
+                      : activeActivity.ageGroup.en
+                    : isAr
+                      ? '12 - 18 سنة'
+                      : '12 - 18 Years'}
+                </div>
+              </div>
+
+              <div className="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-center">
+                <div className="sm:col-span-3 flex items-center gap-2.5 font-bold text-slate-900 dark:text-white">
+                  <MapPin className="w-5 h-5 text-[#f97316] shrink-0" />
+                  <span>{isAr ? 'المكان' : 'Location'}</span>
+                </div>
+                <div className="sm:col-span-9 text-slate-600 dark:text-[#bdd0e3]">
+                  {isAr ? activeActivity.location.ar : activeActivity.location.en}
+                </div>
+              </div>
+
+              <div className="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-center">
+                <div className="sm:col-span-3 flex items-center gap-2.5 font-bold text-slate-900 dark:text-white">
+                  <Calendar className="w-5 h-5 text-[#f97316] shrink-0" />
+                  <span>{isAr ? 'المواعيد' : 'Schedule'}</span>
+                </div>
+                <div className="sm:col-span-9 text-slate-600 dark:text-[#bdd0e3] tabular-nums">
+                  {isAr ? activeActivity.schedule.ar : activeActivity.schedule.en}
+                </div>
+              </div>
+
+              <div className="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-center">
+                <div className="sm:col-span-3 flex items-center gap-2.5 font-bold text-slate-900 dark:text-white">
+                  <User className="w-5 h-5 text-[#f97316] shrink-0" />
+                  <span>{isAr ? 'المشرف' : 'Supervisor'}</span>
+                </div>
+                <div className="sm:col-span-9 text-slate-600 dark:text-[#bdd0e3]">
+                  {isAr ? activeActivity.supervisor.ar : activeActivity.supervisor.en}
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-6 pt-4 border-t border-slate-200 dark:border-cyan-400/20 flex flex-wrap items-center justify-center gap-4">
+              <button
+                type="button"
+                onClick={openActivityRegister}
+                className="px-9 py-3 rounded-full bg-[#f97316] hover:bg-[#ff7f24] text-white font-bold text-sm sm:text-base inline-flex items-center gap-2.5 shadow-[0_6px_24px_rgba(249,115,22,0.48)] hover:shadow-[0_8px_28px_rgba(249,115,22,0.62)] transition-all cursor-pointer whitespace-nowrap"
+              >
+                <PenLine className="w-4 h-4" />
+                <span>{isAr ? 'سجل في النشاط' : 'Register for Activity'}</span>
+                <ArrowIcon className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // ============================================================================
+  // VIEW 1: CATEGORY SHOWCASE & SUB-ACTIVITIES (Image 2 Left Screen)
+  // ============================================================================
+  const BannerIcon =
+    selectedCategory !== 'all' ? CATEGORY_ICONS[selectedCategory] : Compass;
+  const bannerTitle =
+    selectedCategory !== 'all'
+      ? isAr
+        ? CATEGORY_TITLES[selectedCategory].ar
+        : CATEGORY_TITLES[selectedCategory].en
+      : isAr
+        ? 'أنشطة نادي إرث'
+        : 'Erth Club Activities';
+  const bannerSubtitle = activeCategoryMeta
+    ? isAr
+      ? activeCategoryMeta.description.ar
+      : activeCategoryMeta.description.en
+    : isAr
+      ? 'اكتشف مسارات النادي التسعة واختر النشاط الذي يناسب شغفك'
+      : 'Explore our nine tracks and choose the activity that inspires you';
+
   return (
-    <div className="pb-10">
-      {/* Subpage Banner */}
-      <section className="relative h-56 sm:h-64 flex items-center overflow-hidden bg-[#06182c]">
+    <div className="pb-12">
+      {/* Subpage Hero Banner */}
+      <section className="relative h-60 sm:h-68 flex items-center overflow-hidden bg-[#021428] border-b border-cyan-400/25">
         <SafeImage
-          src={IMAGES.workshopSeminar}
-          alt={isAr ? 'أنشطة نادي إرث' : 'Erth Club Activities'}
+          src={IMAGES.heroSunset}
+          alt={bannerTitle}
           className="absolute inset-0 w-full h-full object-cover opacity-80"
         />
         <div
           className={`absolute inset-0 ${
             isAr
-              ? 'bg-gradient-to-l from-[#041324]/95 via-[#06182c]/75 to-[#06182c]/45'
-              : 'bg-gradient-to-r from-[#041324]/95 via-[#06182c]/75 to-[#06182c]/45'
+              ? 'bg-gradient-to-l from-[#021428]/95 via-[#041d38]/75 to-[#041d38]/35'
+              : 'bg-gradient-to-r from-[#021428]/95 via-[#041d38]/75 to-[#041d38]/35'
           }`}
         />
 
-        <div className="relative z-10 max-w-[1400px] mx-auto w-full px-4 sm:px-6 lg:px-8">
+        <div className="relative z-10 max-w-[1400px] mx-auto w-full px-4 sm:px-6 lg:px-8 pb-8">
           <div className="flex items-center gap-2 text-xs text-slate-300 mb-3">
             <button
               type="button"
@@ -88,212 +1066,152 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
               <span>{isAr ? 'الرئيسية' : 'Home'}</span>
             </button>
             <span aria-hidden="true">/</span>
-            <span className="text-white font-semibold">{isAr ? 'الأنشطة' : 'Activities'}</span>
+            <button
+              type="button"
+              onClick={() => handleCategoryChange('all')}
+              className="hover:text-[#f97316] cursor-pointer"
+            >
+              {isAr ? 'الأنشطة' : 'Activities'}
+            </button>
+            {activeCategoryMeta && (
+              <>
+                <span aria-hidden="true">/</span>
+                <span className="text-sky-300 font-semibold">
+                  {isAr ? activeCategoryMeta.name.ar : activeCategoryMeta.name.en}
+                </span>
+              </>
+            )}
           </div>
 
-          <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-xl bg-[#f97316]/15 border border-[#f97316]/40 text-[#f97316] flex items-center justify-center">
-              <Compass className="w-6 h-6" />
+          <div className="flex items-start gap-3.5">
+            <div className="w-12 h-12 rounded-xl bg-[#223042]/90 border border-sky-300/25 text-[#f97316] flex items-center justify-center shrink-0 mt-1">
+              <BannerIcon className="w-7 h-7" />
             </div>
             <div>
-              <h1 className="font-display font-extrabold text-2xl sm:text-3xl text-white">
-                {activeCategoryMeta
-                  ? isAr
-                    ? `الأنشطة ${activeCategoryMeta.name.ar}`
-                    : `${activeCategoryMeta.name.en} Activities`
-                  : isAr
-                    ? 'أنشطة نادي إرث'
-                    : 'Erth Club Activities'}
+              <h1 className="font-display font-extrabold text-3xl sm:text-4xl text-white">
+                {bannerTitle}
               </h1>
-              <p className="text-sm text-slate-200 mt-0.5">
-                {activeCategoryMeta
-                  ? isAr
-                    ? activeCategoryMeta.description.ar
-                    : activeCategoryMeta.description.en
-                  : isAr
-                    ? 'اكتشف مسارات النادي التسعة وسجل في البرامج التي تناسب شغفك'
-                    : 'Explore nine diverse tracks and enroll in programs matching your interests'}
+              <div className="mt-2 w-14 h-1 rounded-full bg-[#f97316]" />
+              <p className="text-sm sm:text-base text-slate-200 mt-2">
+                {bannerSubtitle}
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 mt-6 space-y-6">
-        {recentNotice && (
-          <div className="rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 flex items-center justify-between gap-3 text-sm text-emerald-700 dark:text-emerald-300">
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-5 h-5 shrink-0" />
-              <span>
-                {isAr
-                  ? `تم إرسال طلب التسجيل في "${recentNotice}" بنجاح ويمكنك متابعته من حساب العضو.`
-                  : `Registration request sent for "${recentNotice}". Track status in your Member Account.`}
-              </span>
+      {/* Main Elevated Glass Container */}
+      <div className="-mt-10 relative z-20 max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div className="rounded-3xl border border-slate-200/80 dark:border-cyan-400/35 bg-white/90 dark:bg-gradient-to-b dark:from-[#073058]/94 dark:via-[#052342]/95 dark:to-[#031931]/98 backdrop-blur-2xl shadow-[0_18px_48px_rgba(2,10,24,0.4)] dark:shadow-[0_18px_48px_rgba(2,10,24,0.6),inset_0_1px_0_rgba(56,189,248,0.22)] p-6 sm:p-8 space-y-6">
+          {/* Category Filter Tabs & Search */}
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-cyan-400/20">
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => handleCategoryChange('all')}
+                className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                  selectedCategory === 'all'
+                    ? 'bg-[#f97316] text-white shadow-[0_6px_18px_rgba(249,115,22,0.45)]'
+                    : 'border border-slate-200 dark:border-cyan-400/25 bg-slate-50 dark:bg-[#041d38]/85 text-slate-700 dark:text-slate-200 hover:border-[#f97316]'
+                }`}
+              >
+                {isAr ? 'جميع الأنشطة' : 'All Tracks'}
+              </button>
+              {ACTIVITY_CATEGORIES.map((cat) => {
+                const active = selectedCategory === cat.id;
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => handleCategoryChange(cat.id)}
+                    className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                      active
+                        ? 'bg-[#f97316] text-white shadow-[0_6px_18px_rgba(249,115,22,0.45)]'
+                        : 'border border-slate-200 dark:border-cyan-400/25 bg-slate-50 dark:bg-[#041d38]/85 text-slate-700 dark:text-slate-200 hover:border-[#f97316]'
+                    }`}
+                  >
+                    {isAr ? cat.name.ar : cat.name.en}
+                  </button>
+                );
+              })}
             </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('account')}
-              className="text-xs font-bold underline cursor-pointer whitespace-nowrap"
-            >
-              {isAr ? 'عرض طلباتي' : 'View My Requests'}
-            </button>
-          </div>
-        )}
 
-        {/* Filter Bar */}
-        <div className="rounded-2xl border border-white/50 dark:border-white/15 bg-white/75 dark:bg-[#08223f]/50 backdrop-blur-2xl shadow-[0_12px_36px_rgba(2,12,27,0.3)] p-5 space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <h2 className="font-display font-bold text-lg text-slate-900 dark:text-white">
-              {isAr ? 'تصفح الأنشطة حسب المجال' : 'Browse by Activity Track'}
-            </h2>
-            <div className="relative w-full sm:w-72">
-              <Search className={`w-4 h-4 text-slate-400 absolute top-3 ${isAr ? 'left-3.5' : 'right-3.5'}`} />
+            <div className="relative w-full lg:w-64 shrink-0">
+              <Search
+                className={`w-4 h-4 text-slate-400 absolute top-3 ${
+                  isAr ? 'left-3.5' : 'right-3.5'
+                }`}
+              />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={isAr ? 'ابحث عن نشاط أو ورشة...' : 'Search activities...'}
-                className={`w-full h-10 rounded-xl border border-slate-300 dark:border-sky-800 bg-slate-50 dark:bg-[#06182c] text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#f97316] ${
+                placeholder={isAr ? 'ابحث عن نشاط...' : 'Search activities...'}
+                className={`w-full h-10 rounded-xl border border-slate-300 dark:border-cyan-400/30 bg-slate-50 dark:bg-[#03172e]/90 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-200/50 focus:outline-none focus:border-[#f97316] ${
                   isAr ? 'pr-4 pl-10' : 'pl-4 pr-10'
                 }`}
               />
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => onSelectCategory('all')}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
-                selectedCategory === 'all'
-                  ? 'bg-[#f97316] text-white'
-                  : 'border border-slate-200 dark:border-sky-800/70 bg-slate-50 dark:bg-[#06182c] text-slate-700 dark:text-slate-300 hover:border-[#f97316]'
-              }`}
-            >
-              {isAr ? 'جميع الأنشطة' : 'All Tracks'}
-            </button>
-            {ACTIVITY_CATEGORIES.map((cat) => {
-              const active = selectedCategory === cat.id;
-              return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => onSelectCategory(cat.id)}
-                  className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
-                    active
-                      ? 'bg-[#f97316] text-white'
-                      : 'border border-slate-200 dark:border-sky-800/70 bg-slate-50 dark:bg-[#06182c] text-slate-700 dark:text-slate-300 hover:border-[#f97316]'
-                  }`}
-                >
-                  {isAr ? cat.name.ar : cat.name.en}
-                </button>
-              );
-            })}
-          </div>
-        </div>
+          {/* Sub-Activities Cards Grid (Image 2 Screen 1 Style) */}
+          {filteredActivities.length === 0 ? (
+            <div className="py-12 text-center">
+              <p className="text-slate-600 dark:text-[#bdd0e3] text-sm mb-4">
+                {isAr
+                  ? 'لا توجد أنشطة مطابقة للتصفية الحالية.'
+                  : 'No activities match your current filter.'}
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  handleCategoryChange('all');
+                  setSearchQuery('');
+                }}
+                className="px-5 py-2 rounded-full bg-[#f97316] text-white text-xs font-bold shadow-[0_6px_20px_rgba(249,115,22,0.45)] cursor-pointer"
+              >
+                {isAr ? 'إعادة ضبط التصفية' : 'Reset Filters'}
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {filteredActivities.map((act) => {
+                const IconComp = act.iconName
+                  ? ACTIVITY_ICONS[act.iconName]
+                  : CATEGORY_ICONS[act.category] || BookOpen;
+                const catInfo = ACTIVITY_CATEGORIES.find((c) => c.id === act.category);
+                const isEnrolled = enrolledActivityIds.includes(act.id);
 
-        {/* Activities Grid */}
-        {filteredActivities.length === 0 ? (
-          <div className="rounded-2xl border border-white/50 dark:border-white/15 bg-white/75 dark:bg-[#08223f]/50 backdrop-blur-2xl shadow-[0_12px_36px_rgba(2,12,27,0.3)] p-12 text-center">
-            <p className="text-slate-600 dark:text-slate-300 text-sm mb-4">
-              {isAr
-                ? 'لا توجد أنشطة مطابقة للتصفية الحالية.'
-                : 'No activities match your current filter.'}
-            </p>
-            <button
-              type="button"
-              onClick={() => {
-                onSelectCategory('all');
-                setSearchQuery('');
-              }}
-              className="px-5 py-2 rounded-full bg-[#f97316] text-white text-xs font-bold cursor-pointer"
-            >
-              {isAr ? 'إعادة ضبط التصفية' : 'Reset Filters'}
-            </button>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {filteredActivities.map((act) => {
-              const catInfo = ACTIVITY_CATEGORIES.find((c) => c.id === act.category);
-              const isEnrolled = enrolledActivityIds.includes(act.id);
-
-              return (
-                <article
-                  key={act.id}
-                  className="rounded-2xl border border-white/50 dark:border-white/15 bg-white/75 dark:bg-[#08223f]/50 backdrop-blur-2xl shadow-[0_12px_36px_rgba(2,12,27,0.3)] overflow-hidden flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="relative h-44 bg-[#06182c]">
-                      <SafeImage
-                        src={act.image}
-                        alt={isAr ? act.title.ar : act.title.en}
-                        className="w-full h-full object-cover"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                      <div className="absolute bottom-3 inset-x-4 flex items-center justify-between text-xs text-white">
-                        <span className="font-bold text-amber-300">
-                          {catInfo ? (isAr ? catInfo.name.ar : catInfo.name.en) : ''}
-                        </span>
-                        <span className="tabular-nums opacity-90">{act.dateRange}</span>
-                      </div>
+                return (
+                  <button
+                    key={act.id}
+                    type="button"
+                    onClick={() => openActivityDetail(act)}
+                    className="group rounded-2xl border border-slate-200 dark:border-cyan-400/25 bg-slate-50/90 dark:bg-[#041d38]/85 hover:border-[#f97316] dark:hover:bg-[#072a4f]/95 hover:shadow-[0_10px_30px_rgba(249,115,22,0.22)] dark:shadow-[inset_0_1px_0_rgba(56,189,248,0.14)] px-5 py-9 flex flex-col items-center justify-center text-center gap-3.5 transition-all cursor-pointer"
+                  >
+                    <div className="text-slate-700 dark:text-white group-hover:text-[#f97316] transition-transform duration-200 group-hover:-translate-y-0.5">
+                      <IconComp className="w-12 h-12 stroke-[1.75]" />
                     </div>
 
-                    <div className="p-5 space-y-3">
-                      <h3 className="font-display font-bold text-lg text-slate-900 dark:text-white">
+                    <div className="space-y-1">
+                      <h2 className="font-display font-bold text-lg text-slate-900 dark:text-white">
                         {isAr ? act.title.ar : act.title.en}
-                      </h3>
-                      <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                        {isAr ? act.description.ar : act.description.en}
-                      </p>
-
-                      <div className="pt-2 space-y-1.5 text-xs text-slate-500 dark:text-slate-400">
-                        <div className="flex items-center gap-2">
-                          <Calendar className="w-3.5 h-3.5 text-[#f97316]" />
-                          <span>{isAr ? act.schedule.ar : act.schedule.en}</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <MapPin className="w-3.5 h-3.5 text-[#f97316]" />
-                          <span>{isAr ? act.location.ar : act.location.en}</span>
-                        </div>
-                        <div className="flex items-center justify-between pt-1">
-                          <span className="inline-flex items-center gap-1.5">
-                            <User className="w-3.5 h-3.5 text-[#f97316]" />
-                            {isAr ? act.supervisor.ar : act.supervisor.en}
-                          </span>
-                          <span className="inline-flex items-center gap-1 tabular-nums">
-                            <Users className="w-3.5 h-3.5 text-[#f97316]" />
-                            {act.participantsCount}/{act.capacity}
-                          </span>
-                        </div>
-                      </div>
+                      </h2>
+                      {selectedCategory === 'all' && catInfo && (
+                        <p className="text-xs text-slate-500 dark:text-[#9cb8d4]">
+                          {isAr ? catInfo.name.ar : catInfo.name.en}
+                          {isEnrolled ? (isAr ? ' · مسجل' : ' · Enrolled') : ''}
+                        </p>
+                      )}
                     </div>
-                  </div>
 
-                  <div className="px-5 pb-5">
-                    <button
-                      type="button"
-                      disabled={isEnrolled}
-                      onClick={() => handleEnroll(act)}
-                      className={`w-full py-2.5 rounded-xl font-bold text-xs transition-colors cursor-pointer ${
-                        isEnrolled
-                          ? 'bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/40 cursor-default'
-                          : 'bg-[#f97316] hover:bg-[#ea580c] text-white'
-                      }`}
-                    >
-                      {isEnrolled
-                        ? isAr
-                          ? 'تم إرسال طلب التسجيل'
-                          : 'Enrollment Requested'
-                        : isAr
-                          ? 'سجل في النشاط'
-                          : 'Enroll in Activity'}
-                    </button>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        )}
+                    <ChevronNav className="w-5 h-5 text-slate-400 dark:text-sky-300/75 group-hover:text-[#f97316] transition-colors" />
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );

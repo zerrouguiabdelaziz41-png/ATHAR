@@ -13,7 +13,7 @@ export const Footer: React.FC<FooterProps> = ({ language, onNavigate }) => {
   const isAr = language === 'ar';
 
   return (
-    <footer className="relative z-10 border-t border-white/40 dark:border-white/15 bg-white/80 dark:bg-[#051526]/75 backdrop-blur-2xl text-slate-600 dark:text-slate-300 mt-12">
+    <footer className="relative z-10 border-t border-slate-200/70 dark:border-cyan-400/30 bg-white/85 dark:bg-[#02162c]/95 backdrop-blur-xl text-slate-600 dark:text-slate-300 mt-12">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-6">
         {/* Right: Erth Logo + Copyright */}
         <div className="flex items-center gap-3">
@@ -45,7 +45,7 @@ export const Footer: React.FC<FooterProps> = ({ language, onNavigate }) => {
             type="button"
             onClick={() => onNavigate('contact')}
             aria-label="YouTube"
-            className="w-9 h-9 rounded-lg border border-slate-300 dark:border-sky-800/60 bg-white dark:bg-[#081d34] hover:border-[#f97316] hover:text-[#f97316] flex items-center justify-center transition-colors cursor-pointer"
+            className="w-9 h-9 rounded-lg border border-slate-300 dark:border-cyan-400/30 bg-white dark:bg-[#041d38]/85 dark:text-sky-100 hover:border-[#f97316] hover:text-[#f97316] flex items-center justify-center transition-colors cursor-pointer"
           >
             <Youtube className="w-4 h-4" />
           </button>
@@ -53,7 +53,7 @@ export const Footer: React.FC<FooterProps> = ({ language, onNavigate }) => {
             type="button"
             onClick={() => onNavigate('contact')}
             aria-label="Instagram"
-            className="w-9 h-9 rounded-lg border border-slate-300 dark:border-sky-800/60 bg-white dark:bg-[#081d34] hover:border-[#f97316] hover:text-[#f97316] flex items-center justify-center transition-colors cursor-pointer"
+            className="w-9 h-9 rounded-lg border border-slate-300 dark:border-cyan-400/30 bg-white dark:bg-[#041d38]/85 dark:text-sky-100 hover:border-[#f97316] hover:text-[#f97316] flex items-center justify-center transition-colors cursor-pointer"
           >
             <Instagram className="w-4 h-4" />
           </button>
@@ -61,7 +61,7 @@ export const Footer: React.FC<FooterProps> = ({ language, onNavigate }) => {
             type="button"
             onClick={() => onNavigate('contact')}
             aria-label="X"
-            className="w-9 h-9 rounded-lg border border-slate-300 dark:border-sky-800/60 bg-white dark:bg-[#081d34] hover:border-[#f97316] hover:text-[#f97316] flex items-center justify-center transition-colors cursor-pointer font-bold text-xs"
+            className="w-9 h-9 rounded-lg border border-slate-300 dark:border-cyan-400/30 bg-white dark:bg-[#041d38]/85 dark:text-sky-100 hover:border-[#f97316] hover:text-[#f97316] flex items-center justify-center transition-colors cursor-pointer font-bold text-xs"
           >
             𝕏
           </button>
@@ -69,7 +69,7 @@ export const Footer: React.FC<FooterProps> = ({ language, onNavigate }) => {
             type="button"
             onClick={() => onNavigate('contact')}
             aria-label="LinkedIn"
-            className="w-9 h-9 rounded-lg border border-slate-300 dark:border-sky-800/60 bg-white dark:bg-[#081d34] hover:border-[#f97316] hover:text-[#f97316] flex items-center justify-center transition-colors cursor-pointer"
+            className="w-9 h-9 rounded-lg border border-slate-300 dark:border-cyan-400/30 bg-white dark:bg-[#041d38]/85 dark:text-sky-100 hover:border-[#f97316] hover:text-[#f97316] flex items-center justify-center transition-colors cursor-pointer"
           >
             <Linkedin className="w-4 h-4" />
           </button>
@@ -99,9 +99,9 @@ export const Footer: React.FC<FooterProps> = ({ language, onNavigate }) => {
 
       {/* Legal Modal */}
       {legalModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-md">
-          <div className="w-full max-w-lg rounded-2xl border border-white/30 dark:border-white/20 bg-white/90 dark:bg-[#08223f]/80 backdrop-blur-2xl p-6 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-slate-200 dark:border-sky-900/60 pb-3 mb-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#020c1b]/75 backdrop-blur-md">
+          <div className="w-full max-w-lg rounded-2xl border border-slate-200/80 dark:border-cyan-400/35 bg-white/95 dark:bg-gradient-to-b dark:from-[#073058]/95 dark:via-[#052342]/96 dark:to-[#031931]/98 backdrop-blur-2xl p-6 shadow-[0_20px_50px_rgba(2,10,24,0.65),inset_0_1px_0_rgba(56,189,248,0.22)]">
+            <div className="flex items-center justify-between border-b border-slate-200 dark:border-cyan-400/20 pb-3 mb-4">
               <h3 className="font-display font-bold text-lg text-slate-900 dark:text-white">
                 {legalModal === 'privacy'
                   ? isAr
@@ -114,7 +114,7 @@ export const Footer: React.FC<FooterProps> = ({ language, onNavigate }) => {
               <button
                 type="button"
                 onClick={() => setLegalModal(null)}
-                className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#0d2a49] cursor-pointer"
+                className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#082d52] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -132,7 +132,7 @@ export const Footer: React.FC<FooterProps> = ({ language, onNavigate }) => {
               <button
                 type="button"
                 onClick={() => setLegalModal(null)}
-                className="px-5 py-2 rounded-lg bg-[#f97316] hover:bg-[#ea580c] text-white text-sm font-semibold cursor-pointer"
+                className="px-5 py-2 rounded-lg bg-[#f97316] hover:bg-[#ff7f24] text-white text-sm font-semibold shadow-[0_6px_22px_rgba(249,115,22,0.45)] cursor-pointer"
               >
                 {isAr ? 'إغلاق' : 'Close'}
               </button>
