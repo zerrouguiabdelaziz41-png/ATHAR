@@ -69,7 +69,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
   return (
     <div className="pb-10">
       {/* Subpage Banner */}
-      <section className="relative h-64 sm:h-72 pt-16 flex items-center overflow-hidden bg-[#03172e] border-b border-sky-400/25">
+      <section className="relative h-64 sm:h-72 pt-16 flex items-center overflow-hidden bg-[#03172e] border-b border-white/15">
         <SafeImage
           src={IMAGES.clubBuilding}
           alt={isAr ? 'تواصل مع نادي إرث' : 'Contact Erth Club'}
@@ -78,9 +78,17 @@ export const ContactPage: React.FC<ContactPageProps> = ({
         <div
           className={`absolute inset-0 ${
             isAr
-              ? 'bg-gradient-to-l from-[#021327]/96 via-[#052344]/80 to-[#083562]/40'
-              : 'bg-gradient-to-r from-[#021327]/96 via-[#052344]/80 to-[#083562]/40'
+              ? 'bg-gradient-to-l from-[#031934]/96 via-[#073568]/82 to-[#073568]/38'
+              : 'bg-gradient-to-r from-[#031934]/96 via-[#073568]/82 to-[#073568]/38'
           }`}
+        />
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(circle at 18% 32%, rgba(242, 140, 40, 0.22), transparent 52%)',
+          }}
+          aria-hidden="true"
         />
 
         <div className="relative z-10 max-w-[1400px] mx-auto w-full px-4 sm:px-6 lg:px-8">
@@ -88,17 +96,17 @@ export const ContactPage: React.FC<ContactPageProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('home')}
-              className="hover:text-[#38bdf8] inline-flex items-center gap-1 cursor-pointer"
+              className="hover:text-[#F28C28] inline-flex items-center gap-1 cursor-pointer"
             >
               <Home className="w-3.5 h-3.5" />
               <span>{isAr ? 'الرئيسية' : 'Home'}</span>
             </button>
             <span aria-hidden="true">/</span>
-            <span className="text-[#38bdf8] font-semibold">{isAr ? 'تواصل معنا' : 'Contact Us'}</span>
+            <span className="text-[#FFA64D] font-semibold">{isAr ? 'تواصل معنا' : 'Contact Us'}</span>
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-xl bg-white/10 backdrop-blur-xl border border-sky-300/25 text-[#fb923c] flex items-center justify-center shadow-[0_6px_18px_rgba(2,19,39,0.5)]">
+            <div className="w-11 h-11 rounded-xl bg-white/12 backdrop-blur-xl border border-white/25 text-[#F28C28] erth-3d-icon flex items-center justify-center">
               <MessageSquare className="w-6 h-6" />
             </div>
             <div>
@@ -118,14 +126,14 @@ export const ContactPage: React.FC<ContactPageProps> = ({
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 mt-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* Club Identity Card + Erth Crest + Contact Info */}
-          <div className="lg:col-span-5 rounded-2xl erth-glass p-6 flex flex-col justify-between space-y-6">
-            <div className="flex flex-col sm:flex-row items-center gap-5 pb-6 border-b border-sky-900/10 dark:border-sky-300/18">
+          <div className="lg:col-span-5 rounded-2xl erth-glass erth-generative-surface p-6 flex flex-col justify-between space-y-6">
+            <div className="flex flex-col sm:flex-row items-center gap-5 pb-6 border-b border-[#073568]/12 dark:border-white/15">
               <ErthLogo size="xl" />
               <div className="text-center sm:text-start">
-                <h2 className="font-display font-extrabold text-2xl text-[#08203a] dark:text-white">
+                <h2 className="font-display font-extrabold text-2xl text-[#073568] dark:text-white">
                   {isAr ? 'نادي إرث' : 'Erth Club'}
                 </h2>
-                <p className="text-sm font-semibold text-[#f97316] dark:text-[#fb923c] mt-1">
+                <p className="text-sm font-semibold text-[#F28C28] dark:text-[#FFA64D] mt-1">
                   {isAr ? 'نصنع الحاضر... ونترك إرث المستقبل' : 'Shaping the Present... Leaving Future Legacy'}
                 </p>
                 <p className="text-xs text-slate-600 dark:text-sky-50/80 mt-2 leading-relaxed">
@@ -137,10 +145,10 @@ export const ContactPage: React.FC<ContactPageProps> = ({
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-              <div className="rounded-xl erth-glass-subtle p-4 flex items-start gap-3">
-                <MapPin className="w-5 h-5 text-[#f97316] dark:text-[#fb923c] shrink-0 mt-0.5" />
+              <div className="rounded-xl erth-glass-subtle erth-3d-card p-4 flex items-start gap-3">
+                <MapPin className="w-5 h-5 text-[#F28C28] dark:text-[#FFA64D] shrink-0 mt-0.5" />
                 <div>
-                  <div className="font-display font-bold text-[#08203a] dark:text-white">
+                  <div className="font-display font-bold text-[#073568] dark:text-white">
                     {isAr ? 'الموقع' : 'Location'}
                   </div>
                   <div className="text-xs text-slate-600 dark:text-sky-50/80 mt-1">
@@ -149,10 +157,10 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 </div>
               </div>
 
-              <div className="rounded-xl erth-glass-subtle p-4 flex items-start gap-3">
-                <Clock className="w-5 h-5 text-[#f97316] dark:text-[#fb923c] shrink-0 mt-0.5" />
+              <div className="rounded-xl erth-glass-subtle erth-3d-card p-4 flex items-start gap-3">
+                <Clock className="w-5 h-5 text-[#F28C28] dark:text-[#FFA64D] shrink-0 mt-0.5" />
                 <div>
-                  <div className="font-display font-bold text-[#08203a] dark:text-white">
+                  <div className="font-display font-bold text-[#073568] dark:text-white">
                     {isAr ? 'ساعات العمل' : 'Working Hours'}
                   </div>
                   <div className="text-xs text-slate-600 dark:text-sky-50/80 mt-1 tabular-nums">
@@ -161,10 +169,10 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 </div>
               </div>
 
-              <div className="rounded-xl erth-glass-subtle p-4 flex items-start gap-3">
-                <Phone className="w-5 h-5 text-[#f97316] dark:text-[#fb923c] shrink-0 mt-0.5" />
+              <div className="rounded-xl erth-glass-subtle erth-3d-card p-4 flex items-start gap-3">
+                <Phone className="w-5 h-5 text-[#F28C28] dark:text-[#FFA64D] shrink-0 mt-0.5" />
                 <div>
-                  <div className="font-display font-bold text-[#08203a] dark:text-white">
+                  <div className="font-display font-bold text-[#073568] dark:text-white">
                     {isAr ? 'الهاتف' : 'Phone'}
                   </div>
                   <div className="text-xs text-slate-600 dark:text-sky-50/80 mt-1 font-mono tabular-nums" dir="ltr">
@@ -173,10 +181,10 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 </div>
               </div>
 
-              <div className="rounded-xl erth-glass-subtle p-4 flex items-start gap-3">
-                <Mail className="w-5 h-5 text-[#f97316] dark:text-[#fb923c] shrink-0 mt-0.5" />
+              <div className="rounded-xl erth-glass-subtle erth-3d-card p-4 flex items-start gap-3">
+                <Mail className="w-5 h-5 text-[#F28C28] dark:text-[#FFA64D] shrink-0 mt-0.5" />
                 <div>
-                  <div className="font-display font-bold text-[#08203a] dark:text-white">
+                  <div className="font-display font-bold text-[#073568] dark:text-white">
                     {isAr ? 'البريد الإلكتروني' : 'Email'}
                   </div>
                   <div className="text-xs text-slate-600 dark:text-sky-50/80 mt-1 font-mono">
@@ -186,13 +194,13 @@ export const ContactPage: React.FC<ContactPageProps> = ({
               </div>
             </div>
 
-            <div className="rounded-xl overflow-hidden border border-sky-900/15 dark:border-sky-300/20 h-44 relative">
+            <div className="rounded-xl erth-3d-frame overflow-hidden border border-[#073568]/15 dark:border-white/20 h-44 relative">
               <SafeImage
                 src={IMAGES.clubBuilding}
                 alt={isAr ? 'مقر نادي إرث' : 'Erth Club Headquarters'}
                 className="w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#021327]/85 via-transparent to-transparent flex items-end p-4">
+              <div className="absolute inset-0 bg-gradient-to-t from-[#031934]/88 via-transparent to-transparent flex items-end p-4">
                 <span className="text-xs font-semibold text-white">
                   {isAr ? 'دار الشباب مراكب قدور — سوق أهراس' : 'Dar El Chebab Marakeb Kaddour — Souk Ahras'}
                 </span>
@@ -202,7 +210,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
 
           {/* Interactive Contact Form */}
           <div className="lg:col-span-7 rounded-2xl erth-glass p-6 sm:p-8">
-            <h2 className="font-display font-bold text-xl text-[#08203a] dark:text-white mb-1">
+            <h2 className="font-display font-bold text-xl text-[#073568] dark:text-white mb-1">
               {isAr ? 'أرسل لنا رسالة' : 'Send Us a Message'}
             </h2>
             <p className="text-sm text-slate-600 dark:text-sky-100/75 mb-6">
@@ -231,7 +239,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-sky-50 mb-1.5">
+                  <label className="block text-xs font-bold text-[#073568] dark:text-sky-50 mb-1.5">
                     {isAr ? 'الاسم الكامل' : 'Full Name'}
                   </label>
                   <input
@@ -239,11 +247,11 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder={isAr ? 'أدخل اسمك الكامل' : 'Enter your full name'}
-                    className="w-full h-11 px-4 rounded-xl border border-sky-900/15 dark:border-sky-300/25 bg-white/75 dark:bg-[#021327]/55 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-100/45 focus:outline-none focus:border-[#0284c7] dark:focus:border-[#38bdf8]"
+                    className="w-full h-11 px-4 rounded-xl border border-[#073568]/18 dark:border-white/20 bg-white/80 dark:bg-[#03172e]/65 text-sm text-[#073568] dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-100/45 focus:outline-none focus:border-[#F28C28] dark:focus:border-[#F28C28]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-sky-50 mb-1.5">
+                  <label className="block text-xs font-bold text-[#073568] dark:text-sky-50 mb-1.5">
                     {isAr ? 'البريد الإلكتروني' : 'Email Address'}
                   </label>
                   <input
@@ -251,13 +259,13 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="name@example.com"
-                    className="w-full h-11 px-4 rounded-xl border border-sky-900/15 dark:border-sky-300/25 bg-white/75 dark:bg-[#021327]/55 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-100/45 focus:outline-none focus:border-[#0284c7] dark:focus:border-[#38bdf8]"
+                    className="w-full h-11 px-4 rounded-xl border border-[#073568]/18 dark:border-white/20 bg-white/80 dark:bg-[#03172e]/65 text-sm text-[#073568] dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-100/45 focus:outline-none focus:border-[#F28C28] dark:focus:border-[#F28C28]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-sky-50 mb-1.5">
+                <label className="block text-xs font-bold text-[#073568] dark:text-sky-50 mb-1.5">
                   {isAr ? 'الموضوع' : 'Subject'}
                 </label>
                 <input
@@ -265,12 +273,12 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
                   placeholder={isAr ? 'استفسار عن العضوية / شراكة / اقتراح' : 'Membership inquiry / Partnership / Suggestion'}
-                  className="w-full h-11 px-4 rounded-xl border border-sky-900/15 dark:border-sky-300/25 bg-white/75 dark:bg-[#021327]/55 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-100/45 focus:outline-none focus:border-[#0284c7] dark:focus:border-[#38bdf8]"
+                  className="w-full h-11 px-4 rounded-xl border border-[#073568]/18 dark:border-white/20 bg-white/80 dark:bg-[#03172e]/65 text-sm text-[#073568] dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-100/45 focus:outline-none focus:border-[#F28C28] dark:focus:border-[#F28C28]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-sky-50 mb-1.5">
+                <label className="block text-xs font-bold text-[#073568] dark:text-sky-50 mb-1.5">
                   {isAr ? 'نص الرسالة' : 'Message'}
                 </label>
                 <textarea
@@ -278,13 +286,13 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder={isAr ? 'اكتب رسالتك هنا...' : 'Write your message here...'}
-                  className="w-full p-4 rounded-xl border border-sky-900/15 dark:border-sky-300/25 bg-white/75 dark:bg-[#021327]/55 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-100/45 focus:outline-none focus:border-[#0284c7] dark:focus:border-[#38bdf8]"
+                  className="w-full p-4 rounded-xl border border-[#073568]/18 dark:border-white/20 bg-white/80 dark:bg-[#03172e]/65 text-sm text-[#073568] dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-100/45 focus:outline-none focus:border-[#F28C28] dark:focus:border-[#F28C28]"
                 />
               </div>
 
               <button
                 type="submit"
-                className="px-7 py-3 rounded-xl bg-gradient-to-l from-[#f97316] to-[#ea580c] hover:from-[#fb923c] hover:to-[#f97316] text-white font-bold text-sm inline-flex items-center gap-2 shadow-[0_8px_24px_rgba(249,115,22,0.4)] transition-all cursor-pointer"
+                className="px-7 py-3 rounded-xl erth-btn-vibrant font-bold text-sm inline-flex items-center gap-2 cursor-pointer"
               >
                 <Send className="w-4 h-4" />
                 <span>{isAr ? 'إرسال الرسالة' : 'Send Message'}</span>

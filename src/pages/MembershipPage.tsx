@@ -197,42 +197,55 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
   return (
     <div className="pb-12">
       {/* Subpage Hero Banner */}
-      <section className="relative h-64 sm:h-72 pt-16 flex items-center overflow-hidden bg-[#03172e] border-b border-sky-400/25">
+      <section className="relative h-64 sm:h-72 pt-16 flex items-center overflow-hidden bg-[#031934] border-b border-sky-300/20">
         <SafeImage
           src={IMAGES.heroSunset}
           alt={isAr ? 'العضوية والانضمام — نادي إرث' : 'Erth Club Membership'}
-          className="absolute inset-0 w-full h-full object-cover opacity-80"
+          className="absolute inset-0 w-full h-full object-cover opacity-75"
         />
         <div
           className={`absolute inset-0 ${
             isAr
-              ? 'bg-gradient-to-l from-[#021327]/96 via-[#052344]/80 to-[#083562]/40'
-              : 'bg-gradient-to-r from-[#021327]/96 via-[#052344]/80 to-[#083562]/40'
+              ? 'bg-gradient-to-l from-[#031934]/95 via-[#073568]/82 to-[#073568]/45'
+              : 'bg-gradient-to-r from-[#031934]/95 via-[#073568]/82 to-[#073568]/45'
           }`}
         />
+        <div
+          className="pointer-events-none absolute -top-20 end-10 w-72 h-72 rounded-full opacity-35 blur-3xl"
+          style={{ background: 'radial-gradient(circle, rgba(242,140,40,0.45), transparent 70%)' }}
+        />
+        <svg
+          className="pointer-events-none absolute -bottom-16 end-8 w-56 h-56 text-white/10"
+          viewBox="0 0 200 200"
+          fill="none"
+          aria-hidden="true"
+        >
+          <circle cx="100" cy="100" r="82" stroke="currentColor" strokeWidth="1" strokeDasharray="5 6" />
+          <circle cx="100" cy="100" r="52" stroke="#F28C28" strokeOpacity="0.4" strokeWidth="1" />
+        </svg>
 
         <div className="relative z-10 max-w-[1400px] mx-auto w-full px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-2 text-xs text-sky-100/80 mb-3">
             <button
               type="button"
               onClick={() => onNavigate('home')}
-              className="hover:text-[#38bdf8] inline-flex items-center gap-1 cursor-pointer"
+              className="hover:text-[#FFA64D] inline-flex items-center gap-1 cursor-pointer transition-colors"
             >
               <Home className="w-3.5 h-3.5" />
               <span>{isAr ? 'الرئيسية' : 'Home'}</span>
             </button>
             <span aria-hidden="true">/</span>
-            <span className="text-[#38bdf8] font-semibold">
+            <span className="text-[#FFA64D] font-semibold">
               {isAr ? 'العضوية والانضمام' : 'Membership & Joining'}
             </span>
           </div>
 
           <div className="flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-xl bg-white/10 backdrop-blur-xl border border-sky-300/25 text-[#fb923c] flex items-center justify-center shrink-0 shadow-[0_6px_18px_rgba(2,18,38,0.45)]">
+            <div className="w-12 h-12 rounded-xl bg-white/12 backdrop-blur-xl border border-white/25 text-[#FFA64D] flex items-center justify-center shrink-0 erth-3d-icon">
               <Users className="w-7 h-7" />
             </div>
             <div>
-              <h1 className="font-display font-extrabold text-2xl sm:text-4xl text-white">
+              <h1 className="font-display font-extrabold text-2xl sm:text-4xl text-white drop-shadow-sm">
                 {isAr ? 'العضوية والانضمام' : 'Membership & Joining'}
               </h1>
               <p className="text-sm text-sky-100/90 mt-1">
@@ -249,14 +262,14 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 mt-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* Right Column (RTL Start): Registration Form */}
-          <div className="lg:col-span-6 rounded-3xl erth-glass p-6 sm:p-8 flex flex-col justify-between">
+          <div className="lg:col-span-6 rounded-3xl erth-glass erth-generative-surface p-6 sm:p-8 flex flex-col justify-between">
             <div>
-              <div className="flex items-start gap-3 pb-4 border-b border-sky-900/10 dark:border-sky-300/18 mb-5">
-                <div className="w-10 h-10 rounded-xl bg-orange-500/12 dark:bg-white/10 border border-orange-500/30 dark:border-sky-300/25 text-[#f97316] dark:text-[#fb923c] flex items-center justify-center shrink-0 mt-0.5">
+              <div className="flex items-start gap-3 pb-4 border-b border-[#073568]/12 dark:border-sky-300/18 mb-5">
+                <div className="w-10 h-10 rounded-xl bg-[#F28C28]/15 dark:bg-white/10 border border-[#F28C28]/35 dark:border-sky-300/25 text-[#F28C28] dark:text-[#FFA64D] flex items-center justify-center shrink-0 mt-0.5 erth-3d-icon">
                   <UserPlus className="w-5 h-5" />
                 </div>
                 <div>
-                  <h2 className="font-display font-extrabold text-xl text-[#08203a] dark:text-white">
+                  <h2 className="font-display font-extrabold text-xl text-[#073568] dark:text-white">
                     {isAr ? 'استمارة التسجيل' : 'Registration Form'}
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-600 dark:text-sky-100/75 mt-1">
@@ -298,8 +311,8 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
                   {/* Right sub-column (RTL): Full Name, Phone, Interests */}
                   <div className="space-y-4">
                     <div>
-                      <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-sky-50 mb-1.5">
-                        <User className="w-3.5 h-3.5 text-[#f97316] dark:text-[#fb923c]" />
+                      <label className="flex items-center gap-1.5 text-xs font-bold text-[#073568] dark:text-sky-50 mb-1.5">
+                        <User className="w-3.5 h-3.5 text-[#F28C28] dark:text-[#FFA64D]" />
                         <span>{isAr ? 'الاسم الكامل *' : 'Full Name *'}</span>
                       </label>
                       <input
@@ -307,13 +320,13 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         placeholder={isAr ? 'أدخل اسمك الكامل' : 'Enter your full name'}
-                        className="w-full h-11 px-4 rounded-xl border border-sky-900/15 dark:border-sky-300/25 bg-white/75 dark:bg-[#021327]/55 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-100/45 focus:outline-none focus:border-[#0284c7] dark:focus:border-[#38bdf8]"
+                        className="w-full h-11 px-4 rounded-xl border border-[#073568]/15 dark:border-sky-300/25 bg-white/80 dark:bg-[#031934]/60 text-sm text-[#073568] dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-100/45 focus:outline-none focus:border-[#F28C28] dark:focus:border-[#F28C28] transition-colors"
                       />
                     </div>
 
                     <div>
-                      <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-sky-50 mb-1.5">
-                        <Phone className="w-3.5 h-3.5 text-[#f97316] dark:text-[#fb923c]" />
+                      <label className="flex items-center gap-1.5 text-xs font-bold text-[#073568] dark:text-sky-50 mb-1.5">
+                        <Phone className="w-3.5 h-3.5 text-[#F28C28] dark:text-[#FFA64D]" />
                         <span>{isAr ? 'رقم الهاتف *' : 'Phone Number *'}</span>
                       </label>
                       <input
@@ -321,19 +334,19 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder={isAr ? 'أدخل رقم هاتفك' : 'Enter your phone number'}
-                        className="w-full h-11 px-4 rounded-xl border border-sky-900/15 dark:border-sky-300/25 bg-white/75 dark:bg-[#021327]/55 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-100/45 focus:outline-none focus:border-[#0284c7] dark:focus:border-[#38bdf8]"
+                        className="w-full h-11 px-4 rounded-xl border border-[#073568]/15 dark:border-sky-300/25 bg-white/80 dark:bg-[#031934]/60 text-sm text-[#073568] dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-100/45 focus:outline-none focus:border-[#F28C28] dark:focus:border-[#F28C28] transition-colors"
                       />
                     </div>
 
                     <div>
-                      <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-sky-50 mb-1.5">
-                        <Star className="w-3.5 h-3.5 text-[#f97316] dark:text-[#fb923c]" />
+                      <label className="flex items-center gap-1.5 text-xs font-bold text-[#073568] dark:text-sky-50 mb-1.5">
+                        <Star className="w-3.5 h-3.5 text-[#F28C28] dark:text-[#FFA64D]" />
                         <span>{isAr ? 'التخصصات / الاهتمامات' : 'Specialties / Interests'}</span>
                       </label>
                       <select
                         value={committee}
                         onChange={(e) => setCommittee(e.target.value)}
-                        className="w-full h-11 px-4 rounded-xl border border-sky-900/15 dark:border-sky-300/25 bg-white/75 dark:bg-[#021327]/55 dark:[&>option]:bg-[#041d38] dark:[&>option]:text-white text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#0284c7] dark:focus:border-[#38bdf8]"
+                        className="w-full h-11 px-4 rounded-xl border border-[#073568]/15 dark:border-sky-300/25 bg-white/80 dark:bg-[#031934]/60 dark:[&>option]:bg-[#041d38] dark:[&>option]:text-white text-sm text-[#073568] dark:text-white focus:outline-none focus:border-[#F28C28] dark:focus:border-[#F28C28] transition-colors"
                       >
                         <option value="">{isAr ? 'اختر اهتماماتك' : 'Select your interests'}</option>
                         {ACTIVITY_CATEGORIES.map((cat) => (
@@ -348,14 +361,14 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
                   {/* Left sub-column (RTL): Age, Email, Personal Photo Upload */}
                   <div className="space-y-4">
                     <div>
-                      <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-sky-50 mb-1.5">
-                        <Calendar className="w-3.5 h-3.5 text-[#f97316] dark:text-[#fb923c]" />
+                      <label className="flex items-center gap-1.5 text-xs font-bold text-[#073568] dark:text-sky-50 mb-1.5">
+                        <Calendar className="w-3.5 h-3.5 text-[#F28C28] dark:text-[#FFA64D]" />
                         <span>{isAr ? 'العمر *' : 'Age *'}</span>
                       </label>
                       <select
                         value={age}
                         onChange={(e) => setAge(e.target.value)}
-                        className="w-full h-11 px-4 rounded-xl border border-sky-900/15 dark:border-sky-300/25 bg-white/75 dark:bg-[#021327]/55 dark:[&>option]:bg-[#041d38] dark:[&>option]:text-white text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#0284c7] dark:focus:border-[#38bdf8]"
+                        className="w-full h-11 px-4 rounded-xl border border-[#073568]/15 dark:border-sky-300/25 bg-white/80 dark:bg-[#031934]/60 dark:[&>option]:bg-[#041d38] dark:[&>option]:text-white text-sm text-[#073568] dark:text-white focus:outline-none focus:border-[#F28C28] dark:focus:border-[#F28C28] transition-colors"
                       >
                         <option value="">{isAr ? 'اختر عمرك' : 'Select your age'}</option>
                         {AGE_OPTIONS.map((yr) => (
@@ -367,8 +380,8 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
                     </div>
 
                     <div>
-                      <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-sky-50 mb-1.5">
-                        <Mail className="w-3.5 h-3.5 text-[#f97316] dark:text-[#fb923c]" />
+                      <label className="flex items-center gap-1.5 text-xs font-bold text-[#073568] dark:text-sky-50 mb-1.5">
+                        <Mail className="w-3.5 h-3.5 text-[#F28C28] dark:text-[#FFA64D]" />
                         <span>{isAr ? 'البريد الإلكتروني *' : 'Email Address *'}</span>
                       </label>
                       <input
@@ -376,13 +389,13 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder={isAr ? 'أدخل بريدك الإلكتروني' : 'Enter your email address'}
-                        className="w-full h-11 px-4 rounded-xl border border-sky-900/15 dark:border-sky-300/25 bg-white/75 dark:bg-[#021327]/55 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-100/45 focus:outline-none focus:border-[#0284c7] dark:focus:border-[#38bdf8]"
+                        className="w-full h-11 px-4 rounded-xl border border-[#073568]/15 dark:border-sky-300/25 bg-white/80 dark:bg-[#031934]/60 text-sm text-[#073568] dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-100/45 focus:outline-none focus:border-[#F28C28] dark:focus:border-[#F28C28] transition-colors"
                       />
                     </div>
 
                     <div>
-                      <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-sky-50 mb-1.5">
-                        <Camera className="w-3.5 h-3.5 text-[#f97316] dark:text-[#fb923c]" />
+                      <label className="flex items-center gap-1.5 text-xs font-bold text-[#073568] dark:text-sky-50 mb-1.5">
+                        <Camera className="w-3.5 h-3.5 text-[#F28C28] dark:text-[#FFA64D]" />
                         <span>{isAr ? 'الصورة الشخصية *' : 'Personal Photo *'}</span>
                       </label>
                       <input
@@ -414,8 +427,8 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
                         }}
                         className={`rounded-xl border border-dashed px-3 py-3 text-center transition-colors cursor-pointer ${
                           dragOver
-                            ? 'border-[#f97316] bg-orange-500/15'
-                            : 'border-sky-900/20 dark:border-sky-300/25 bg-white/60 dark:bg-[#021327]/45 hover:border-[#f97316] dark:hover:border-[#fb923c]'
+                            ? 'border-[#F28C28] bg-[#F28C28]/15'
+                            : 'border-[#073568]/20 dark:border-sky-300/25 bg-white/65 dark:bg-[#031934]/45 hover:border-[#F28C28] dark:hover:border-[#FFA64D]'
                         }`}
                       >
                         {avatarDataUrl ? (
@@ -423,10 +436,10 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
                             <img
                               src={avatarDataUrl}
                               alt={avatarFileName || 'Preview'}
-                              className="w-11 h-11 rounded-full object-cover border border-[#f97316]"
+                              className="w-11 h-11 rounded-full object-cover border border-[#F28C28]"
                             />
                             <div className="text-start min-w-0">
-                              <div className="text-xs font-semibold text-[#08203a] dark:text-white truncate max-w-[140px]">
+                              <div className="text-xs font-semibold text-[#073568] dark:text-white truncate max-w-[140px]">
                                 {avatarFileName}
                               </div>
                               <button
@@ -436,7 +449,7 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
                                   setAvatarDataUrl(null);
                                   setAvatarFileName('');
                                 }}
-                                className="text-[11px] text-[#0284c7] dark:text-[#38bdf8] hover:underline cursor-pointer"
+                                className="text-[11px] text-[#073568] dark:text-[#38bdf8] hover:underline cursor-pointer"
                               >
                                 {isAr ? 'تغيير الصورة' : 'Change photo'}
                               </button>
@@ -444,10 +457,10 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
                           </div>
                         ) : (
                           <div className="flex flex-col items-center gap-1">
-                            <div className="w-9 h-9 rounded-full bg-sky-500/15 dark:bg-white/10 border border-sky-500/30 dark:border-sky-300/25 flex items-center justify-center text-[#0284c7] dark:text-[#38bdf8]">
+                            <div className="w-9 h-9 rounded-full bg-[#073568]/10 dark:bg-white/10 border border-[#073568]/20 dark:border-sky-300/25 flex items-center justify-center text-[#073568] dark:text-[#38bdf8] erth-3d-icon">
                               <User className="w-4 h-4" />
                             </div>
-                            <span className="text-xs font-semibold text-slate-700 dark:text-sky-50">
+                            <span className="text-xs font-semibold text-[#073568] dark:text-sky-50">
                               {isAr ? 'اضغط لرفع الصورة أو اسحبها هنا' : 'Click to upload or drag & drop'}
                             </span>
                             <span className="text-[10px] text-slate-500 dark:text-sky-100/60">
@@ -464,8 +477,8 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
 
                 {/* Short Bio (Optional) */}
                 <div>
-                  <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-sky-50 mb-1.5">
-                    <MessageSquare className="w-3.5 h-3.5 text-[#f97316] dark:text-[#fb923c]" />
+                  <label className="flex items-center gap-1.5 text-xs font-bold text-[#073568] dark:text-sky-50 mb-1.5">
+                    <MessageSquare className="w-3.5 h-3.5 text-[#F28C28] dark:text-[#FFA64D]" />
                     <span>{isAr ? 'نبذة مختصرة عنك (اختياري)' : 'Short Bio (Optional)'}</span>
                   </label>
                   <textarea
@@ -477,7 +490,7 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
                         ? 'اكتب نبذة قصيرة عن نفسك، مهاراتك أو أي معلومات إضافية ترغب بمشاركتها.'
                         : 'Write a brief note about yourself, your skills, or interests.'
                     }
-                    className="w-full p-3.5 rounded-xl border border-sky-900/15 dark:border-sky-300/25 bg-white/75 dark:bg-[#021327]/55 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-100/45 focus:outline-none focus:border-[#0284c7] dark:focus:border-[#38bdf8]"
+                    className="w-full p-3.5 rounded-xl border border-[#073568]/15 dark:border-sky-300/25 bg-white/80 dark:bg-[#031934]/60 text-sm text-[#073568] dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-100/45 focus:outline-none focus:border-[#F28C28] dark:focus:border-[#F28C28] transition-colors"
                   />
                 </div>
 
@@ -488,14 +501,14 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
                     type="checkbox"
                     checked={acceptedTerms}
                     onChange={(e) => setAcceptedTerms(e.target.checked)}
-                    className="w-4 h-4 rounded accent-[#f97316] cursor-pointer"
+                    className="w-4 h-4 rounded accent-[#F28C28] cursor-pointer"
                   />
                   <label htmlFor="membership-terms" className="cursor-pointer">
                     {isAr ? 'أوافق على ' : 'I agree to the '}
                     <button
                       type="button"
                       onClick={() => setTermsModalOpen(true)}
-                      className="text-[#0284c7] dark:text-[#38bdf8] underline hover:opacity-80 cursor-pointer"
+                      className="text-[#073568] dark:text-[#38bdf8] underline hover:opacity-80 cursor-pointer"
                     >
                       {isAr ? 'الشروط والأحكام' : 'Terms & Conditions'}
                     </button>
@@ -503,7 +516,7 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
                     <button
                       type="button"
                       onClick={() => setTermsModalOpen(true)}
-                      className="text-[#0284c7] dark:text-[#38bdf8] underline hover:opacity-80 cursor-pointer"
+                      className="text-[#073568] dark:text-[#38bdf8] underline hover:opacity-80 cursor-pointer"
                     >
                       {isAr ? 'الخصوصية' : 'Privacy Policy'}
                     </button>
@@ -513,7 +526,7 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
 
                 <button
                   type="submit"
-                  className="w-full py-3.5 rounded-xl bg-gradient-to-l from-[#f97316] to-[#ea580c] hover:from-[#fb923c] hover:to-[#f97316] text-white font-bold text-sm inline-flex items-center justify-center gap-2 shadow-[0_8px_24px_rgba(249,115,22,0.4)] transition-all cursor-pointer"
+                  className="w-full py-3.5 rounded-xl erth-btn-vibrant font-bold text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Send className="w-4 h-4" />
                   <span>{isAr ? 'إرسال الطلب' : 'Submit Application'}</span>
@@ -525,13 +538,13 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
           {/* Left Column (RTL End): Conditions + Benefits + Promotional Banner */}
           <div className="lg:col-span-6 flex flex-col gap-5">
             {/* Membership Conditions Card */}
-            <div className="rounded-3xl erth-glass p-6">
+            <div className="rounded-3xl erth-glass erth-generative-surface p-6">
               <div className="flex items-start gap-3 mb-4">
-                <div className="w-10 h-10 rounded-xl bg-orange-500/12 dark:bg-white/10 border border-orange-500/30 dark:border-sky-300/25 text-[#f97316] dark:text-[#fb923c] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#F28C28]/15 dark:bg-white/10 border border-[#F28C28]/35 dark:border-sky-300/25 text-[#F28C28] dark:text-[#FFA64D] flex items-center justify-center shrink-0 erth-3d-icon">
                   <ClipboardCheck className="w-5 h-5" />
                 </div>
                 <div>
-                  <h2 className="font-display font-extrabold text-xl text-[#08203a] dark:text-white">
+                  <h2 className="font-display font-extrabold text-xl text-[#073568] dark:text-white">
                     {isAr ? 'شروط الانضمام' : 'Membership Conditions'}
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-600 dark:text-sky-100/75 mt-0.5">
@@ -548,10 +561,10 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
                   return (
                     <div
                       key={idx}
-                      className="rounded-2xl erth-glass-subtle px-3 py-4 flex flex-col items-center justify-center text-center gap-2.5"
+                      className="rounded-2xl erth-glass-subtle erth-3d-card px-3 py-4 flex flex-col items-center justify-center text-center gap-2.5"
                     >
-                      <Icon className="w-6 h-6 text-[#f97316] dark:text-[#fb923c]" />
-                      <p className="text-xs font-semibold text-slate-800 dark:text-sky-50 leading-relaxed">
+                      <Icon className="w-6 h-6 text-[#F28C28] dark:text-[#FFA64D]" />
+                      <p className="text-xs font-semibold text-[#073568] dark:text-sky-50 leading-relaxed">
                         {isAr ? cond.ar : cond.en}
                       </p>
                     </div>
@@ -561,14 +574,14 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
             </div>
 
             {/* Membership Benefits + Bottom Promotional Banner Card */}
-            <div className="rounded-3xl erth-glass p-6 flex-1 flex flex-col justify-between gap-5">
+            <div className="rounded-3xl erth-glass erth-generative-surface p-6 flex-1 flex flex-col justify-between gap-5">
               <div>
                 <div className="flex items-start gap-3 mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-orange-500/12 dark:bg-white/10 border border-orange-500/30 dark:border-sky-300/25 text-[#f97316] dark:text-[#fb923c] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-[#F28C28]/15 dark:bg-white/10 border border-[#F28C28]/35 dark:border-sky-300/25 text-[#F28C28] dark:text-[#FFA64D] flex items-center justify-center shrink-0 erth-3d-icon">
                     <Star className="w-5 h-5" />
                   </div>
                   <div>
-                    <h2 className="font-display font-extrabold text-xl text-[#08203a] dark:text-white">
+                    <h2 className="font-display font-extrabold text-xl text-[#073568] dark:text-white">
                       {isAr ? 'مميزات العضوية' : 'Membership Benefits'}
                     </h2>
                     <p className="text-xs sm:text-sm text-slate-600 dark:text-sky-100/75 mt-0.5">
@@ -585,12 +598,12 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
                     return (
                       <div
                         key={idx}
-                        className="rounded-2xl erth-glass-subtle px-2.5 py-4 flex flex-col items-center justify-center text-center gap-2.5"
+                        className="rounded-2xl erth-glass-subtle erth-3d-card px-2.5 py-4 flex flex-col items-center justify-center text-center gap-2.5"
                       >
-                        <div className="w-10 h-10 rounded-full border border-orange-500/40 dark:border-[#fb923c]/40 bg-orange-500/10 dark:bg-white/10 text-[#f97316] dark:text-[#fb923c] flex items-center justify-center shadow-[0_0_16px_rgba(249,115,22,0.2)]">
+                        <div className="w-10 h-10 rounded-full border border-[#F28C28]/45 bg-[#F28C28]/12 dark:bg-white/10 text-[#F28C28] dark:text-[#FFA64D] flex items-center justify-center erth-3d-icon">
                           <Icon className="w-5 h-5" />
                         </div>
-                        <p className="text-[11px] sm:text-xs font-semibold text-slate-800 dark:text-sky-50 leading-snug">
+                        <p className="text-[11px] sm:text-xs font-semibold text-[#073568] dark:text-sky-50 leading-snug">
                           {isAr ? benefit.ar : benefit.en}
                         </p>
                       </div>
@@ -600,25 +613,29 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
               </div>
 
               {/* Bottom Promotional Banner */}
-              <div className="relative rounded-2xl overflow-hidden border border-sky-900/15 dark:border-sky-300/25 h-36 sm:h-40 flex items-center px-6 bg-[#03172e]">
+              <div className="relative rounded-2xl overflow-hidden border border-[#073568]/15 dark:border-sky-300/25 h-36 sm:h-40 flex items-center px-6 bg-[#031934] erth-3d-frame erth-generative-surface">
                 <SafeImage
                   src={IMAGES.outdoorTeam}
                   alt={isAr ? 'معاً .. نصنع فرقاً' : 'Together .. Making a Difference'}
-                  className="absolute inset-0 w-full h-full object-cover opacity-80"
+                  className="absolute inset-0 w-full h-full object-cover opacity-75"
                 />
                 <div
                   className={`absolute inset-0 ${
                     isAr
-                      ? 'bg-gradient-to-l from-[#021327]/95 via-[#052344]/80 to-[#083562]/35'
-                      : 'bg-gradient-to-r from-[#021327]/95 via-[#052344]/80 to-[#083562]/35'
+                      ? 'bg-gradient-to-l from-[#031934]/95 via-[#073568]/82 to-[#073568]/35'
+                      : 'bg-gradient-to-r from-[#031934]/95 via-[#073568]/82 to-[#073568]/35'
                   }`}
+                />
+                <div
+                  className="pointer-events-none absolute -top-10 end-4 w-44 h-44 rounded-full opacity-40 blur-2xl"
+                  style={{ background: 'radial-gradient(circle, rgba(242,140,40,0.45), transparent 70%)' }}
                 />
                 <div className="relative z-10 flex items-center gap-4">
                   <ErthLogo size="md" className="shrink-0" />
                   <div>
-                    <h3 className="font-display font-extrabold text-xl sm:text-2xl text-white">
+                    <h3 className="font-display font-extrabold text-xl sm:text-2xl text-white drop-shadow-sm">
                       {isAr ? 'معاً .. ' : 'Together .. '}
-                      <span className="text-[#fb923c]">
+                      <span className="text-[#F28C28]">
                         {isAr ? 'نصنع فرقاً' : 'We Make a Difference'}
                       </span>
                     </h3>
@@ -637,16 +654,16 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
 
       {/* Terms & Privacy Modal */}
       {termsModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#021226]/75 backdrop-blur-md">
-          <div className="w-full max-w-lg rounded-2xl erth-glass p-6">
-            <div className="flex items-center justify-between border-b border-sky-900/10 dark:border-sky-300/18 pb-3 mb-4">
-              <h3 className="font-display font-bold text-lg text-[#08203a] dark:text-white">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#031934]/78 backdrop-blur-md">
+          <div className="w-full max-w-lg rounded-2xl erth-glass erth-generative-surface p-6">
+            <div className="flex items-center justify-between border-b border-[#073568]/12 dark:border-sky-300/18 pb-3 mb-4">
+              <h3 className="font-display font-bold text-lg text-[#073568] dark:text-white">
                 {isAr ? 'الشروط والأحكام وسياسة الخصوصية' : 'Terms & Privacy Policy'}
               </h3>
               <button
                 type="button"
                 onClick={() => setTermsModalOpen(false)}
-                className="p-1.5 rounded-lg hover:bg-sky-950/5 dark:hover:bg-white/10 cursor-pointer"
+                className="p-1.5 rounded-lg hover:bg-[#073568]/8 dark:hover:bg-white/10 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -660,7 +677,7 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
               <button
                 type="button"
                 onClick={() => setTermsModalOpen(false)}
-                className="px-5 py-2 rounded-xl bg-gradient-to-l from-[#f97316] to-[#ea580c] hover:from-[#fb923c] hover:to-[#f97316] text-white text-xs font-bold shadow-[0_6px_20px_rgba(249,115,22,0.4)] cursor-pointer"
+                className="px-5 py-2 rounded-xl erth-btn-vibrant text-xs font-bold cursor-pointer"
               >
                 {isAr ? 'موافق' : 'Understood'}
               </button>

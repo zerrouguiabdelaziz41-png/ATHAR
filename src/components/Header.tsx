@@ -90,8 +90,8 @@ export const Header: React.FC<HeaderProps> = ({
       <header
         className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 ${
           isTransparentHero
-            ? 'bg-gradient-to-b from-[#021327]/55 via-[#021327]/20 to-transparent border-b border-transparent shadow-none'
-            : 'border-b border-sky-900/10 dark:border-sky-300/18 bg-white/78 dark:bg-[#03172e]/74 backdrop-blur-2xl shadow-[0_8px_32px_rgba(2,19,39,0.08)] dark:shadow-[0_10px_36px_rgba(1,10,22,0.55)]'
+            ? 'bg-gradient-to-b from-[#031934]/70 via-[#073568]/28 to-transparent border-b border-white/10 backdrop-blur-[6px] shadow-none'
+            : 'border-b border-[#073568]/12 dark:border-white/15 bg-white/82 dark:bg-[#041a35]/80 backdrop-blur-2xl shadow-[0_12px_36px_rgba(7,53,104,0.12)] dark:shadow-[0_14px_40px_rgba(1,10,24,0.65)]'
         }`}
       >
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
@@ -99,13 +99,13 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={() => handleNavClick('home')}
-            className="flex items-center gap-3 text-start shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f97316] rounded-xl p-1"
+            className="flex items-center gap-3 text-start shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F28C28] rounded-xl p-1"
           >
-            <ErthLogo size="sm" className="w-[46px] h-[46px] group-hover:scale-105 transition-transform" />
+            <ErthLogo size="sm" className="w-[46px] h-[46px] group-hover:scale-105 drop-shadow-[0_6px_14px_rgba(7,53,104,0.35)] transition-transform" />
             <div className="leading-tight">
               <div
                 className={`font-display font-bold text-base sm:text-lg whitespace-nowrap transition-colors ${
-                  isTransparentHero ? 'text-white drop-shadow-sm' : 'text-[#08203a] dark:text-white'
+                  isTransparentHero ? 'text-white drop-shadow-sm' : 'text-[#073568] dark:text-white'
                 }`}
               >
                 {isAr ? 'نادي إرث' : 'Erth Club'}
@@ -113,8 +113,8 @@ export const Header: React.FC<HeaderProps> = ({
               <div
                 className={`text-[11px] font-medium whitespace-nowrap transition-colors ${
                   isTransparentHero
-                    ? 'text-sky-200/95'
-                    : 'text-[#0284c7] dark:text-[#38bdf8]'
+                    ? 'text-sky-100/95'
+                    : 'text-[#073568]/80 dark:text-[#38bdf8]'
                 }`}
               >
                 {isAr
@@ -136,19 +136,19 @@ export const Header: React.FC<HeaderProps> = ({
                   key={item.id}
                   type="button"
                   onClick={() => handleNavClick(item.id)}
-                  className={`relative py-2 text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f97316] rounded ${
+                  className={`relative py-2 text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F28C28] rounded ${
                     active
                       ? isTransparentHero
-                        ? 'text-[#fb923c] font-bold'
-                        : 'text-[#f97316] dark:text-[#fb923c] font-bold'
+                        ? 'text-[#FFA64D] font-bold'
+                        : 'text-[#F28C28] dark:text-[#FFA64D] font-bold'
                       : isTransparentHero
                         ? 'text-white/90 hover:text-white'
-                        : 'text-slate-700 hover:text-[#08203a] dark:text-sky-50/85 dark:hover:text-white'
+                        : 'text-[#073568]/85 hover:text-[#073568] dark:text-sky-50/85 dark:hover:text-white'
                   }`}
                 >
                   {isAr ? item.ar : item.en}
                   {active && (
-                    <span className="absolute inset-x-0 -bottom-[1px] h-[2px] bg-[#f97316] rounded-full shadow-[0_0_10px_rgba(249,115,22,0.7)]" />
+                    <span className="absolute inset-x-0 -bottom-[1px] h-[2.5px] bg-gradient-to-l from-[#FFA64D] via-[#F28C28] to-[#D97214] rounded-full shadow-[0_0_12px_rgba(242,140,40,0.85)]" />
                   )}
                 </button>
               );
@@ -163,30 +163,30 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={onToggleLanguage}
               title={isAr ? 'Switch to English' : 'التبديل إلى العربية'}
               aria-label={isAr ? 'تبديل اللغة' : 'Switch Language'}
-              className={`h-9 p-1 rounded-full border backdrop-blur-md flex items-center gap-0.5 cursor-pointer transition-colors ${
+              className={`h-9 p-1 rounded-full border backdrop-blur-xl flex items-center gap-0.5 cursor-pointer transition-all shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] ${
                 isTransparentHero
-                  ? 'border-white/30 bg-white/10 hover:border-white/55'
-                  : 'border-sky-900/15 dark:border-sky-300/25 bg-white/65 dark:bg-white/10 hover:border-[#f97316] dark:hover:border-sky-300/45'
+                  ? 'border-white/30 bg-white/12 hover:border-white/55'
+                  : 'border-[#073568]/18 dark:border-white/20 bg-white/75 dark:bg-[#073568]/50 hover:border-[#F28C28] dark:hover:border-[#F28C28]'
               }`}
             >
               <span
-                className={`px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide transition-colors ${
+                className={`px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide transition-all ${
                   !isAr
-                    ? 'bg-[#f97316] text-white shadow-sm'
+                    ? 'bg-gradient-to-l from-[#FFA64D] to-[#F28C28] text-white shadow-[0_4px_12px_rgba(242,140,40,0.45)]'
                     : isTransparentHero
                       ? 'text-white/85'
-                      : 'text-slate-600 dark:text-sky-100/80'
+                      : 'text-[#073568]/80 dark:text-sky-100/80'
                 }`}
               >
                 EN
               </span>
               <span
-                className={`px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide transition-colors ${
+                className={`px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide transition-all ${
                   isAr
-                    ? 'bg-[#f97316] text-white shadow-sm'
+                    ? 'bg-gradient-to-l from-[#FFA64D] to-[#F28C28] text-white shadow-[0_4px_12px_rgba(242,140,40,0.45)]'
                     : isTransparentHero
                       ? 'text-white/85'
-                      : 'text-slate-600 dark:text-sky-100/80'
+                      : 'text-[#073568]/80 dark:text-sky-100/80'
                 }`}
               >
                 AR
@@ -199,10 +199,10 @@ export const Header: React.FC<HeaderProps> = ({
                 <button
                   type="button"
                   onClick={handleOpenLogin}
-                  className={`h-9 px-4 rounded-full border backdrop-blur-md text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
+                  className={`h-9 px-4 rounded-full border backdrop-blur-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] ${
                     isTransparentHero
-                      ? 'border-white/35 bg-white/10 hover:bg-white/20 text-white'
-                      : 'border-sky-900/15 dark:border-sky-300/25 bg-white/65 hover:bg-white dark:bg-white/10 dark:hover:bg-white/20 text-[#08203a] dark:text-white'
+                      ? 'border-white/35 bg-white/12 hover:bg-white/22 text-white'
+                      : 'border-[#073568]/18 dark:border-white/20 bg-white/75 hover:bg-white dark:bg-[#073568]/50 dark:hover:bg-[#073568]/80 text-[#073568] dark:text-white'
                   }`}
                 >
                   <LogIn className="w-3.5 h-3.5" />
@@ -211,7 +211,7 @@ export const Header: React.FC<HeaderProps> = ({
                 <button
                   type="button"
                   onClick={() => handleNavClick('membership')}
-                  className="h-9 px-4 rounded-full bg-gradient-to-l from-[#f97316] to-[#ea580c] hover:from-[#fb923c] hover:to-[#f97316] text-white text-xs font-bold shadow-[0_6px_20px_rgba(249,115,22,0.38)] transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+                  className="h-9 px-4 rounded-full erth-btn-vibrant text-xs font-bold flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
                 >
                   <UserPlus className="w-3.5 h-3.5" />
                   <span>{isAr ? 'انضم إلينا' : 'Join Now'}</span>
@@ -226,10 +226,10 @@ export const Header: React.FC<HeaderProps> = ({
                   title={isAr ? 'حسابي' : 'My Account'}
                   className={`h-9 px-3.5 rounded-full border transition-all flex items-center gap-2 cursor-pointer text-xs font-bold ${
                     currentPage === 'account' || accountMenuOpen
-                      ? 'border-[#f97316] bg-[#f97316] text-white shadow-[0_6px_22px_rgba(249,115,22,0.42)]'
+                      ? 'border-[#F28C28] bg-gradient-to-l from-[#FFA64D] to-[#F28C28] text-white shadow-[0_6px_22px_rgba(242,140,40,0.48)]'
                       : isTransparentHero
-                        ? 'border-white/35 bg-white/10 hover:bg-white/20 backdrop-blur-md text-white hover:border-[#f97316]'
-                        : 'border-sky-900/15 dark:border-sky-300/25 bg-white/65 dark:bg-white/10 backdrop-blur-xl text-[#08203a] dark:text-white hover:border-[#f97316]'
+                        ? 'border-white/35 bg-white/12 hover:bg-white/22 backdrop-blur-xl text-white hover:border-[#F28C28]'
+                        : 'border-[#073568]/18 dark:border-white/20 bg-white/75 dark:bg-[#073568]/50 backdrop-blur-xl text-[#073568] dark:text-white hover:border-[#F28C28]'
                   }`}
                 >
                   <User className="w-3.5 h-3.5" />
@@ -257,7 +257,7 @@ export const Header: React.FC<HeaderProps> = ({
                         <button
                           type="button"
                           onClick={() => handleNavClick('account')}
-                          className="w-full text-start px-3 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-l from-[#f97316] to-[#ea580c] hover:from-[#fb923c] hover:to-[#f97316] text-white shadow-[0_6px_20px_rgba(249,115,22,0.35)] transition-colors flex items-center gap-2.5 cursor-pointer"
+                          className="w-full text-start px-3 py-2.5 rounded-xl text-sm font-semibold erth-btn-vibrant flex items-center gap-2.5 cursor-pointer"
                         >
                           <LayoutDashboard className="w-4 h-4 shrink-0" />
                           <span>{isAr ? 'فتح لوحة الحساب' : 'Open Account Portal'}</span>
@@ -265,9 +265,9 @@ export const Header: React.FC<HeaderProps> = ({
                         <button
                           type="button"
                           onClick={() => handleNavClick('membership')}
-                          className="w-full text-start px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-sky-50 hover:bg-sky-900/5 dark:hover:bg-white/10 transition-colors flex items-center gap-2.5 cursor-pointer"
+                          className="w-full text-start px-3 py-2 rounded-xl text-xs font-semibold text-[#073568] dark:text-sky-50 hover:bg-[#073568]/8 dark:hover:bg-white/10 transition-colors flex items-center gap-2.5 cursor-pointer"
                         >
-                          <UserPlus className="w-4 h-4 text-[#f97316] dark:text-[#fb923c] shrink-0" />
+                          <UserPlus className="w-4 h-4 text-[#F28C28] dark:text-[#FFA64D] shrink-0" />
                           <span>{isAr ? 'بوابة العضوية' : 'Membership'}</span>
                         </button>
                         <button
@@ -295,10 +295,10 @@ export const Header: React.FC<HeaderProps> = ({
                 type="button"
                 onClick={handleOpenLogin}
                 aria-label={isAr ? 'تسجيل الدخول' : 'Sign In'}
-                className={`sm:hidden h-9 w-9 rounded-full border backdrop-blur-md flex items-center justify-center cursor-pointer ${
+                className={`sm:hidden h-9 w-9 rounded-full border backdrop-blur-xl flex items-center justify-center cursor-pointer ${
                   isTransparentHero
-                    ? 'border-white/35 bg-white/10 text-white'
-                    : 'border-sky-900/15 dark:border-sky-300/25 bg-white/65 dark:bg-white/10 text-[#08203a] dark:text-white'
+                    ? 'border-white/35 bg-white/12 text-white'
+                    : 'border-[#073568]/18 dark:border-white/20 bg-white/75 dark:bg-[#073568]/50 text-[#073568] dark:text-white'
                 }`}
               >
                 <User className="w-4 h-4" />
@@ -310,10 +310,10 @@ export const Header: React.FC<HeaderProps> = ({
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label={isAr ? 'القائمة' : 'Menu'}
-              className={`lg:hidden h-9 w-9 rounded-xl border backdrop-blur-md flex items-center justify-center cursor-pointer ${
+              className={`lg:hidden h-9 w-9 rounded-xl border backdrop-blur-xl flex items-center justify-center cursor-pointer ${
                 isTransparentHero
-                  ? 'border-white/35 bg-white/10 text-white'
-                  : 'border-sky-900/15 dark:border-sky-300/25 bg-white/65 dark:bg-white/10 text-[#08203a] dark:text-white'
+                  ? 'border-white/35 bg-white/12 text-white'
+                  : 'border-[#073568]/18 dark:border-white/20 bg-white/75 dark:bg-[#073568]/50 text-[#073568] dark:text-white'
               }`}
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -323,7 +323,7 @@ export const Header: React.FC<HeaderProps> = ({
 
         {/* Mobile Nav Drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-sky-900/10 dark:border-sky-300/18 bg-white/92 dark:bg-[#041d38]/95 backdrop-blur-2xl px-4 py-3 space-y-1">
+          <div className="lg:hidden border-t border-[#073568]/12 dark:border-white/15 bg-white/92 dark:bg-[#041a35]/94 backdrop-blur-2xl px-4 py-3 space-y-1 shadow-[0_18px_40px_rgba(7,53,104,0.2)]">
             {NAV_ITEMS.map((item) => {
               const active = currentPage === item.id;
               return (
@@ -333,26 +333,26 @@ export const Header: React.FC<HeaderProps> = ({
                   onClick={() => handleNavClick(item.id)}
                   className={`w-full text-start px-3 py-2.5 rounded-xl text-sm font-medium transition-colors cursor-pointer ${
                     active
-                      ? 'bg-[#f97316] text-white'
-                      : 'text-slate-700 dark:text-sky-50 hover:bg-sky-900/5 dark:hover:bg-white/10'
+                      ? 'erth-btn-vibrant'
+                      : 'text-[#073568] dark:text-sky-50 hover:bg-[#073568]/6 dark:hover:bg-white/10'
                   }`}
                 >
                   {isAr ? item.ar : item.en}
                 </button>
               );
             })}
-            <div className="pt-2 border-t border-sky-900/10 dark:border-sky-300/18 grid grid-cols-2 gap-2">
+            <div className="pt-2 border-t border-[#073568]/10 dark:border-white/15 grid grid-cols-2 gap-2">
               <button
                 type="button"
                 onClick={handleOpenLogin}
-                className="px-3 py-2.5 rounded-xl text-sm font-bold bg-[#f97316] hover:bg-[#fb923c] text-white shadow-[0_6px_20px_rgba(249,115,22,0.38)] text-center cursor-pointer"
+                className="px-3 py-2.5 rounded-xl text-sm font-bold erth-btn-vibrant text-center cursor-pointer"
               >
                 {isAr ? 'تسجيل الدخول' : 'Sign In'}
               </button>
               <button
                 type="button"
                 onClick={() => handleNavClick('membership')}
-                className="px-3 py-2.5 rounded-xl text-sm font-bold border border-[#0284c7] dark:border-[#38bdf8] text-[#0284c7] dark:text-[#38bdf8] text-center cursor-pointer"
+                className="px-3 py-2.5 rounded-xl text-sm font-bold border border-[#073568]/35 dark:border-[#38bdf8] text-[#073568] dark:text-[#38bdf8] text-center cursor-pointer"
               >
                 {isAr ? 'الانضمام' : 'Join Now'}
               </button>
@@ -363,13 +363,13 @@ export const Header: React.FC<HeaderProps> = ({
 
       {/* Sign In Modal */}
       {loginModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#021226]/75 backdrop-blur-md">
-          <div className="w-full max-w-md rounded-2xl erth-glass p-6">
-            <div className="flex items-center justify-between border-b border-sky-900/10 dark:border-sky-300/18 pb-3 mb-5">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#021226]/78 backdrop-blur-md">
+          <div className="w-full max-w-md rounded-2xl erth-glass erth-generative-surface p-6">
+            <div className="flex items-center justify-between border-b border-[#073568]/12 dark:border-white/15 pb-3 mb-5">
               <div className="flex items-center gap-2.5">
                 <ErthLogo size="sm" />
                 <div>
-                  <h2 className="font-display font-bold text-base text-[#08203a] dark:text-white">
+                  <h2 className="font-display font-bold text-base text-[#073568] dark:text-white">
                     {isAr ? 'تسجيل الدخول — نادي إرث' : 'Sign In — Erth Club'}
                   </h2>
                   <p className="text-xs text-slate-500 dark:text-sky-200/75">
@@ -380,7 +380,7 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 type="button"
                 onClick={() => setLoginModalOpen(false)}
-                className="p-1.5 rounded-lg hover:bg-sky-900/5 dark:hover:bg-white/10 cursor-pointer"
+                className="p-1.5 rounded-lg hover:bg-[#073568]/8 dark:hover:bg-white/10 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -388,7 +388,7 @@ export const Header: React.FC<HeaderProps> = ({
 
             <form onSubmit={handleLoginSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-sky-50 mb-1.5">
+                <label className="block text-xs font-bold text-[#073568] dark:text-sky-50 mb-1.5">
                   {isAr ? 'البريد الإلكتروني' : 'Email'}
                 </label>
                 <input
@@ -397,12 +397,12 @@ export const Header: React.FC<HeaderProps> = ({
                   value={loginEmail}
                   onChange={(e) => setLoginEmail(e.target.value)}
                   placeholder="name@example.com"
-                  className="w-full h-10 px-3.5 rounded-xl border border-sky-900/15 dark:border-sky-300/25 bg-white/75 dark:bg-[#021327]/55 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-100/45 focus:outline-none focus:border-[#0284c7] dark:focus:border-[#38bdf8]"
+                  className="w-full h-10 px-3.5 rounded-xl border border-[#073568]/18 dark:border-white/20 bg-white/80 dark:bg-[#03172e]/65 text-sm text-[#073568] dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-100/45 focus:outline-none focus:border-[#F28C28] dark:focus:border-[#F28C28]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-sky-50 mb-1.5">
+                <label className="block text-xs font-bold text-[#073568] dark:text-sky-50 mb-1.5">
                   {isAr ? 'كلمة المرور' : 'Password'}
                 </label>
                 <input
@@ -411,13 +411,13 @@ export const Header: React.FC<HeaderProps> = ({
                   value={loginPassword}
                   onChange={(e) => setLoginPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full h-10 px-3.5 rounded-xl border border-sky-900/15 dark:border-sky-300/25 bg-white/75 dark:bg-[#021327]/55 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-100/45 focus:outline-none focus:border-[#0284c7] dark:focus:border-[#38bdf8]"
+                  className="w-full h-10 px-3.5 rounded-xl border border-[#073568]/18 dark:border-white/20 bg-white/80 dark:bg-[#03172e]/65 text-sm text-[#073568] dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-100/45 focus:outline-none focus:border-[#F28C28] dark:focus:border-[#F28C28]"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full py-2.5 rounded-xl bg-gradient-to-l from-[#f97316] to-[#ea580c] hover:from-[#fb923c] hover:to-[#f97316] text-white font-bold text-sm shadow-[0_8px_24px_rgba(249,115,22,0.4)] transition-all cursor-pointer"
+                className="w-full py-2.5 rounded-xl erth-btn-vibrant font-bold text-sm cursor-pointer"
               >
                 {isAr ? 'دخول إلى الحساب' : 'Sign In'}
               </button>

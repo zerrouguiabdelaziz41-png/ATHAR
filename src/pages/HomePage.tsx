@@ -90,16 +90,37 @@ export const HomePage: React.FC<HomePageProps> = ({
         <SafeImage
           src={currentSlide.image}
           alt={isAr ? currentSlide.eyebrow.ar : currentSlide.eyebrow.en}
-          className="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-500"
+          className="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-500 scale-[1.02]"
         />
-        {/* Deep ocean navy atmospheric wash over hero photography */}
+        {/* Deep #073568 atmospheric wash & vibrant #F28C28 rim bloom over hero photography */}
         <div
           className={`absolute inset-0 ${
             isAr
-              ? 'bg-gradient-to-l from-[#021327]/95 via-[#052344]/76 to-[#083562]/32'
-              : 'bg-gradient-to-r from-[#021327]/95 via-[#052344]/76 to-[#083562]/32'
+              ? 'bg-gradient-to-l from-[#031934]/96 via-[#073568]/80 to-[#073568]/32'
+              : 'bg-gradient-to-r from-[#031934]/96 via-[#073568]/80 to-[#073568]/32'
           }`}
         />
+        <div
+          className="pointer-events-none absolute inset-0 opacity-45"
+          style={{
+            background:
+              'radial-gradient(circle at 20% 28%, rgba(242, 140, 40, 0.22), transparent 48%)',
+          }}
+          aria-hidden="true"
+        />
+        {/* Subtle generative orbital geometry in Hero */}
+        <svg
+          className="pointer-events-none absolute inset-0 w-full h-full opacity-[0.14]"
+          viewBox="0 0 1200 600"
+          preserveAspectRatio="xMidYMid slice"
+          aria-hidden="true"
+        >
+          <g fill="none" stroke="#FFFFFF" strokeWidth="0.8">
+            <circle cx={isAr ? '220' : '980'} cy="250" r="180" strokeDasharray="5 7" />
+            <circle cx={isAr ? '220' : '980'} cy="250" r="270" stroke="#F28C28" strokeOpacity="0.65" />
+            <circle cx={isAr ? '220' : '980'} cy="250" r="360" strokeDasharray="2 9" />
+          </g>
+        </svg>
         <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#f4f8fc] dark:from-[#03172e] via-[#f4f8fc]/45 dark:via-[#03172e]/65 to-transparent" />
 
         <div className="relative z-10 max-w-[1400px] mx-auto w-full px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-28">
@@ -108,9 +129,9 @@ export const HomePage: React.FC<HomePageProps> = ({
               {isAr ? currentSlide.eyebrow.ar : currentSlide.eyebrow.en}
             </p>
 
-            <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-[56px] leading-[1.14] text-white mb-4">
+            <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-[56px] leading-[1.14] text-white mb-4 drop-shadow-[0_6px_22px_rgba(2,18,38,0.55)]">
               {isAr ? currentSlide.titlePart1.ar : currentSlide.titlePart1.en}{' '}
-              <span className="text-[#fb923c] block sm:inline">
+              <span className="text-[#F28C28] drop-shadow-[0_4px_18px_rgba(242,140,40,0.45)] block sm:inline">
                 {isAr ? currentSlide.titleHighlight.ar : currentSlide.titleHighlight.en}
               </span>
             </h1>
@@ -123,7 +144,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('activities')}
-                className="px-7 py-3 rounded-full bg-gradient-to-l from-[#f97316] to-[#ea580c] hover:from-[#fb923c] hover:to-[#f97316] text-white font-bold text-sm sm:text-base transition-all inline-flex items-center gap-2.5 shadow-[0_10px_28px_rgba(249,115,22,0.45)] hover:shadow-[0_12px_32px_rgba(249,115,22,0.58)] cursor-pointer whitespace-nowrap"
+                className="px-7 py-3 rounded-full erth-btn-vibrant font-bold text-sm sm:text-base inline-flex items-center gap-2.5 cursor-pointer whitespace-nowrap"
               >
                 <span>{isAr ? 'اكتشف أنشطتنا' : 'Explore Activities'}</span>
                 <ArrowIcon className="w-4 h-4" />
@@ -132,10 +153,10 @@ export const HomePage: React.FC<HomePageProps> = ({
               <button
                 type="button"
                 onClick={() => setVideoModalOpen(true)}
-                className="px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-sky-300/35 backdrop-blur-xl text-white font-semibold text-sm sm:text-base transition-all inline-flex items-center gap-2.5 cursor-pointer whitespace-nowrap"
+                className="px-5 py-2.5 rounded-full bg-white/12 hover:bg-white/22 border border-white/30 backdrop-blur-2xl text-white font-semibold text-sm sm:text-base transition-all inline-flex items-center gap-2.5 shadow-[0_10px_28px_rgba(3,23,46,0.35),inset_0_1px_0_rgba(255,255,255,0.28)] hover:-translate-y-0.5 cursor-pointer whitespace-nowrap"
               >
-                <span className="w-7 h-7 rounded-full bg-orange-500/25 border border-orange-400/45 flex items-center justify-center">
-                  <Play className="w-3.5 h-3.5 fill-current text-[#fb923c]" />
+                <span className="w-7 h-7 rounded-full bg-[#F28C28]/25 border border-[#F28C28]/55 flex items-center justify-center shadow-[0_0_12px_rgba(242,140,40,0.4)]">
+                  <Play className="w-3.5 h-3.5 fill-current text-[#FFA64D]" />
                 </span>
                 <span>{isAr ? 'شاهد الفيديو' : 'Watch Video'}</span>
               </button>
@@ -152,7 +173,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 onClick={() => setActiveSlide(idx)}
                 className={`h-2 rounded-full transition-all cursor-pointer ${
                   idx === activeSlide
-                    ? 'w-7 bg-[#f97316]'
+                    ? 'w-8 bg-gradient-to-l from-[#FFA64D] to-[#F28C28] shadow-[0_0_12px_rgba(242,140,40,0.75)]'
                     : 'w-2 bg-white/40 hover:bg-white/75'
                 }`}
               />
@@ -164,9 +185,9 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* Main Content Container */}
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         {/* Club Activities 9-Category Frosted Glass Card */}
-        <section className="-mt-16 relative z-20 rounded-3xl erth-glass p-6 sm:p-8">
+        <section className="-mt-16 relative z-20 rounded-3xl erth-glass erth-generative-surface p-6 sm:p-8">
           <div className="text-center mb-6">
-            <h2 className="font-display font-bold text-xl sm:text-2xl text-[#08203a] dark:text-white">
+            <h2 className="font-display font-bold text-xl sm:text-2xl text-[#073568] dark:text-white">
               {isAr ? 'أنشطة النادي' : 'Club Activities'}
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-sky-100/75 mt-1">
@@ -185,15 +206,15 @@ export const HomePage: React.FC<HomePageProps> = ({
                   key={cat.id}
                   type="button"
                   onClick={() => onSelectCategory(cat.id)}
-                  className="group rounded-2xl erth-glass-subtle hover:border-[#f97316] dark:hover:border-[#fb923c]/75 hover:bg-white/88 dark:hover:bg-[#083562]/55 px-4 py-5 flex flex-col items-center justify-center gap-2.5 transition-all cursor-pointer"
+                  className="group rounded-2xl erth-glass-subtle erth-3d-card hover:border-[#F28C28] dark:hover:border-[#FFA64D]/80 hover:bg-white/92 dark:hover:bg-[#073568]/65 px-4 py-5 flex flex-col items-center justify-center gap-2.5 cursor-pointer"
                 >
                   <span
-                    className="flex items-center justify-center transition-transform group-hover:-translate-y-0.5"
+                    className="w-12 h-12 rounded-xl bg-white/80 dark:bg-white/10 border border-[#073568]/10 dark:border-white/15 erth-3d-icon flex items-center justify-center transition-transform group-hover:-translate-y-1 group-hover:scale-105"
                     style={{ color: cat.accentColor }}
                   >
-                    <Icon className="w-7 h-7" />
+                    <Icon className="w-6 h-6" />
                   </span>
-                  <span className="font-display font-semibold text-sm text-[#08203a] dark:text-sky-50 whitespace-nowrap">
+                  <span className="font-display font-semibold text-sm text-[#073568] dark:text-sky-50 whitespace-nowrap">
                     {isAr ? cat.name.ar : cat.name.en}
                   </span>
                 </button>
@@ -210,15 +231,15 @@ export const HomePage: React.FC<HomePageProps> = ({
                   key={cat.id}
                   type="button"
                   onClick={() => onSelectCategory(cat.id)}
-                  className="group rounded-2xl erth-glass-subtle hover:border-[#f97316] dark:hover:border-[#fb923c]/75 hover:bg-white/88 dark:hover:bg-[#083562]/55 px-4 py-5 flex flex-col items-center justify-center gap-2.5 transition-all cursor-pointer"
+                  className="group rounded-2xl erth-glass-subtle erth-3d-card hover:border-[#F28C28] dark:hover:border-[#FFA64D]/80 hover:bg-white/92 dark:hover:bg-[#073568]/65 px-4 py-5 flex flex-col items-center justify-center gap-2.5 cursor-pointer"
                 >
                   <span
-                    className="flex items-center justify-center transition-transform group-hover:-translate-y-0.5"
+                    className="w-12 h-12 rounded-xl bg-white/80 dark:bg-white/10 border border-[#073568]/10 dark:border-white/15 erth-3d-icon flex items-center justify-center transition-transform group-hover:-translate-y-1 group-hover:scale-105"
                     style={{ color: cat.accentColor }}
                   >
-                    <Icon className="w-7 h-7" />
+                    <Icon className="w-6 h-6" />
                   </span>
-                  <span className="font-display font-semibold text-sm text-[#08203a] dark:text-sky-50 whitespace-nowrap">
+                  <span className="font-display font-semibold text-sm text-[#073568] dark:text-sky-50 whitespace-nowrap">
                     {isAr ? cat.name.ar : cat.name.en}
                   </span>
                 </button>
@@ -230,18 +251,18 @@ export const HomePage: React.FC<HomePageProps> = ({
         {/* Bottom 3-Column Bento Grid: Upcoming Events | Latest News | Join CTA */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
           {/* Upcoming Events */}
-          <div className="lg:col-span-4 rounded-3xl erth-glass p-5 flex flex-col justify-between">
+          <div className="lg:col-span-4 rounded-3xl erth-glass erth-3d-card p-5 flex flex-col justify-between">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
-                <Calendar className="w-5 h-5 text-[#f97316] dark:text-[#fb923c]" />
-                <h3 className="font-display font-bold text-lg text-[#08203a] dark:text-white">
+                <Calendar className="w-5 h-5 text-[#F28C28] dark:text-[#FFA64D]" />
+                <h3 className="font-display font-bold text-lg text-[#073568] dark:text-white">
                   {isAr ? 'الفعاليات القادمة' : 'Upcoming Events'}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => onNavigate('events')}
-                className="text-xs font-semibold text-slate-600 dark:text-sky-100/75 hover:text-[#0284c7] dark:hover:text-[#38bdf8] inline-flex items-center gap-1 cursor-pointer whitespace-nowrap"
+                className="text-xs font-semibold text-[#073568]/80 dark:text-sky-100/80 hover:text-[#F28C28] dark:hover:text-[#FFA64D] inline-flex items-center gap-1 cursor-pointer whitespace-nowrap"
               >
                 <span>{isAr ? 'عرض الكل' : 'View All'}</span>
                 <ArrowIcon className="w-3.5 h-3.5" />
@@ -249,19 +270,19 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
 
             {featuredEvent ? (
-              <div className="relative rounded-2xl overflow-hidden flex-1 min-h-[220px] flex flex-col justify-end border border-sky-300/20">
+              <div className="relative rounded-2xl erth-3d-frame overflow-hidden flex-1 min-h-[220px] flex flex-col justify-end border border-white/25 group">
                 <SafeImage
                   src={featuredEvent.image}
                   alt={isAr ? featuredEvent.title.ar : featuredEvent.title.en}
-                  className="absolute inset-0 w-full h-full object-cover"
+                  className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#021327]/95 via-[#041d38]/55 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#031934]/95 via-[#073568]/55 to-transparent" />
 
                 {/* Date block */}
                 <div
                   className={`absolute top-3 ${
                     isAr ? 'left-3' : 'right-3'
-                  } rounded-xl bg-[#f97316] text-white px-3 py-2 text-center shadow-lg border border-white/20 tabular-nums`}
+                  } rounded-xl erth-btn-vibrant px-3 py-2 text-center tabular-nums`}
                 >
                   <div className="text-lg font-extrabold leading-none">{featuredEvent.day}</div>
                   <div className="text-[11px] font-semibold mt-0.5">
@@ -287,7 +308,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     <button
                       type="button"
                       onClick={() => onRegisterEvent(featuredEvent.id)}
-                      className="px-4 py-1.5 rounded-full bg-gradient-to-l from-[#f97316] to-[#ea580c] hover:from-[#fb923c] hover:to-[#f97316] text-white text-xs font-bold shadow-[0_6px_20px_rgba(249,115,22,0.4)] inline-flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap"
+                      className="px-4 py-1.5 rounded-full erth-btn-vibrant text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
                     >
                       <span>{isAr ? 'سجل الآن' : 'Register Now'}</span>
                       <ArrowIcon className="w-3.5 h-3.5" />
@@ -296,8 +317,8 @@ export const HomePage: React.FC<HomePageProps> = ({
                 </div>
               </div>
             ) : (
-              <div className="flex-1 min-h-[220px] rounded-2xl border border-dashed border-sky-900/20 dark:border-sky-300/25 bg-white/45 dark:bg-[#041d38]/40 p-6 flex flex-col items-center justify-center text-center gap-3">
-                <Calendar className="w-8 h-8 text-[#f97316] dark:text-[#fb923c]" />
+              <div className="flex-1 min-h-[220px] rounded-2xl border border-dashed border-[#073568]/20 dark:border-sky-300/25 bg-white/45 dark:bg-[#041d38]/40 p-6 flex flex-col items-center justify-center text-center gap-3">
+                <Calendar className="w-8 h-8 text-[#F28C28] dark:text-[#FFA64D]" />
                 <p className="text-sm font-medium text-slate-600 dark:text-sky-100/80">
                   {isAr
                     ? 'لا توجد فعاليات قادمة معلنة حالياً'
@@ -306,7 +327,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <button
                   type="button"
                   onClick={() => onNavigate('activities')}
-                  className="px-4 py-1.5 rounded-full border border-[#f97316]/70 dark:border-[#fb923c]/60 text-xs font-bold text-[#f97316] dark:text-[#fb923c] hover:bg-[#f97316] hover:text-white transition-colors cursor-pointer"
+                  className="px-4 py-1.5 rounded-full border border-[#F28C28]/70 dark:border-[#FFA64D]/60 text-xs font-bold text-[#F28C28] dark:text-[#FFA64D] hover:bg-[#F28C28] hover:text-white transition-colors cursor-pointer"
                 >
                   {isAr ? 'تصفح الأنشطة' : 'Browse Activities'}
                 </button>
@@ -315,18 +336,18 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
 
           {/* Latest News */}
-          <div className="lg:col-span-4 rounded-3xl erth-glass p-5 flex flex-col">
+          <div className="lg:col-span-4 rounded-3xl erth-glass erth-3d-card p-5 flex flex-col">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
-                <Megaphone className="w-5 h-5 text-[#f97316] dark:text-[#fb923c]" />
-                <h3 className="font-display font-bold text-lg text-[#08203a] dark:text-white">
+                <Megaphone className="w-5 h-5 text-[#F28C28] dark:text-[#FFA64D]" />
+                <h3 className="font-display font-bold text-lg text-[#073568] dark:text-white">
                   {isAr ? 'أحدث الأخبار' : 'Latest News'}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => onNavigate('news')}
-                className="text-xs font-semibold text-slate-600 dark:text-sky-100/75 hover:text-[#0284c7] dark:hover:text-[#38bdf8] inline-flex items-center gap-1 cursor-pointer whitespace-nowrap"
+                className="text-xs font-semibold text-[#073568]/80 dark:text-sky-100/80 hover:text-[#F28C28] dark:hover:text-[#FFA64D] inline-flex items-center gap-1 cursor-pointer whitespace-nowrap"
               >
                 <span>{isAr ? 'عرض الكل' : 'View All'}</span>
                 <ArrowIcon className="w-3.5 h-3.5" />
@@ -335,8 +356,8 @@ export const HomePage: React.FC<HomePageProps> = ({
 
             <div className="flex-1 flex flex-col">
               {news.length === 0 ? (
-                <div className="flex-1 min-h-[220px] rounded-2xl border border-dashed border-sky-900/20 dark:border-sky-300/25 bg-white/45 dark:bg-[#041d38]/40 p-6 flex flex-col items-center justify-center text-center gap-3">
-                  <Megaphone className="w-8 h-8 text-[#0284c7] dark:text-[#38bdf8]" />
+                <div className="flex-1 min-h-[220px] rounded-2xl border border-dashed border-[#073568]/20 dark:border-sky-300/25 bg-white/45 dark:bg-[#041d38]/40 p-6 flex flex-col items-center justify-center text-center gap-3">
+                  <Megaphone className="w-8 h-8 text-[#073568] dark:text-[#38bdf8]" />
                   <p className="text-sm font-medium text-slate-600 dark:text-sky-100/80">
                     {isAr
                       ? 'لا توجد أخبار منشورة حالياً'
@@ -344,7 +365,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   </p>
                 </div>
               ) : (
-                <div className="flex-1 divide-y divide-sky-900/10 dark:divide-sky-300/15">
+                <div className="flex-1 divide-y divide-[#073568]/10 dark:divide-white/12">
                   {news.slice(0, 3).map((item) => (
                     <button
                       key={item.id}
@@ -355,17 +376,17 @@ export const HomePage: React.FC<HomePageProps> = ({
                       <SafeImage
                         src={item.image}
                         alt={isAr ? item.title.ar : item.title.en}
-                        className="w-24 h-16 rounded-xl object-cover shrink-0 border border-sky-900/10 dark:border-sky-300/20"
+                        className="w-24 h-16 rounded-xl object-cover shrink-0 border border-[#073568]/12 dark:border-white/20 shadow-[0_6px_16px_rgba(7,53,104,0.18)] group-hover:scale-105 transition-transform duration-200"
                       />
                       <div className="flex-1 min-w-0">
-                        <h4 className="font-display font-semibold text-sm text-[#08203a] dark:text-white group-hover:text-[#f97316] dark:group-hover:text-[#fb923c] transition-colors line-clamp-2">
+                        <h4 className="font-display font-semibold text-sm text-[#073568] dark:text-white group-hover:text-[#F28C28] dark:group-hover:text-[#FFA64D] transition-colors line-clamp-2">
                           {isAr ? item.title.ar : item.title.en}
                         </h4>
                         <p className="text-xs text-slate-500 dark:text-sky-100/60 mt-1 tabular-nums">
                           {isAr ? item.date.ar : item.date.en}
                         </p>
                       </div>
-                      <ChevronNav className="w-4 h-4 text-slate-400 dark:text-sky-200/60 group-hover:text-[#f97316] dark:group-hover:text-[#fb923c] shrink-0 transition-colors" />
+                      <ChevronNav className="w-4 h-4 text-slate-400 dark:text-sky-200/60 group-hover:text-[#F28C28] dark:group-hover:text-[#FFA64D] shrink-0 transition-colors" />
                     </button>
                   ))}
                 </div>
@@ -374,15 +395,28 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
 
           {/* Join Us CTA Card */}
-          <div className="lg:col-span-4 rounded-3xl erth-glass p-6 flex flex-col justify-between relative overflow-hidden">
+          <div className="lg:col-span-4 rounded-3xl erth-glass erth-3d-card erth-generative-surface p-6 flex flex-col justify-between relative overflow-hidden">
+            {/* Subtle generative geometric accent inside CTA card */}
+            <svg
+              className="pointer-events-none absolute -top-10 -left-10 w-52 h-52 opacity-15 dark:opacity-20"
+              viewBox="0 0 200 200"
+              aria-hidden="true"
+            >
+              <g fill="none" stroke="#F28C28" strokeWidth="1">
+                <circle cx="100" cy="100" r="45" />
+                <circle cx="100" cy="100" r="70" strokeDasharray="4 6" />
+                <circle cx="100" cy="100" r="95" stroke="#073568" className="dark:stroke-sky-300" />
+              </g>
+            </svg>
+
             <div className="relative z-10">
-              <div className="w-11 h-11 rounded-xl bg-orange-500/12 dark:bg-white/10 border border-orange-500/30 dark:border-sky-300/25 text-[#f97316] dark:text-[#fb923c] flex items-center justify-center mb-4">
+              <div className="w-11 h-11 rounded-xl bg-[#F28C28]/14 dark:bg-white/10 border border-[#F28C28]/35 dark:border-white/20 text-[#F28C28] dark:text-[#FFA64D] erth-3d-icon flex items-center justify-center mb-4">
                 <Users className="w-6 h-6" />
               </div>
 
-              <h3 className="font-display font-extrabold text-xl sm:text-2xl leading-snug text-[#08203a] dark:text-white">
+              <h3 className="font-display font-extrabold text-xl sm:text-2xl leading-snug text-[#073568] dark:text-white">
                 {isAr ? 'معاً ..' : 'Together ..'}
-                <span className="block text-[#f97316] dark:text-[#fb923c]">
+                <span className="block text-[#F28C28] dark:text-[#FFA64D]">
                   {isAr
                     ? 'نصنع جيلاً مبدعاً ومؤثراً'
                     : 'Building an Inspiring Generation'}
@@ -400,12 +434,12 @@ export const HomePage: React.FC<HomePageProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('membership')}
-                className="px-6 py-2.5 rounded-full bg-gradient-to-l from-[#f97316] to-[#ea580c] hover:from-[#fb923c] hover:to-[#f97316] text-white text-sm font-bold inline-flex items-center gap-2 shadow-[0_8px_24px_rgba(249,115,22,0.38)] transition-all cursor-pointer whitespace-nowrap"
+                className="px-6 py-2.5 rounded-full erth-btn-vibrant text-sm font-bold inline-flex items-center gap-2 cursor-pointer whitespace-nowrap"
               >
                 <span>{isAr ? 'انضم الآن' : 'Join Now'}</span>
                 <ArrowIcon className="w-4 h-4" />
               </button>
-              <ErthLogo size="md" className="opacity-95" />
+              <ErthLogo size="md" className="opacity-95 drop-shadow-[0_8px_18px_rgba(7,53,104,0.3)]" />
             </div>
           </div>
         </section>
@@ -413,16 +447,16 @@ export const HomePage: React.FC<HomePageProps> = ({
 
       {/* Club Video Showcase Modal */}
       {videoModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#021226]/75 backdrop-blur-md">
-          <div className="w-full max-w-2xl rounded-2xl erth-glass overflow-hidden">
-            <div className="flex items-center justify-between px-5 py-3.5 border-b border-sky-900/10 dark:border-sky-300/18">
-              <h3 className="font-display font-bold text-base text-[#08203a] dark:text-white">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#021226]/78 backdrop-blur-md">
+          <div className="w-full max-w-2xl rounded-2xl erth-glass erth-generative-surface overflow-hidden">
+            <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#073568]/12 dark:border-white/15">
+              <h3 className="font-display font-bold text-base text-[#073568] dark:text-white">
                 {isAr ? 'الفيلم التعريفي — نادي إرث' : 'Erth Club Showcase Film'}
               </h3>
               <button
                 type="button"
                 onClick={() => setVideoModalOpen(false)}
-                className="p-1.5 rounded-lg hover:bg-sky-900/5 dark:hover:bg-white/10 cursor-pointer"
+                className="p-1.5 rounded-lg hover:bg-[#073568]/8 dark:hover:bg-white/10 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -433,7 +467,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 alt="Erth Club Video Showcase"
                 className="w-full h-full object-cover opacity-80"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#021327] via-[#021327]/35 to-transparent flex flex-col justify-end p-6">
+              <div className="absolute inset-0 bg-gradient-to-t from-[#031934] via-[#073568]/45 to-transparent flex flex-col justify-end p-6">
                 <div className="flex items-center gap-3 mb-2">
                   <ErthLogo size="sm" />
                   <span className="text-white font-display font-bold text-lg">
@@ -456,14 +490,14 @@ export const HomePage: React.FC<HomePageProps> = ({
                   setVideoModalOpen(false);
                   onNavigate('about');
                 }}
-                className="px-4 py-2 rounded-xl bg-gradient-to-l from-[#f97316] to-[#ea580c] hover:from-[#fb923c] hover:to-[#f97316] text-white text-xs font-bold shadow-[0_6px_20px_rgba(249,115,22,0.38)] cursor-pointer"
+                className="px-4 py-2 rounded-xl erth-btn-vibrant text-xs font-bold cursor-pointer"
               >
                 {isAr ? 'تعرّف أكثر عن النادي' : 'Learn More About Us'}
               </button>
               <button
                 type="button"
                 onClick={() => setVideoModalOpen(false)}
-                className="px-4 py-2 rounded-xl border border-sky-900/15 dark:border-sky-300/25 text-xs font-semibold cursor-pointer"
+                className="px-4 py-2 rounded-xl border border-[#073568]/18 dark:border-white/20 text-xs font-semibold cursor-pointer"
               >
                 {isAr ? 'إغلاق' : 'Close'}
               </button>

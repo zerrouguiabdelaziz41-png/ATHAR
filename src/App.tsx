@@ -255,25 +255,40 @@ export default function App() {
   };
 
   return (
-    <div className="relative min-h-screen flex flex-col bg-[#f4f8fc] bg-gradient-to-b from-[#f4f8fc] via-[#eaf2fa] to-[#e2ecf7] text-[#08203a] dark:bg-[#03172e] dark:bg-gradient-to-br dark:from-[#021327] dark:via-[#041e3c] dark:to-[#021226] dark:text-slate-100 transition-colors overflow-x-clip">
-      {/* Atmospheric ocean blue, sky & sunset orange light blooms behind frosted glass panels */}
+    <div className="relative min-h-screen flex flex-col bg-[#f4f8fc] bg-gradient-to-b from-[#f4f8fc] via-[#eaf2fb] to-[#dfeaf8] text-[#073568] dark:bg-[#03172e] dark:bg-gradient-to-br dark:from-[#021226] dark:via-[#073568]/55 dark:to-[#021226] dark:text-slate-100 transition-colors overflow-x-clip">
+      {/* Generative & vibrant atmospheric backdrop (#073568 deep blue + #F28C28 radiant orange) behind frosted glass panels */}
       <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
-        <div className="absolute -top-44 right-[4%] w-[680px] h-[680px] rounded-full bg-sky-400/20 dark:bg-sky-500/18 blur-[155px]" />
-        <div className="absolute top-[22%] left-[5%] w-[580px] h-[580px] rounded-full bg-blue-500/16 dark:bg-blue-600/18 blur-[160px]" />
-        <div className="absolute top-[42%] -left-24 w-[460px] h-[460px] rounded-full bg-orange-400/14 dark:bg-orange-500/10 blur-[150px]" />
-        <div className="absolute -bottom-40 right-[14%] w-[620px] h-[620px] rounded-full bg-sky-600/14 dark:bg-sky-400/14 blur-[155px]" />
-        {/* Subtle luminous grid echoing the frosted glass backdrop */}
+        <div className="erth-generative-orb absolute -top-44 right-[2%] w-[720px] h-[720px] rounded-full bg-[#073568]/16 dark:bg-[#0d56a5]/32 blur-[155px]" />
+        <div className="erth-generative-orb absolute top-[18%] left-[4%] w-[600px] h-[600px] rounded-full bg-[#38bdf8]/16 dark:bg-[#073568]/45 blur-[160px]" style={{ animationDelay: '-6s' }} />
+        <div className="erth-generative-orb absolute top-[38%] -left-24 w-[500px] h-[500px] rounded-full bg-[#F28C28]/16 dark:bg-[#F28C28]/16 blur-[150px]" style={{ animationDelay: '-11s' }} />
+        <div className="erth-generative-orb absolute -bottom-44 right-[12%] w-[640px] h-[640px] rounded-full bg-[#073568]/14 dark:bg-[#0d4b8e]/28 blur-[155px]" style={{ animationDelay: '-3s' }} />
+
+        {/* Generative algorithmic architectural grid & concentric wave contours */}
         <svg
-          className="absolute inset-0 w-full h-full opacity-[0.04] dark:opacity-[0.06]"
+          className="absolute inset-0 w-full h-full opacity-[0.065] dark:opacity-[0.095]"
           xmlns="http://www.w3.org/2000/svg"
         >
           <defs>
-            <pattern id="erth-glass-grid" width="64" height="64" patternUnits="userSpaceOnUse">
-              <path d="M 64 0 L 0 0 0 64" fill="none" stroke="currentColor" strokeWidth="0.7" />
-              <circle cx="0" cy="0" r="1.4" fill="currentColor" />
+            <pattern id="erth-glass-grid" width="72" height="72" patternUnits="userSpaceOnUse">
+              <path d="M 72 0 L 0 0 0 72" fill="none" stroke="currentColor" strokeWidth="0.65" />
+              <circle cx="0" cy="0" r="1.5" fill="#F28C28" opacity="0.65" />
+              <path d="M 36 0 L 72 36 L 36 72 L 0 36 Z" fill="none" stroke="currentColor" strokeWidth="0.35" opacity="0.45" />
             </pattern>
+            <radialGradient id="erth-gen-glow" cx="80%" cy="18%" r="55%">
+              <stop offset="0%" stopColor="#F28C28" stopOpacity="0.42" />
+              <stop offset="45%" stopColor="#073568" stopOpacity="0.18" />
+              <stop offset="100%" stopColor="#073568" stopOpacity="0" />
+            </radialGradient>
           </defs>
-          <rect width="100%" height="100%" fill="url(#erth-glass-grid)" className="text-sky-900 dark:text-sky-200" />
+          <rect width="100%" height="100%" fill="url(#erth-glass-grid)" className="text-[#073568] dark:text-sky-200" />
+          <rect width="100%" height="100%" fill="url(#erth-gen-glow)" />
+          <g fill="none" stroke="currentColor" className="text-[#073568] dark:text-sky-300" opacity="0.35">
+            <circle cx="86%" cy="14%" r="190" strokeWidth="0.9" strokeDasharray="6 6" />
+            <circle cx="86%" cy="14%" r="290" strokeWidth="0.7" />
+            <circle cx="86%" cy="14%" r="410" strokeWidth="0.5" strokeDasharray="2 8" />
+            <circle cx="10%" cy="78%" r="240" strokeWidth="0.8" strokeDasharray="5 7" />
+            <circle cx="10%" cy="78%" r="360" strokeWidth="0.55" />
+          </g>
         </svg>
       </div>
 

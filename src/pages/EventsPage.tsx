@@ -41,7 +41,7 @@ export const EventsPage: React.FC<EventsPageProps> = ({
   return (
     <div className="pb-10">
       {/* Subpage Banner */}
-      <section className="relative h-64 sm:h-72 pt-16 flex items-center overflow-hidden bg-[#03172e] border-b border-sky-400/25">
+      <section className="relative h-64 sm:h-72 pt-16 flex items-center overflow-hidden bg-[#03172e] border-b border-white/15">
         <SafeImage
           src={IMAGES.campEvent}
           alt={isAr ? 'فعاليات نادي إرث' : 'Erth Club Events'}
@@ -50,9 +50,17 @@ export const EventsPage: React.FC<EventsPageProps> = ({
         <div
           className={`absolute inset-0 ${
             isAr
-              ? 'bg-gradient-to-l from-[#021327]/96 via-[#052344]/80 to-[#083562]/40'
-              : 'bg-gradient-to-r from-[#021327]/96 via-[#052344]/80 to-[#083562]/40'
+              ? 'bg-gradient-to-l from-[#031934]/96 via-[#073568]/82 to-[#073568]/38'
+              : 'bg-gradient-to-r from-[#031934]/96 via-[#073568]/82 to-[#073568]/38'
           }`}
+        />
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(circle at 18% 32%, rgba(242, 140, 40, 0.22), transparent 52%)',
+          }}
+          aria-hidden="true"
         />
 
         <div className="relative z-10 max-w-[1400px] mx-auto w-full px-4 sm:px-6 lg:px-8">
@@ -60,17 +68,17 @@ export const EventsPage: React.FC<EventsPageProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('home')}
-              className="hover:text-[#38bdf8] inline-flex items-center gap-1 cursor-pointer"
+              className="hover:text-[#F28C28] inline-flex items-center gap-1 cursor-pointer"
             >
               <Home className="w-3.5 h-3.5" />
               <span>{isAr ? 'الرئيسية' : 'Home'}</span>
             </button>
             <span aria-hidden="true">/</span>
-            <span className="text-[#38bdf8] font-semibold">{isAr ? 'الفعاليات' : 'Events'}</span>
+            <span className="text-[#FFA64D] font-semibold">{isAr ? 'الفعاليات' : 'Events'}</span>
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-xl bg-white/10 backdrop-blur-xl border border-sky-300/25 text-[#fb923c] flex items-center justify-center shadow-[0_6px_18px_rgba(2,19,39,0.5)]">
+            <div className="w-11 h-11 rounded-xl bg-white/12 backdrop-blur-xl border border-white/25 text-[#F28C28] erth-3d-icon flex items-center justify-center">
               <Calendar className="w-6 h-6" />
             </div>
             <div>
@@ -100,10 +108,10 @@ export const EventsPage: React.FC<EventsPageProps> = ({
         )}
 
         {events.length === 0 ? (
-          <div className="rounded-2xl erth-glass p-12 text-center flex flex-col items-center gap-4">
-            <Calendar className="w-10 h-10 text-[#f97316] dark:text-[#fb923c]" />
+          <div className="rounded-2xl erth-glass erth-generative-surface p-12 text-center flex flex-col items-center gap-4">
+            <Calendar className="w-10 h-10 text-[#F28C28] dark:text-[#FFA64D]" />
             <div className="space-y-1 max-w-md">
-              <h2 className="font-display font-bold text-xl text-[#08203a] dark:text-white">
+              <h2 className="font-display font-bold text-xl text-[#073568] dark:text-white">
                 {isAr ? 'لا توجد فعاليات قادمة معلنة حالياً' : 'No Upcoming Events Scheduled'}
               </h2>
               <p className="text-sm text-slate-600 dark:text-sky-100/80">
@@ -115,7 +123,7 @@ export const EventsPage: React.FC<EventsPageProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('activities')}
-              className="px-6 py-2.5 rounded-full bg-gradient-to-l from-[#f97316] to-[#ea580c] hover:from-[#fb923c] hover:to-[#f97316] text-white text-xs font-bold shadow-[0_6px_22px_rgba(249,115,22,0.4)] inline-flex items-center gap-2 cursor-pointer"
+              className="px-6 py-2.5 rounded-full erth-btn-vibrant text-xs font-bold inline-flex items-center gap-2 cursor-pointer"
             >
               <span>{isAr ? 'تصفح الأنشطة' : 'Explore Activities'}</span>
               <ArrowIcon className="w-3.5 h-3.5" />
@@ -128,20 +136,20 @@ export const EventsPage: React.FC<EventsPageProps> = ({
               return (
                 <article
                   key={evt.id}
-                  className="rounded-2xl erth-glass overflow-hidden flex flex-col justify-between"
+                  className="group rounded-2xl erth-glass erth-3d-card overflow-hidden flex flex-col justify-between"
                 >
                   <div>
-                    <div className="relative h-52 bg-[#03172e]">
+                    <div className="relative h-52 bg-[#03172e] overflow-hidden">
                       <SafeImage
                         src={evt.image}
                         alt={isAr ? evt.title.ar : evt.title.en}
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#021327]/85 via-transparent to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#031934]/88 via-transparent to-transparent" />
                       <div
                         className={`absolute top-4 ${
                           isAr ? 'left-4' : 'right-4'
-                        } rounded-xl bg-[#f97316] text-white px-3.5 py-2 text-center shadow-lg border border-white/20 tabular-nums`}
+                        } rounded-xl erth-btn-vibrant px-3.5 py-2 text-center tabular-nums`}
                       >
                         <div className="text-xl font-extrabold leading-none">{evt.day}</div>
                         <div className="text-xs font-semibold mt-0.5">
@@ -152,10 +160,10 @@ export const EventsPage: React.FC<EventsPageProps> = ({
                     </div>
 
                     <div className="p-6 space-y-3">
-                      <div className="text-xs font-bold text-[#0284c7] dark:text-[#38bdf8]">
+                      <div className="text-xs font-bold text-[#073568] dark:text-[#38bdf8]">
                         {isAr ? evt.category.ar : evt.category.en}
                       </div>
-                      <h2 className="font-display font-bold text-xl text-[#08203a] dark:text-white">
+                      <h2 className="font-display font-bold text-xl text-[#073568] dark:text-white">
                         {isAr ? evt.title.ar : evt.title.en}
                       </h2>
                       <p className="text-sm text-slate-600 dark:text-sky-50/80 leading-relaxed">
@@ -164,15 +172,15 @@ export const EventsPage: React.FC<EventsPageProps> = ({
 
                       <div className="pt-2 space-y-2 text-xs text-slate-500 dark:text-sky-100/70">
                         <div className="flex items-center gap-2">
-                          <MapPin className="w-4 h-4 text-[#f97316] dark:text-[#fb923c] shrink-0" />
+                          <MapPin className="w-4 h-4 text-[#F28C28] dark:text-[#FFA64D] shrink-0" />
                           <span>{isAr ? evt.location.ar : evt.location.en}</span>
                         </div>
                         <div className="flex items-center gap-2">
-                          <Clock className="w-4 h-4 text-[#f97316] dark:text-[#fb923c] shrink-0" />
+                          <Clock className="w-4 h-4 text-[#F28C28] dark:text-[#FFA64D] shrink-0" />
                           <span className="tabular-nums">{isAr ? evt.time.ar : evt.time.en}</span>
                         </div>
                         <div className="flex items-center gap-2 tabular-nums">
-                          <Users className="w-4 h-4 text-[#0284c7] dark:text-[#38bdf8] shrink-0" />
+                          <Users className="w-4 h-4 text-[#073568] dark:text-[#38bdf8] shrink-0" />
                           <span>
                             {isAr
                               ? `المقاعد المتبقية: ${Math.max(0, evt.seatsLeft - (isRegistered ? 1 : 0))}`
@@ -191,7 +199,7 @@ export const EventsPage: React.FC<EventsPageProps> = ({
                       className={`w-full py-3 rounded-xl font-bold text-sm inline-flex items-center justify-center gap-2 transition-all cursor-pointer ${
                         isRegistered
                           ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/40 cursor-default'
-                          : 'bg-gradient-to-l from-[#f97316] to-[#ea580c] hover:from-[#fb923c] hover:to-[#f97316] text-white shadow-[0_8px_24px_rgba(249,115,22,0.4)]'
+                          : 'erth-btn-vibrant'
                       }`}
                     >
                       <span>

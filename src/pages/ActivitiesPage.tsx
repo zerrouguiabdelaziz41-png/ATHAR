@@ -341,26 +341,39 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
     return (
       <div className="pb-12">
         {/* Hero Banner */}
-        <section className="relative h-64 sm:h-72 pt-16 flex items-center overflow-hidden bg-[#03172e] border-b border-sky-400/25">
+        <section className="relative h-64 sm:h-72 pt-16 flex items-center overflow-hidden bg-[#031934] border-b border-sky-300/20">
           <SafeImage
             src={IMAGES.heroSunset}
             alt={isAr ? activeActivity.title.ar : activeActivity.title.en}
-            className="absolute inset-0 w-full h-full object-cover opacity-80"
+            className="absolute inset-0 w-full h-full object-cover opacity-75"
           />
           <div
             className={`absolute inset-0 ${
               isAr
-                ? 'bg-gradient-to-l from-[#021327]/96 via-[#052344]/80 to-[#083562]/40'
-                : 'bg-gradient-to-r from-[#021327]/96 via-[#052344]/80 to-[#083562]/40'
+                ? 'bg-gradient-to-l from-[#031934]/95 via-[#073568]/82 to-[#073568]/45'
+                : 'bg-gradient-to-r from-[#031934]/95 via-[#073568]/82 to-[#073568]/45'
             }`}
           />
+          <div
+            className="pointer-events-none absolute -top-20 end-10 w-72 h-72 rounded-full opacity-35 blur-3xl"
+            style={{ background: 'radial-gradient(circle, rgba(242,140,40,0.45), transparent 70%)' }}
+          />
+          <svg
+            className="pointer-events-none absolute -bottom-16 end-8 w-56 h-56 text-white/10"
+            viewBox="0 0 200 200"
+            fill="none"
+            aria-hidden="true"
+          >
+            <circle cx="100" cy="100" r="82" stroke="currentColor" strokeWidth="1" strokeDasharray="5 6" />
+            <circle cx="100" cy="100" r="52" stroke="#F28C28" strokeOpacity="0.4" strokeWidth="1" />
+          </svg>
 
           <div className="relative z-10 max-w-[1400px] mx-auto w-full px-4 sm:px-6 lg:px-8 pb-4">
             <div className="flex flex-wrap items-center gap-2 text-xs text-sky-100/80 mb-3">
               <button
                 type="button"
                 onClick={() => onNavigate('home')}
-                className="hover:text-[#38bdf8] inline-flex items-center gap-1 cursor-pointer"
+                className="hover:text-[#FFA64D] inline-flex items-center gap-1 cursor-pointer transition-colors"
               >
                 <Home className="w-3.5 h-3.5" />
                 <span>{isAr ? 'الرئيسية' : 'Home'}</span>
@@ -371,7 +384,7 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
                   <button
                     type="button"
                     onClick={() => handleCategoryChange(activeActivity.category)}
-                    className="hover:text-[#38bdf8] cursor-pointer"
+                    className="hover:text-[#FFA64D] cursor-pointer transition-colors"
                   >
                     {isAr
                       ? CATEGORY_TITLES[activeActivity.category].ar
@@ -383,22 +396,22 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
               <button
                 type="button"
                 onClick={() => setViewMode('detail')}
-                className="hover:text-[#38bdf8] cursor-pointer"
+                className="hover:text-[#FFA64D] cursor-pointer transition-colors"
               >
                 {isAr ? activeActivity.title.ar : activeActivity.title.en}
               </button>
               <span aria-hidden="true">/</span>
-              <span className="text-[#38bdf8] font-semibold">
+              <span className="text-[#FFA64D] font-semibold">
                 {isAr ? 'تسجيل في النشاط' : 'Activity Registration'}
               </span>
             </div>
 
             <div className="flex items-center gap-3.5">
-              <div className="w-12 h-12 rounded-xl bg-white/10 backdrop-blur-xl border border-sky-300/25 text-[#fb923c] flex items-center justify-center shrink-0 shadow-[0_6px_18px_rgba(2,18,38,0.45)]">
+              <div className="w-12 h-12 rounded-xl bg-white/12 backdrop-blur-xl border border-white/25 text-[#FFA64D] flex items-center justify-center shrink-0 erth-3d-icon">
                 <CatIcon className="w-7 h-7" />
               </div>
               <div>
-                <h1 className="font-display font-extrabold text-2xl sm:text-4xl text-white">
+                <h1 className="font-display font-extrabold text-2xl sm:text-4xl text-white drop-shadow-sm">
                   {getActivityTitleFormatted(activeActivity)}
                 </h1>
                 <p className="text-sm text-sky-100/90 mt-1">
@@ -417,11 +430,11 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
 
         {/* Main Glass Split Container */}
         <div className="-mt-6 relative z-20 max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl erth-glass p-6 sm:p-8">
+          <div className="rounded-3xl erth-glass erth-generative-surface p-6 sm:p-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               {/* Right Column in RTL: Activity Details Sidebar */}
               <div className="lg:col-span-4 space-y-5">
-                <div className="rounded-2xl overflow-hidden border border-sky-900/15 dark:border-sky-300/25 h-48 bg-[#03172e]">
+                <div className="rounded-2xl overflow-hidden border border-[#073568]/15 dark:border-sky-300/25 h-48 bg-[#031934] erth-3d-frame">
                   <SafeImage
                     src={activeActivity.image}
                     alt={isAr ? activeActivity.title.ar : activeActivity.title.en}
@@ -430,19 +443,19 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
                 </div>
 
                 <div>
-                  <div className="flex items-center gap-2.5 pb-3 border-b border-sky-900/10 dark:border-sky-300/18">
-                    <div className="w-8 h-8 rounded-full border border-orange-500/40 dark:border-[#fb923c]/40 bg-orange-500/10 dark:bg-white/10 text-[#f97316] dark:text-[#fb923c] flex items-center justify-center shrink-0">
+                  <div className="flex items-center gap-2.5 pb-3 border-b border-[#073568]/12 dark:border-sky-300/18">
+                    <div className="w-8 h-8 rounded-full border border-[#F28C28]/45 bg-[#F28C28]/12 dark:bg-white/10 text-[#F28C28] dark:text-[#FFA64D] flex items-center justify-center shrink-0 erth-3d-icon">
                       <Info className="w-4 h-4" />
                     </div>
-                    <h2 className="font-display font-bold text-lg text-[#08203a] dark:text-white">
+                    <h2 className="font-display font-bold text-lg text-[#073568] dark:text-white">
                       {isAr ? 'تفاصيل النشاط' : 'Activity Details'}
                     </h2>
                   </div>
 
-                  <div className="divide-y divide-sky-900/10 dark:divide-sky-300/18 text-sm">
+                  <div className="divide-y divide-[#073568]/10 dark:divide-sky-300/18 text-sm">
                     <div className="py-3.5 flex items-start justify-between gap-4">
-                      <span className="inline-flex items-center gap-2 font-bold text-[#08203a] dark:text-white shrink-0">
-                        <Users className="w-4 h-4 text-[#f97316] dark:text-[#fb923c]" />
+                      <span className="inline-flex items-center gap-2 font-bold text-[#073568] dark:text-white shrink-0">
+                        <Users className="w-4 h-4 text-[#F28C28] dark:text-[#FFA64D]" />
                         <span>{isAr ? 'الفئة العمرية' : 'Age Group'}</span>
                       </span>
                       <span className="text-slate-600 dark:text-sky-100/80 text-end tabular-nums">
@@ -457,8 +470,8 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
                     </div>
 
                     <div className="py-3.5 flex items-start justify-between gap-4">
-                      <span className="inline-flex items-center gap-2 font-bold text-[#08203a] dark:text-white shrink-0">
-                        <MapPin className="w-4 h-4 text-[#f97316] dark:text-[#fb923c]" />
+                      <span className="inline-flex items-center gap-2 font-bold text-[#073568] dark:text-white shrink-0">
+                        <MapPin className="w-4 h-4 text-[#F28C28] dark:text-[#FFA64D]" />
                         <span>{isAr ? 'المكان' : 'Location'}</span>
                       </span>
                       <span className="text-slate-600 dark:text-sky-100/80 text-end">
@@ -467,8 +480,8 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
                     </div>
 
                     <div className="py-3.5 flex items-start justify-between gap-4">
-                      <span className="inline-flex items-center gap-2 font-bold text-[#08203a] dark:text-white shrink-0">
-                        <Calendar className="w-4 h-4 text-[#f97316] dark:text-[#fb923c]" />
+                      <span className="inline-flex items-center gap-2 font-bold text-[#073568] dark:text-white shrink-0">
+                        <Calendar className="w-4 h-4 text-[#F28C28] dark:text-[#FFA64D]" />
                         <span>{isAr ? 'المواعيد' : 'Schedule'}</span>
                       </span>
                       <span className="text-slate-600 dark:text-sky-100/80 text-end tabular-nums">
@@ -477,8 +490,8 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
                     </div>
 
                     <div className="py-3.5 flex items-start justify-between gap-4">
-                      <span className="inline-flex items-center gap-2 font-bold text-[#08203a] dark:text-white shrink-0">
-                        <User className="w-4 h-4 text-[#f97316] dark:text-[#fb923c]" />
+                      <span className="inline-flex items-center gap-2 font-bold text-[#073568] dark:text-white shrink-0">
+                        <User className="w-4 h-4 text-[#F28C28] dark:text-[#FFA64D]" />
                         <span>{isAr ? 'المشرف على النشاط' : 'Supervisor'}</span>
                       </span>
                       <span className="text-slate-600 dark:text-sky-100/80 text-end">
@@ -487,8 +500,8 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
                     </div>
 
                     <div className="py-3.5 space-y-1.5">
-                      <div className="inline-flex items-center gap-2 font-bold text-[#08203a] dark:text-white">
-                        <FileText className="w-4 h-4 text-[#f97316] dark:text-[#fb923c]" />
+                      <div className="inline-flex items-center gap-2 font-bold text-[#073568] dark:text-white">
+                        <FileText className="w-4 h-4 text-[#F28C28] dark:text-[#FFA64D]" />
                         <span>{isAr ? 'وصف النشاط' : 'Description'}</span>
                       </div>
                       <p className="text-xs sm:text-sm text-slate-600 dark:text-sky-100/80 leading-relaxed">
@@ -500,7 +513,7 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
 
                 {/* Lightbulb Verification Callout */}
                 <div className="rounded-2xl erth-glass-subtle p-4 flex items-start gap-3">
-                  <Lightbulb className="w-5 h-5 text-[#f97316] dark:text-[#fb923c] shrink-0 mt-0.5" />
+                  <Lightbulb className="w-5 h-5 text-[#F28C28] dark:text-[#FFA64D] shrink-0 mt-0.5" />
                   <p className="text-xs text-slate-600 dark:text-sky-50/85 leading-relaxed">
                     {isAr
                       ? 'بعد إتمام التسجيل سيتم مراجعة بياناتك والتواصل معك عبر البريد الإلكتروني أو رقم الهاتف لتأكيد مشاركتك في النشاط.'
@@ -511,13 +524,13 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
 
               {/* Left Column in RTL: Activity Registration Form */}
               <div className="lg:col-span-8">
-                <div className="flex items-start justify-between gap-4 pb-4 border-b border-sky-900/10 dark:border-sky-300/18 mb-5">
+                <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#073568]/12 dark:border-sky-300/18 mb-5">
                   <div className="flex items-start gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-orange-500/12 dark:bg-white/10 border border-orange-500/30 dark:border-sky-300/25 text-[#f97316] dark:text-[#fb923c] flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-10 h-10 rounded-xl bg-[#F28C28]/15 dark:bg-white/10 border border-[#F28C28]/35 dark:border-sky-300/25 text-[#F28C28] dark:text-[#FFA64D] flex items-center justify-center shrink-0 mt-0.5 erth-3d-icon">
                       <UserPlus className="w-5 h-5" />
                     </div>
                     <div>
-                      <h2 className="font-display font-extrabold text-xl sm:text-2xl text-[#08203a] dark:text-white">
+                      <h2 className="font-display font-extrabold text-xl sm:text-2xl text-[#073568] dark:text-white">
                         {isAr
                           ? `استمارة تسجيل في ${getActivityTitleFormatted(activeActivity)}`
                           : `Registration Form — ${activeActivity.title.en}`}
@@ -533,7 +546,7 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
                   <button
                     type="button"
                     onClick={() => setViewMode('detail')}
-                    className="text-xs font-semibold text-slate-600 dark:text-sky-100/80 hover:text-[#0284c7] dark:hover:text-[#38bdf8] shrink-0 cursor-pointer"
+                    className="text-xs font-semibold text-slate-600 dark:text-sky-100/80 hover:text-[#F28C28] dark:hover:text-[#FFA64D] shrink-0 cursor-pointer transition-colors"
                   >
                     {isAr ? 'العودة للتفاصيل' : 'Back to Details'}
                   </button>
@@ -560,7 +573,7 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
                 )}
 
                 {isAlreadyEnrolled && !submittedNotice && (
-                  <div className="mb-5 rounded-xl border border-sky-500/35 bg-sky-500/10 px-4 py-3 text-xs sm:text-sm text-sky-900 dark:text-sky-200">
+                  <div className="mb-5 rounded-xl border border-[#073568]/25 dark:border-sky-400/35 bg-[#073568]/8 dark:bg-sky-500/10 px-4 py-3 text-xs sm:text-sm text-[#073568] dark:text-sky-200">
                     {isAr
                       ? 'لديك طلب تسجيل مسجل مسبقاً في هذا النشاط، ويمكنك إرسال طلب جديد أو متابعة حالة طلبك من بوابة الحساب.'
                       : 'You already have an active registration for this activity; you may submit another entry or check status in your Account Portal.'}
@@ -577,8 +590,8 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
                   {/* Row 1: Full Name | Age */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-sky-50 mb-1.5">
-                        <User className="w-3.5 h-3.5 text-[#f97316] dark:text-[#fb923c]" />
+                      <label className="flex items-center gap-1.5 text-xs font-bold text-[#073568] dark:text-sky-50 mb-1.5">
+                        <User className="w-3.5 h-3.5 text-[#F28C28] dark:text-[#FFA64D]" />
                         <span>{isAr ? 'الاسم الكامل *' : 'Full Name *'}</span>
                       </label>
                       <input
@@ -586,19 +599,19 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         placeholder={isAr ? 'أدخل اسمك الكامل' : 'Enter your full name'}
-                        className="w-full h-11 px-4 rounded-xl border border-sky-900/15 dark:border-sky-300/25 bg-white/75 dark:bg-[#021327]/55 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-100/45 focus:outline-none focus:border-[#0284c7] dark:focus:border-[#38bdf8]"
+                        className="w-full h-11 px-4 rounded-xl border border-[#073568]/15 dark:border-sky-300/25 bg-white/80 dark:bg-[#031934]/60 text-sm text-[#073568] dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-100/45 focus:outline-none focus:border-[#F28C28] dark:focus:border-[#F28C28] transition-colors"
                       />
                     </div>
 
                     <div>
-                      <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-sky-50 mb-1.5">
-                        <Calendar className="w-3.5 h-3.5 text-[#f97316] dark:text-[#fb923c]" />
+                      <label className="flex items-center gap-1.5 text-xs font-bold text-[#073568] dark:text-sky-50 mb-1.5">
+                        <Calendar className="w-3.5 h-3.5 text-[#F28C28] dark:text-[#FFA64D]" />
                         <span>{isAr ? 'العمر *' : 'Age *'}</span>
                       </label>
                       <select
                         value={age}
                         onChange={(e) => setAge(e.target.value)}
-                        className="w-full h-11 px-4 rounded-xl border border-sky-900/15 dark:border-sky-300/25 bg-white/75 dark:bg-[#021327]/55 dark:[&>option]:bg-[#041d38] dark:[&>option]:text-white text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#0284c7] dark:focus:border-[#38bdf8]"
+                        className="w-full h-11 px-4 rounded-xl border border-[#073568]/15 dark:border-sky-300/25 bg-white/80 dark:bg-[#031934]/60 dark:[&>option]:bg-[#041d38] dark:[&>option]:text-white text-sm text-[#073568] dark:text-white focus:outline-none focus:border-[#F28C28] dark:focus:border-[#F28C28] transition-colors"
                       >
                         <option value="">{isAr ? 'اختر العمر' : 'Select age'}</option>
                         {AGE_OPTIONS.map((yr) => (
@@ -613,8 +626,8 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
                   {/* Row 2: Phone | Email */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-sky-50 mb-1.5">
-                        <Phone className="w-3.5 h-3.5 text-[#f97316] dark:text-[#fb923c]" />
+                      <label className="flex items-center gap-1.5 text-xs font-bold text-[#073568] dark:text-sky-50 mb-1.5">
+                        <Phone className="w-3.5 h-3.5 text-[#F28C28] dark:text-[#FFA64D]" />
                         <span>{isAr ? 'رقم الهاتف *' : 'Phone Number *'}</span>
                       </label>
                       <input
@@ -622,13 +635,13 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder={isAr ? 'أدخل رقم الهاتف' : 'Enter phone number'}
-                        className="w-full h-11 px-4 rounded-xl border border-sky-900/15 dark:border-sky-300/25 bg-white/75 dark:bg-[#021327]/55 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-100/45 focus:outline-none focus:border-[#0284c7] dark:focus:border-[#38bdf8]"
+                        className="w-full h-11 px-4 rounded-xl border border-[#073568]/15 dark:border-sky-300/25 bg-white/80 dark:bg-[#031934]/60 text-sm text-[#073568] dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-100/45 focus:outline-none focus:border-[#F28C28] dark:focus:border-[#F28C28] transition-colors"
                       />
                     </div>
 
                     <div>
-                      <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-sky-50 mb-1.5">
-                        <Mail className="w-3.5 h-3.5 text-[#f97316] dark:text-[#fb923c]" />
+                      <label className="flex items-center gap-1.5 text-xs font-bold text-[#073568] dark:text-sky-50 mb-1.5">
+                        <Mail className="w-3.5 h-3.5 text-[#F28C28] dark:text-[#FFA64D]" />
                         <span>{isAr ? 'البريد الإلكتروني *' : 'Email Address *'}</span>
                       </label>
                       <input
@@ -636,7 +649,7 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder={isAr ? 'أدخل بريدك الإلكتروني' : 'Enter your email'}
-                        className="w-full h-11 px-4 rounded-xl border border-sky-900/15 dark:border-sky-300/25 bg-white/75 dark:bg-[#021327]/55 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-100/45 focus:outline-none focus:border-[#0284c7] dark:focus:border-[#38bdf8]"
+                        className="w-full h-11 px-4 rounded-xl border border-[#073568]/15 dark:border-sky-300/25 bg-white/80 dark:bg-[#031934]/60 text-sm text-[#073568] dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-100/45 focus:outline-none focus:border-[#F28C28] dark:focus:border-[#F28C28] transition-colors"
                       />
                     </div>
                   </div>
@@ -644,14 +657,14 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
                   {/* Row 3: Gender | Education Stage */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-sky-50 mb-1.5">
-                        <Users className="w-3.5 h-3.5 text-[#f97316] dark:text-[#fb923c]" />
+                      <label className="flex items-center gap-1.5 text-xs font-bold text-[#073568] dark:text-sky-50 mb-1.5">
+                        <Users className="w-3.5 h-3.5 text-[#F28C28] dark:text-[#FFA64D]" />
                         <span>{isAr ? 'الجنس *' : 'Gender *'}</span>
                       </label>
                       <select
                         value={gender}
                         onChange={(e) => setGender(e.target.value as '' | 'male' | 'female')}
-                        className="w-full h-11 px-4 rounded-xl border border-sky-900/15 dark:border-sky-300/25 bg-white/75 dark:bg-[#021327]/55 dark:[&>option]:bg-[#041d38] dark:[&>option]:text-white text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#0284c7] dark:focus:border-[#38bdf8]"
+                        className="w-full h-11 px-4 rounded-xl border border-[#073568]/15 dark:border-sky-300/25 bg-white/80 dark:bg-[#031934]/60 dark:[&>option]:bg-[#041d38] dark:[&>option]:text-white text-sm text-[#073568] dark:text-white focus:outline-none focus:border-[#F28C28] dark:focus:border-[#F28C28] transition-colors"
                       >
                         <option value="">{isAr ? 'اختر الجنس' : 'Select gender'}</option>
                         <option value="male">{isAr ? 'ذكر' : 'Male'}</option>
@@ -660,14 +673,14 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
                     </div>
 
                     <div>
-                      <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-sky-50 mb-1.5">
-                        <GraduationCap className="w-3.5 h-3.5 text-[#f97316] dark:text-[#fb923c]" />
+                      <label className="flex items-center gap-1.5 text-xs font-bold text-[#073568] dark:text-sky-50 mb-1.5">
+                        <GraduationCap className="w-3.5 h-3.5 text-[#F28C28] dark:text-[#FFA64D]" />
                         <span>{isAr ? 'المرحلة الدراسية' : 'Academic Stage'}</span>
                       </label>
                       <select
                         value={educationStage}
                         onChange={(e) => setEducationStage(e.target.value)}
-                        className="w-full h-11 px-4 rounded-xl border border-sky-900/15 dark:border-sky-300/25 bg-white/75 dark:bg-[#021327]/55 dark:[&>option]:bg-[#041d38] dark:[&>option]:text-white text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#0284c7] dark:focus:border-[#38bdf8]"
+                        className="w-full h-11 px-4 rounded-xl border border-[#073568]/15 dark:border-sky-300/25 bg-white/80 dark:bg-[#031934]/60 dark:[&>option]:bg-[#041d38] dark:[&>option]:text-white text-sm text-[#073568] dark:text-white focus:outline-none focus:border-[#F28C28] dark:focus:border-[#F28C28] transition-colors"
                       >
                         <option value="">
                           {isAr ? 'اختر المرحلة الدراسية' : 'Select academic stage'}
@@ -683,8 +696,8 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
                   {/* Row 4: Experience & Interests | Personal Photo Dropzone */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
                     <div className="flex flex-col">
-                      <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-sky-50 mb-1.5">
-                        <FileText className="w-3.5 h-3.5 text-[#f97316] dark:text-[#fb923c]" />
+                      <label className="flex items-center gap-1.5 text-xs font-bold text-[#073568] dark:text-sky-50 mb-1.5">
+                        <FileText className="w-3.5 h-3.5 text-[#F28C28] dark:text-[#FFA64D]" />
                         <span>
                           {isAr
                             ? 'الخبرات والاهتمامات (اختياري)'
@@ -700,13 +713,13 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
                             ? 'أخبرنا عن خبراتك أو اهتماماتك في مجال النشاط...'
                             : 'Share your relevant background or interests in this track...'
                         }
-                        className="flex-1 w-full p-3.5 rounded-xl border border-sky-900/15 dark:border-sky-300/25 bg-white/75 dark:bg-[#021327]/55 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-100/45 focus:outline-none focus:border-[#0284c7] dark:focus:border-[#38bdf8]"
+                        className="flex-1 w-full p-3.5 rounded-xl border border-[#073568]/15 dark:border-sky-300/25 bg-white/80 dark:bg-[#031934]/60 text-sm text-[#073568] dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-100/45 focus:outline-none focus:border-[#F28C28] dark:focus:border-[#F28C28] transition-colors"
                       />
                     </div>
 
                     <div className="flex flex-col">
-                      <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-sky-50 mb-1.5">
-                        <Camera className="w-3.5 h-3.5 text-[#f97316] dark:text-[#fb923c]" />
+                      <label className="flex items-center gap-1.5 text-xs font-bold text-[#073568] dark:text-sky-50 mb-1.5">
+                        <Camera className="w-3.5 h-3.5 text-[#F28C28] dark:text-[#FFA64D]" />
                         <span>{isAr ? 'الصورة الشخصية *' : 'Personal Photo *'}</span>
                       </label>
                       <input
@@ -738,8 +751,8 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
                         }}
                         className={`flex-1 rounded-xl border border-dashed px-4 py-4 flex flex-col items-center justify-center text-center transition-colors cursor-pointer ${
                           dragOver
-                            ? 'border-[#f97316] bg-orange-500/15'
-                            : 'border-sky-900/20 dark:border-sky-300/25 bg-white/60 dark:bg-[#021327]/45 hover:border-[#f97316] dark:hover:border-[#fb923c]'
+                            ? 'border-[#F28C28] bg-[#F28C28]/15'
+                            : 'border-[#073568]/20 dark:border-sky-300/25 bg-white/65 dark:bg-[#031934]/45 hover:border-[#F28C28] dark:hover:border-[#FFA64D]'
                         }`}
                       >
                         {avatarDataUrl ? (
@@ -747,10 +760,10 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
                             <img
                               src={avatarDataUrl}
                               alt={avatarFileName || 'Preview'}
-                              className="w-12 h-12 rounded-full object-cover border border-[#f97316]"
+                              className="w-12 h-12 rounded-full object-cover border border-[#F28C28]"
                             />
                             <div className="text-start">
-                              <div className="text-xs font-semibold text-[#08203a] dark:text-white truncate max-w-[160px]">
+                              <div className="text-xs font-semibold text-[#073568] dark:text-white truncate max-w-[160px]">
                                 {avatarFileName}
                               </div>
                               <button
@@ -760,7 +773,7 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
                                   setAvatarDataUrl(null);
                                   setAvatarFileName('');
                                 }}
-                                className="text-[11px] text-[#0284c7] dark:text-[#38bdf8] hover:underline cursor-pointer"
+                                className="text-[11px] text-[#073568] dark:text-[#38bdf8] hover:underline cursor-pointer"
                               >
                                 {isAr ? 'تغيير الصورة' : 'Change photo'}
                               </button>
@@ -768,10 +781,10 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
                           </div>
                         ) : (
                           <>
-                            <div className="w-10 h-10 rounded-full bg-sky-500/15 dark:bg-white/10 border border-sky-500/30 dark:border-sky-300/25 flex items-center justify-center text-[#0284c7] dark:text-[#38bdf8] mb-1.5">
+                            <div className="w-10 h-10 rounded-full bg-[#073568]/10 dark:bg-white/10 border border-[#073568]/20 dark:border-sky-300/25 flex items-center justify-center text-[#073568] dark:text-[#38bdf8] mb-1.5 erth-3d-icon">
                               <User className="w-5 h-5" />
                             </div>
-                            <span className="text-xs font-semibold text-slate-700 dark:text-sky-50">
+                            <span className="text-xs font-semibold text-[#073568] dark:text-sky-50">
                               {isAr ? 'اضغط لرفع الصورة أو اسحبها هنا' : 'Click to upload or drag & drop'}
                             </span>
                             <span className="text-[10px] text-slate-500 dark:text-sky-100/60 mt-0.5">
@@ -787,8 +800,8 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
 
                   {/* Row 5: Additional Notes (Optional) */}
                   <div>
-                    <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-sky-50 mb-1.5">
-                      <MessageSquare className="w-3.5 h-3.5 text-[#f97316] dark:text-[#fb923c]" />
+                    <label className="flex items-center gap-1.5 text-xs font-bold text-[#073568] dark:text-sky-50 mb-1.5">
+                      <MessageSquare className="w-3.5 h-3.5 text-[#F28C28] dark:text-[#FFA64D]" />
                       <span>{isAr ? 'ملاحظات إضافية (اختياري)' : 'Additional Notes (Optional)'}</span>
                     </label>
                     <textarea
@@ -800,7 +813,7 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
                           ? 'أي ملاحظات أخرى ترغب في توضيحها...'
                           : 'Any additional notes you would like to share...'
                       }
-                      className="w-full p-3.5 rounded-xl border border-sky-900/15 dark:border-sky-300/25 bg-white/75 dark:bg-[#021327]/55 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-100/45 focus:outline-none focus:border-[#0284c7] dark:focus:border-[#38bdf8]"
+                      className="w-full p-3.5 rounded-xl border border-[#073568]/15 dark:border-sky-300/25 bg-white/80 dark:bg-[#031934]/60 text-sm text-[#073568] dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-100/45 focus:outline-none focus:border-[#F28C28] dark:focus:border-[#F28C28] transition-colors"
                     />
                   </div>
 
@@ -811,14 +824,14 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
                       type="checkbox"
                       checked={acceptedTerms}
                       onChange={(e) => setAcceptedTerms(e.target.checked)}
-                      className="w-4 h-4 rounded accent-[#f97316] cursor-pointer"
+                      className="w-4 h-4 rounded accent-[#F28C28] cursor-pointer"
                     />
                     <label htmlFor="activity-terms" className="cursor-pointer">
                       {isAr ? 'أوافق على ' : 'I agree to the '}
                       <button
                         type="button"
                         onClick={() => setTermsModalOpen(true)}
-                        className="text-[#0284c7] dark:text-[#38bdf8] underline hover:opacity-80 cursor-pointer"
+                        className="text-[#073568] dark:text-[#38bdf8] underline hover:opacity-80 cursor-pointer"
                       >
                         {isAr ? 'الشروط والأحكام' : 'Terms & Conditions'}
                       </button>
@@ -826,7 +839,7 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
                       <button
                         type="button"
                         onClick={() => setTermsModalOpen(true)}
-                        className="text-[#0284c7] dark:text-[#38bdf8] underline hover:opacity-80 cursor-pointer"
+                        className="text-[#073568] dark:text-[#38bdf8] underline hover:opacity-80 cursor-pointer"
                       >
                         {isAr ? 'الخصوصية' : 'Privacy Policy'}
                       </button>
@@ -837,7 +850,7 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
                   {/* Submit CTA */}
                   <button
                     type="submit"
-                    className="w-full py-3.5 rounded-xl bg-gradient-to-l from-[#f97316] to-[#ea580c] hover:from-[#fb923c] hover:to-[#f97316] text-white font-bold text-sm inline-flex items-center justify-center gap-2.5 shadow-[0_8px_24px_rgba(249,115,22,0.4)] transition-all cursor-pointer"
+                    className="w-full py-3.5 rounded-xl erth-btn-vibrant font-bold text-sm inline-flex items-center justify-center gap-2.5 cursor-pointer"
                   >
                     <UserPlus className="w-4 h-4" />
                     <span>{isAr ? 'تأكيد التسجيل' : 'Confirm Registration'}</span>
@@ -851,16 +864,16 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
 
         {/* Terms & Privacy Modal */}
         {termsModalOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#021226]/75 backdrop-blur-md">
-            <div className="w-full max-w-lg rounded-2xl erth-glass p-6">
-              <div className="flex items-center justify-between border-b border-sky-900/10 dark:border-sky-300/18 pb-3 mb-4">
-                <h3 className="font-display font-bold text-lg text-[#08203a] dark:text-white">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#031934]/78 backdrop-blur-md">
+            <div className="w-full max-w-lg rounded-2xl erth-glass erth-generative-surface p-6">
+              <div className="flex items-center justify-between border-b border-[#073568]/12 dark:border-sky-300/18 pb-3 mb-4">
+                <h3 className="font-display font-bold text-lg text-[#073568] dark:text-white">
                   {isAr ? 'الشروط والأحكام وسياسة الخصوصية' : 'Terms & Privacy Policy'}
                 </h3>
                 <button
                   type="button"
                   onClick={() => setTermsModalOpen(false)}
-                  className="p-1.5 rounded-lg hover:bg-sky-950/5 dark:hover:bg-white/10 cursor-pointer"
+                  className="p-1.5 rounded-lg hover:bg-[#073568]/8 dark:hover:bg-white/10 cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -874,7 +887,7 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
                 <button
                   type="button"
                   onClick={() => setTermsModalOpen(false)}
-                  className="px-5 py-2 rounded-xl bg-gradient-to-l from-[#f97316] to-[#ea580c] hover:from-[#fb923c] hover:to-[#f97316] text-white text-xs font-bold shadow-[0_6px_20px_rgba(249,115,22,0.4)] cursor-pointer"
+                  className="px-5 py-2 rounded-xl erth-btn-vibrant text-xs font-bold cursor-pointer"
                 >
                   {isAr ? 'موافق' : 'Understood'}
                 </button>
@@ -903,26 +916,39 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
     return (
       <div className="pb-12">
         {/* Banner */}
-        <section className="relative h-64 sm:h-72 pt-16 flex items-center overflow-hidden bg-[#03172e] border-b border-sky-400/25">
+        <section className="relative h-64 sm:h-72 pt-16 flex items-center overflow-hidden bg-[#031934] border-b border-sky-300/20">
           <SafeImage
             src={IMAGES.heroSunset}
             alt={isAr ? activeActivity.title.ar : activeActivity.title.en}
-            className="absolute inset-0 w-full h-full object-cover opacity-80"
+            className="absolute inset-0 w-full h-full object-cover opacity-75"
           />
           <div
             className={`absolute inset-0 ${
               isAr
-                ? 'bg-gradient-to-l from-[#021327]/96 via-[#052344]/80 to-[#083562]/40'
-                : 'bg-gradient-to-r from-[#021327]/96 via-[#052344]/80 to-[#083562]/40'
+                ? 'bg-gradient-to-l from-[#031934]/95 via-[#073568]/82 to-[#073568]/45'
+                : 'bg-gradient-to-r from-[#031934]/95 via-[#073568]/82 to-[#073568]/45'
             }`}
           />
+          <div
+            className="pointer-events-none absolute -top-20 end-10 w-72 h-72 rounded-full opacity-35 blur-3xl"
+            style={{ background: 'radial-gradient(circle, rgba(242,140,40,0.45), transparent 70%)' }}
+          />
+          <svg
+            className="pointer-events-none absolute -bottom-16 end-8 w-56 h-56 text-white/10"
+            viewBox="0 0 200 200"
+            fill="none"
+            aria-hidden="true"
+          >
+            <circle cx="100" cy="100" r="82" stroke="currentColor" strokeWidth="1" strokeDasharray="5 6" />
+            <circle cx="100" cy="100" r="52" stroke="#F28C28" strokeOpacity="0.4" strokeWidth="1" />
+          </svg>
 
           <div className="relative z-10 max-w-[1400px] mx-auto w-full px-4 sm:px-6 lg:px-8">
             <div className="flex flex-wrap items-center gap-2 text-xs text-sky-100/80 mb-3">
               <button
                 type="button"
                 onClick={() => onNavigate('home')}
-                className="hover:text-[#38bdf8] inline-flex items-center gap-1 cursor-pointer"
+                className="hover:text-[#FFA64D] inline-flex items-center gap-1 cursor-pointer transition-colors"
               >
                 <Home className="w-3.5 h-3.5" />
                 <span>{isAr ? 'الرئيسية' : 'Home'}</span>
@@ -931,7 +957,7 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
               <button
                 type="button"
                 onClick={() => handleCategoryChange('all')}
-                className="hover:text-[#38bdf8] cursor-pointer"
+                className="hover:text-[#FFA64D] cursor-pointer transition-colors"
               >
                 {isAr ? 'أنشطة النادي' : 'Club Activities'}
               </button>
@@ -941,7 +967,7 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
                   <button
                     type="button"
                     onClick={() => handleCategoryChange(activeActivity.category)}
-                    className="hover:text-[#38bdf8] cursor-pointer"
+                    className="hover:text-[#FFA64D] cursor-pointer transition-colors"
                   >
                     {isAr
                       ? activeActivityCategoryMeta.name.ar
@@ -950,15 +976,15 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
                 </>
               )}
               <span aria-hidden="true">/</span>
-              <span className="text-white font-semibold">
+              <span className="text-[#FFA64D] font-semibold">
                 {isAr ? activeActivity.title.ar : activeActivity.title.en}
               </span>
             </div>
 
-            <h1 className="font-display font-extrabold text-3xl sm:text-4xl text-white">
+            <h1 className="font-display font-extrabold text-3xl sm:text-4xl text-white drop-shadow-sm">
               {getActivityTitleFormatted(activeActivity)}
             </h1>
-            <div className="mt-2.5 w-16 h-1 rounded-full bg-[#f97316]" />
+            <div className="mt-2.5 w-16 h-1 rounded-full bg-gradient-to-r from-[#FFA64D] to-[#F28C28]" />
           </div>
         </section>
 
@@ -966,7 +992,7 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 mt-6 space-y-6">
           {/* Gallery Mosaic */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-            <div className="lg:col-span-8 relative h-64 sm:h-[340px] rounded-2xl overflow-hidden border border-sky-900/15 dark:border-sky-300/25 bg-[#03172e] shadow-[0_14px_38px_rgba(2,18,38,0.42)]">
+            <div className="lg:col-span-8 relative h-64 sm:h-[340px] rounded-2xl overflow-hidden border border-[#073568]/15 dark:border-sky-300/25 bg-[#031934] erth-3d-frame">
               <SafeImage
                 src={mainPhoto}
                 alt={isAr ? activeActivity.title.ar : activeActivity.title.en}
@@ -980,7 +1006,7 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
                   key={item.idx}
                   type="button"
                   onClick={() => setActiveGalleryIdx(item.idx)}
-                  className="relative h-32 lg:h-[162px] rounded-2xl overflow-hidden border border-sky-900/15 dark:border-sky-300/25 hover:border-[#f97316] dark:hover:border-[#fb923c] transition-all cursor-pointer group bg-[#03172e]"
+                  className="relative h-32 lg:h-[162px] rounded-2xl overflow-hidden border border-[#073568]/15 dark:border-sky-300/25 hover:border-[#F28C28] dark:hover:border-[#FFA64D] erth-3d-card transition-all cursor-pointer group bg-[#031934]"
                 >
                   <SafeImage
                     src={item.src}
@@ -993,11 +1019,11 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
           </div>
 
           {/* Info Breakdown Card */}
-          <div className="rounded-3xl erth-glass p-6 sm:p-8">
-            <div className="divide-y divide-sky-900/10 dark:divide-sky-300/18 text-sm sm:text-base">
+          <div className="rounded-3xl erth-glass erth-generative-surface p-6 sm:p-8">
+            <div className="divide-y divide-[#073568]/10 dark:divide-sky-300/18 text-sm sm:text-base">
               <div className="py-4 first:pt-0 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-start">
-                <div className="sm:col-span-3 flex items-center gap-2.5 font-bold text-[#08203a] dark:text-white">
-                  <FileText className="w-5 h-5 text-[#f97316] dark:text-[#fb923c] shrink-0" />
+                <div className="sm:col-span-3 flex items-center gap-2.5 font-bold text-[#073568] dark:text-white">
+                  <FileText className="w-5 h-5 text-[#F28C28] dark:text-[#FFA64D] shrink-0" />
                   <span>{isAr ? 'وصف النشاط' : 'Activity Description'}</span>
                 </div>
                 <div className="sm:col-span-9 text-slate-600 dark:text-sky-50/85 leading-relaxed">
@@ -1006,8 +1032,8 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
               </div>
 
               <div className="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-center">
-                <div className="sm:col-span-3 flex items-center gap-2.5 font-bold text-[#08203a] dark:text-white">
-                  <Users className="w-5 h-5 text-[#f97316] dark:text-[#fb923c] shrink-0" />
+                <div className="sm:col-span-3 flex items-center gap-2.5 font-bold text-[#073568] dark:text-white">
+                  <Users className="w-5 h-5 text-[#F28C28] dark:text-[#FFA64D] shrink-0" />
                   <span>{isAr ? 'الفئة العمرية' : 'Age Group'}</span>
                 </div>
                 <div className="sm:col-span-9 text-slate-600 dark:text-sky-50/85 tabular-nums">
@@ -1022,8 +1048,8 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
               </div>
 
               <div className="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-center">
-                <div className="sm:col-span-3 flex items-center gap-2.5 font-bold text-[#08203a] dark:text-white">
-                  <MapPin className="w-5 h-5 text-[#f97316] dark:text-[#fb923c] shrink-0" />
+                <div className="sm:col-span-3 flex items-center gap-2.5 font-bold text-[#073568] dark:text-white">
+                  <MapPin className="w-5 h-5 text-[#F28C28] dark:text-[#FFA64D] shrink-0" />
                   <span>{isAr ? 'المكان' : 'Location'}</span>
                 </div>
                 <div className="sm:col-span-9 text-slate-600 dark:text-sky-50/85">
@@ -1032,8 +1058,8 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
               </div>
 
               <div className="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-center">
-                <div className="sm:col-span-3 flex items-center gap-2.5 font-bold text-[#08203a] dark:text-white">
-                  <Calendar className="w-5 h-5 text-[#f97316] dark:text-[#fb923c] shrink-0" />
+                <div className="sm:col-span-3 flex items-center gap-2.5 font-bold text-[#073568] dark:text-white">
+                  <Calendar className="w-5 h-5 text-[#F28C28] dark:text-[#FFA64D] shrink-0" />
                   <span>{isAr ? 'المواعيد' : 'Schedule'}</span>
                 </div>
                 <div className="sm:col-span-9 text-slate-600 dark:text-sky-50/85 tabular-nums">
@@ -1042,8 +1068,8 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
               </div>
 
               <div className="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-center">
-                <div className="sm:col-span-3 flex items-center gap-2.5 font-bold text-[#08203a] dark:text-white">
-                  <User className="w-5 h-5 text-[#f97316] dark:text-[#fb923c] shrink-0" />
+                <div className="sm:col-span-3 flex items-center gap-2.5 font-bold text-[#073568] dark:text-white">
+                  <User className="w-5 h-5 text-[#F28C28] dark:text-[#FFA64D] shrink-0" />
                   <span>{isAr ? 'المشرف' : 'Supervisor'}</span>
                 </div>
                 <div className="sm:col-span-9 text-slate-600 dark:text-sky-50/85">
@@ -1052,11 +1078,11 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
               </div>
             </div>
 
-            <div className="mt-6 pt-4 border-t border-sky-900/10 dark:border-sky-300/18 flex flex-wrap items-center justify-center gap-4">
+            <div className="mt-6 pt-4 border-t border-[#073568]/12 dark:border-sky-300/18 flex flex-wrap items-center justify-center gap-4">
               <button
                 type="button"
                 onClick={openActivityRegister}
-                className="px-9 py-3 rounded-full bg-gradient-to-l from-[#f97316] to-[#ea580c] hover:from-[#fb923c] hover:to-[#f97316] text-white font-bold text-sm sm:text-base inline-flex items-center gap-2.5 shadow-[0_8px_24px_rgba(249,115,22,0.4)] transition-all cursor-pointer whitespace-nowrap"
+                className="px-9 py-3 rounded-full erth-btn-vibrant font-bold text-sm sm:text-base inline-flex items-center gap-2.5 cursor-pointer whitespace-nowrap"
               >
                 <PenLine className="w-4 h-4" />
                 <span>{isAr ? 'سجل في النشاط' : 'Register for Activity'}</span>
@@ -1095,26 +1121,39 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
   return (
     <div className="pb-12">
       {/* Subpage Hero Banner */}
-      <section className="relative h-68 sm:h-76 pt-16 flex items-center overflow-hidden bg-[#03172e] border-b border-sky-400/25">
+      <section className="relative h-68 sm:h-76 pt-16 flex items-center overflow-hidden bg-[#031934] border-b border-sky-300/20">
         <SafeImage
           src={IMAGES.heroSunset}
           alt={bannerTitle}
-          className="absolute inset-0 w-full h-full object-cover opacity-80"
+          className="absolute inset-0 w-full h-full object-cover opacity-75"
         />
         <div
           className={`absolute inset-0 ${
             isAr
-              ? 'bg-gradient-to-l from-[#021327]/96 via-[#052344]/80 to-[#083562]/40'
-              : 'bg-gradient-to-r from-[#021327]/96 via-[#052344]/80 to-[#083562]/40'
+              ? 'bg-gradient-to-l from-[#031934]/95 via-[#073568]/82 to-[#073568]/45'
+              : 'bg-gradient-to-r from-[#031934]/95 via-[#073568]/82 to-[#073568]/45'
           }`}
         />
+        <div
+          className="pointer-events-none absolute -top-20 end-10 w-72 h-72 rounded-full opacity-35 blur-3xl"
+          style={{ background: 'radial-gradient(circle, rgba(242,140,40,0.45), transparent 70%)' }}
+        />
+        <svg
+          className="pointer-events-none absolute -bottom-16 end-8 w-56 h-56 text-white/10"
+          viewBox="0 0 200 200"
+          fill="none"
+          aria-hidden="true"
+        >
+          <circle cx="100" cy="100" r="82" stroke="currentColor" strokeWidth="1" strokeDasharray="5 6" />
+          <circle cx="100" cy="100" r="52" stroke="#F28C28" strokeOpacity="0.4" strokeWidth="1" />
+        </svg>
 
         <div className="relative z-10 max-w-[1400px] mx-auto w-full px-4 sm:px-6 lg:px-8 pb-8">
           <div className="flex items-center gap-2 text-xs text-sky-100/80 mb-3">
             <button
               type="button"
               onClick={() => onNavigate('home')}
-              className="hover:text-[#38bdf8] inline-flex items-center gap-1 cursor-pointer"
+              className="hover:text-[#FFA64D] inline-flex items-center gap-1 cursor-pointer transition-colors"
             >
               <Home className="w-3.5 h-3.5" />
               <span>{isAr ? 'الرئيسية' : 'Home'}</span>
@@ -1123,14 +1162,14 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
             <button
               type="button"
               onClick={() => handleCategoryChange('all')}
-              className="hover:text-[#38bdf8] cursor-pointer"
+              className="hover:text-[#FFA64D] cursor-pointer transition-colors"
             >
               {isAr ? 'الأنشطة' : 'Activities'}
             </button>
             {activeCategoryMeta && (
               <>
                 <span aria-hidden="true">/</span>
-                <span className="text-[#38bdf8] font-semibold">
+                <span className="text-[#FFA64D] font-semibold">
                   {isAr ? CATEGORY_TITLES[activeCategoryMeta.id].ar : CATEGORY_TITLES[activeCategoryMeta.id].en}
                 </span>
               </>
@@ -1138,14 +1177,14 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
           </div>
 
           <div className="flex items-start gap-3.5">
-            <div className="w-12 h-12 rounded-xl bg-white/10 backdrop-blur-xl border border-sky-300/25 text-[#fb923c] flex items-center justify-center shrink-0 mt-1 shadow-[0_6px_18px_rgba(2,18,38,0.45)]">
+            <div className="w-12 h-12 rounded-xl bg-white/12 backdrop-blur-xl border border-white/25 text-[#FFA64D] flex items-center justify-center shrink-0 mt-1 erth-3d-icon">
               <BannerIcon className="w-7 h-7" />
             </div>
             <div>
-              <h1 className="font-display font-extrabold text-3xl sm:text-4xl text-white">
+              <h1 className="font-display font-extrabold text-3xl sm:text-4xl text-white drop-shadow-sm">
                 {bannerTitle}
               </h1>
-              <div className="mt-2 w-14 h-1 rounded-full bg-[#f97316]" />
+              <div className="mt-2 w-14 h-1 rounded-full bg-gradient-to-r from-[#FFA64D] to-[#F28C28]" />
               <p className="text-sm sm:text-base text-sky-100/90 mt-2">
                 {bannerSubtitle}
               </p>
@@ -1156,12 +1195,12 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
 
       {/* Main Elevated Glass Container */}
       <div className="-mt-10 relative z-20 max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-        <div className="rounded-3xl erth-glass p-6 sm:p-8 space-y-6">
+        <div className="rounded-3xl erth-glass erth-generative-surface p-6 sm:p-8 space-y-6">
           {/* Header Bar */}
           {selectedCategory === 'all' ? (
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-sky-900/10 dark:border-sky-300/18">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#073568]/12 dark:border-sky-300/18">
               <div>
-                <h2 className="font-display font-bold text-lg text-[#08203a] dark:text-white">
+                <h2 className="font-display font-bold text-lg text-[#073568] dark:text-white">
                   {isAr ? 'مجالات الأنشطة في النادي' : 'Club Activity Tracks'}
                 </h2>
                 <p className="text-xs text-slate-500 dark:text-sky-100/70 mt-0.5">
@@ -1181,7 +1220,7 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder={isAr ? 'ابحث عن أي نشاط...' : 'Search any activity...'}
-                  className={`w-full h-10 rounded-xl border border-sky-900/15 dark:border-sky-300/25 bg-white/75 dark:bg-[#021327]/55 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-100/45 focus:outline-none focus:border-[#0284c7] dark:focus:border-[#38bdf8] ${
+                  className={`w-full h-10 rounded-xl border border-[#073568]/15 dark:border-sky-300/25 bg-white/80 dark:bg-[#031934]/60 text-sm text-[#073568] dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-100/45 focus:outline-none focus:border-[#F28C28] dark:focus:border-[#F28C28] transition-colors ${
                     isAr ? 'pr-4 pl-10' : 'pl-4 pr-10'
                   }`}
                 />
@@ -1192,7 +1231,7 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
               <button
                 type="button"
                 onClick={() => handleCategoryChange('all')}
-                className="text-xs font-semibold text-slate-600 dark:text-sky-100/80 hover:text-[#0284c7] dark:hover:text-[#38bdf8] inline-flex items-center gap-1.5 cursor-pointer"
+                className="text-xs font-semibold text-slate-600 dark:text-sky-100/80 hover:text-[#F28C28] dark:hover:text-[#FFA64D] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
               >
                 {isAr ? <ArrowRight className="w-3.5 h-3.5" /> : <ArrowLeft className="w-3.5 h-3.5" />}
                 <span>{isAr ? 'جميع مجالات الأنشطة' : 'All Activity Tracks'}</span>
@@ -1217,28 +1256,28 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
                     key={cat.id}
                     type="button"
                     onClick={() => handleCategoryChange(cat.id)}
-                    className="group rounded-2xl erth-glass-subtle hover:border-[#f97316] dark:hover:border-[#fb923c]/70 dark:hover:bg-white/10 p-6 flex items-center justify-between gap-4 text-start transition-all cursor-pointer"
+                    className="group rounded-2xl erth-glass-subtle erth-3d-card hover:border-[#F28C28]/70 dark:hover:border-[#FFA64D]/70 p-6 flex items-center justify-between gap-4 text-start cursor-pointer"
                   >
                     <div className="flex items-start gap-4 min-w-0">
                       <div
-                        className="w-12 h-12 rounded-xl bg-white/80 dark:bg-white/10 border border-sky-900/10 dark:border-sky-300/20 flex items-center justify-center shrink-0 transition-transform group-hover:-translate-y-0.5"
+                        className="w-12 h-12 rounded-xl bg-white/85 dark:bg-white/10 border border-[#073568]/12 dark:border-sky-300/20 flex items-center justify-center shrink-0 erth-3d-icon group-hover:-translate-y-0.5"
                         style={{ color: cat.accentColor }}
                       >
                         <IconComp className="w-6 h-6" />
                       </div>
                       <div className="min-w-0">
-                        <h3 className="font-display font-bold text-base sm:text-lg text-[#08203a] dark:text-white group-hover:text-[#f97316] dark:group-hover:text-[#fb923c] transition-colors">
+                        <h3 className="font-display font-bold text-base sm:text-lg text-[#073568] dark:text-white group-hover:text-[#F28C28] dark:group-hover:text-[#FFA64D] transition-colors">
                           {isAr ? CATEGORY_TITLES[cat.id].ar : CATEGORY_TITLES[cat.id].en}
                         </h3>
                         <p className="text-xs text-slate-600 dark:text-sky-50/75 mt-1 line-clamp-2 leading-relaxed">
                           {isAr ? cat.description.ar : cat.description.en}
                         </p>
-                        <span className="inline-block text-[11px] font-semibold text-[#0284c7] dark:text-[#38bdf8] mt-2 tabular-nums">
+                        <span className="inline-block text-[11px] font-semibold text-[#073568] dark:text-[#38bdf8] mt-2 tabular-nums">
                           {isAr ? `${count} أنشطة` : `${count} activities`}
                         </span>
                       </div>
                     </div>
-                    <ChevronNav className="w-5 h-5 text-slate-400 dark:text-sky-200/70 group-hover:text-[#f97316] dark:group-hover:text-[#fb923c] shrink-0 transition-colors" />
+                    <ChevronNav className="w-5 h-5 text-slate-400 dark:text-sky-200/70 group-hover:text-[#F28C28] dark:group-hover:text-[#FFA64D] shrink-0 transition-colors" />
                   </button>
                 );
               })}
@@ -1256,7 +1295,7 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
                   handleCategoryChange('all');
                   setSearchQuery('');
                 }}
-                className="px-5 py-2 rounded-full bg-gradient-to-l from-[#f97316] to-[#ea580c] hover:from-[#fb923c] hover:to-[#f97316] text-white text-xs font-bold shadow-[0_6px_20px_rgba(249,115,22,0.4)] cursor-pointer"
+                className="px-5 py-2 rounded-full erth-btn-vibrant text-xs font-bold cursor-pointer"
               >
                 {isAr ? 'إعادة ضبط البحث' : 'Reset Search'}
               </button>
@@ -1276,14 +1315,14 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
                     key={act.id}
                     type="button"
                     onClick={() => openActivityDetail(act)}
-                    className="group rounded-2xl erth-glass-subtle hover:border-[#f97316] dark:hover:border-[#fb923c]/75 hover:shadow-[0_12px_28px_rgba(249,115,22,0.18)] dark:hover:bg-white/12 px-5 py-10 flex flex-col items-center justify-center text-center gap-4 transition-all cursor-pointer"
+                    className="group rounded-2xl erth-glass-subtle erth-3d-card hover:border-[#F28C28]/75 dark:hover:border-[#FFA64D]/75 px-5 py-10 flex flex-col items-center justify-center text-center gap-4 cursor-pointer"
                   >
-                    <div className="text-slate-700 dark:text-sky-50 group-hover:text-[#f97316] dark:group-hover:text-[#fb923c] transition-all duration-200 group-hover:-translate-y-1">
-                      <IconComp className="w-12 h-12 stroke-[1.75]" />
+                    <div className="w-16 h-16 rounded-2xl bg-white/80 dark:bg-white/10 border border-[#073568]/12 dark:border-sky-300/20 flex items-center justify-center text-[#073568] dark:text-sky-50 group-hover:text-[#F28C28] dark:group-hover:text-[#FFA64D] erth-3d-icon group-hover:-translate-y-1">
+                      <IconComp className="w-9 h-9 stroke-[1.75]" />
                     </div>
 
                     <div className="space-y-1">
-                      <h2 className="font-display font-bold text-lg text-[#08203a] dark:text-white">
+                      <h2 className="font-display font-bold text-lg text-[#073568] dark:text-white group-hover:text-[#F28C28] dark:group-hover:text-[#FFA64D] transition-colors">
                         {isAr ? act.title.ar : act.title.en}
                       </h2>
                       {(selectedCategory === 'all' || isEnrolled) && catInfo && (
@@ -1306,7 +1345,7 @@ export const ActivitiesPage: React.FC<ActivitiesPageProps> = ({
                       )}
                     </div>
 
-                    <ChevronNav className="w-5 h-5 text-slate-400 dark:text-sky-200/70 group-hover:text-[#f97316] dark:group-hover:text-[#fb923c] transition-colors" />
+                    <ChevronNav className="w-5 h-5 text-slate-400 dark:text-sky-200/70 group-hover:text-[#F28C28] dark:group-hover:text-[#FFA64D] transition-colors" />
                   </button>
                 );
               })}

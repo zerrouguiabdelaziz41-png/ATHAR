@@ -90,14 +90,15 @@ const CircularRing: React.FC<CircularRingProps> = ({
             cy="40"
             r={r}
             fill="none"
-            stroke="#f97316"
+            stroke="#F28C28"
             strokeWidth="5"
             strokeLinecap="round"
             strokeDasharray={circ}
             strokeDashoffset={dashOffset}
+            style={{ filter: 'drop-shadow(0 0 6px rgba(242, 140, 40, 0.45))' }}
           />
         </svg>
-        <span className="absolute font-display font-extrabold text-lg text-[#08203a] dark:text-white tabular-nums">
+        <span className="absolute font-display font-extrabold text-lg text-[#073568] dark:text-white tabular-nums">
           {displayText}
         </span>
       </div>
@@ -334,11 +335,11 @@ export const AccountPage: React.FC<AccountPageProps> = ({
   return (
     <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-8 space-y-6">
       {/* Role Switcher Banner */}
-      <div className="rounded-2xl erth-glass p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="rounded-2xl erth-glass erth-generative-surface p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <ErthLogo size="sm" />
           <div>
-            <h1 className="font-display font-bold text-base sm:text-lg text-[#08203a] dark:text-white">
+            <h1 className="font-display font-bold text-base sm:text-lg text-[#073568] dark:text-white">
               {isAr ? 'بوابة الحسابات والصلاحيات — نادي إرث' : 'Erth Club Account Portals'}
             </h1>
             <p className="text-xs text-slate-500 dark:text-sky-100/70">
@@ -349,14 +350,14 @@ export const AccountPage: React.FC<AccountPageProps> = ({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 bg-white/70 dark:bg-[#021327]/55 border border-sky-900/15 dark:border-sky-300/25 p-1.5 rounded-xl">
+        <div className="flex flex-wrap items-center gap-2 bg-white/75 dark:bg-[#031934]/60 border border-[#073568]/15 dark:border-sky-300/25 p-1.5 rounded-xl">
           <button
             type="button"
             onClick={() => switchRole('member')}
             className={`px-4 py-2 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
               activeRole === 'member'
-                ? 'bg-gradient-to-l from-[#f97316] to-[#ea580c] text-white shadow-sm'
-                : 'text-slate-700 dark:text-sky-100/80 hover:text-[#f97316] dark:hover:text-[#fb923c]'
+                ? 'erth-btn-vibrant'
+                : 'text-[#073568] dark:text-sky-100/80 hover:text-[#F28C28] dark:hover:text-[#FFA64D]'
             }`}
           >
             <User className="w-3.5 h-3.5" />
@@ -368,8 +369,8 @@ export const AccountPage: React.FC<AccountPageProps> = ({
             onClick={() => switchRole('supervisor')}
             className={`px-4 py-2 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
               activeRole === 'supervisor'
-                ? 'bg-gradient-to-l from-[#f97316] to-[#ea580c] text-white shadow-sm'
-                : 'text-slate-700 dark:text-sky-100/80 hover:text-[#f97316] dark:hover:text-[#fb923c]'
+                ? 'erth-btn-vibrant'
+                : 'text-[#073568] dark:text-sky-100/80 hover:text-[#F28C28] dark:hover:text-[#FFA64D]'
             }`}
           >
             <UserCheck className="w-3.5 h-3.5" />
@@ -381,8 +382,8 @@ export const AccountPage: React.FC<AccountPageProps> = ({
             onClick={() => switchRole('admin')}
             className={`px-4 py-2 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
               activeRole === 'admin'
-                ? 'bg-gradient-to-l from-[#f97316] to-[#ea580c] text-white shadow-sm'
-                : 'text-slate-700 dark:text-sky-100/80 hover:text-[#f97316] dark:hover:text-[#fb923c]'
+                ? 'erth-btn-vibrant'
+                : 'text-[#073568] dark:text-sky-100/80 hover:text-[#F28C28] dark:hover:text-[#FFA64D]'
             }`}
           >
             <Settings className="w-3.5 h-3.5" />
@@ -401,7 +402,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
       {/* Main Dashboard Grid: Sidebar + Workspace */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* Role Sidebar */}
-        <aside className="lg:col-span-3 rounded-2xl erth-glass p-3 flex flex-col justify-between">
+        <aside className="lg:col-span-3 rounded-2xl erth-glass erth-generative-surface p-3 flex flex-col justify-between">
           <div className="space-y-1">
             {sidebarItems.map((item) => {
               const Icon = item.icon;
@@ -411,10 +412,10 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                   key={item.id}
                   type="button"
                   onClick={() => setSidebarTab(item.id)}
-                  className={`w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3 transition-colors cursor-pointer ${
+                  className={`w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3 transition-all cursor-pointer ${
                     active
-                      ? 'bg-orange-500/15 text-[#f97316] dark:text-[#fb923c] border border-orange-500/35 dark:border-[#fb923c]/35'
-                      : 'text-slate-700 dark:text-sky-50/85 hover:bg-sky-950/5 dark:hover:bg-white/10'
+                      ? 'bg-[#F28C28]/15 text-[#F28C28] dark:text-[#FFA64D] border border-[#F28C28]/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_6px_16px_-6px_rgba(242,140,40,0.3)]'
+                      : 'text-[#073568] dark:text-sky-50/85 hover:bg-[#073568]/6 dark:hover:bg-white/10'
                   }`}
                 >
                   <Icon className="w-4 h-4 shrink-0" />
@@ -424,7 +425,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
             })}
           </div>
 
-          <div className="mt-6 pt-3 border-t border-sky-900/10 dark:border-sky-300/18">
+          <div className="mt-6 pt-3 border-t border-[#073568]/12 dark:border-sky-300/18">
             <button
               type="button"
               onClick={() => (onSignOut ? onSignOut() : onNavigate('home'))}
@@ -439,7 +440,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
         {/* Main Workspace Panel */}
         <div className="lg:col-span-9 space-y-5">
           {/* Profile Greeting Header Banner */}
-          <div className="relative rounded-2xl overflow-hidden border border-sky-900/15 dark:border-sky-300/25 h-32 sm:h-36 flex items-center px-6 bg-[#03172e]">
+          <div className="relative rounded-2xl overflow-hidden border border-[#073568]/15 dark:border-sky-300/25 h-32 sm:h-36 flex items-center px-6 bg-[#031934] erth-3d-frame">
             <SafeImage
               src={
                 activeRole === 'member'
@@ -454,9 +455,13 @@ export const AccountPage: React.FC<AccountPageProps> = ({
             <div
               className={`absolute inset-0 ${
                 isAr
-                  ? 'bg-gradient-to-l from-[#021327]/95 via-[#052344]/75 to-transparent'
-                  : 'bg-gradient-to-r from-[#021327]/95 via-[#052344]/75 to-transparent'
+                  ? 'bg-gradient-to-l from-[#031934]/95 via-[#073568]/78 to-transparent'
+                  : 'bg-gradient-to-r from-[#031934]/95 via-[#073568]/78 to-transparent'
               }`}
+            />
+            <div
+              className="pointer-events-none absolute -top-12 end-8 w-48 h-48 rounded-full opacity-40 blur-2xl"
+              style={{ background: 'radial-gradient(circle, rgba(242,140,40,0.45), transparent 70%)' }}
             />
 
             <div className="relative z-10 flex items-center gap-4">
@@ -467,10 +472,10 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                 size="lg"
               />
               <div>
-                <h2 className="font-display font-extrabold text-xl sm:text-2xl text-white">
+                <h2 className="font-display font-extrabold text-xl sm:text-2xl text-white drop-shadow-sm">
                   {profileInfo.greeting}
                 </h2>
-                <p className="text-xs sm:text-sm text-[#38bdf8] mt-0.5">
+                <p className="text-xs sm:text-sm text-[#FFA64D] mt-0.5">
                   {profileInfo.roleSubtitle}
                 </p>
               </div>
@@ -482,44 +487,44 @@ export const AccountPage: React.FC<AccountPageProps> = ({
             <>
               {/* Member KPI Strip */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div className="rounded-xl erth-glass p-4 flex items-center justify-between">
+                <div className="rounded-xl erth-glass erth-3d-card p-4 flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-orange-500/12 dark:bg-white/10 border border-orange-500/30 dark:border-sky-300/25 text-[#f97316] dark:text-[#fb923c] flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-lg bg-[#F28C28]/15 dark:bg-white/10 border border-[#F28C28]/35 dark:border-sky-300/25 text-[#F28C28] dark:text-[#FFA64D] flex items-center justify-center erth-3d-icon">
                       <Bell className="w-5 h-5" />
                     </div>
                     <span className="text-sm font-medium text-slate-600 dark:text-sky-100/80">
                       {isAr ? 'الإعلانات المنشورة' : 'Announcements'}
                     </span>
                   </div>
-                  <span className="font-display font-extrabold text-2xl text-[#08203a] dark:text-white tabular-nums">
+                  <span className="font-display font-extrabold text-2xl text-[#073568] dark:text-white tabular-nums">
                     {news.length}
                   </span>
                 </div>
 
-                <div className="rounded-xl erth-glass p-4 flex items-center justify-between">
+                <div className="rounded-xl erth-glass erth-3d-card p-4 flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-sky-500/15 text-[#0284c7] dark:text-[#38bdf8] flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-lg bg-[#073568]/10 dark:bg-sky-500/15 border border-[#073568]/20 dark:border-sky-300/25 text-[#073568] dark:text-[#38bdf8] flex items-center justify-center erth-3d-icon">
                       <ClipboardList className="w-5 h-5" />
                     </div>
                     <span className="text-sm font-medium text-slate-600 dark:text-sky-100/80">
                       {isAr ? 'طلبات التسجيل' : 'Enrollment Requests'}
                     </span>
                   </div>
-                  <span className="font-display font-extrabold text-2xl text-[#08203a] dark:text-white tabular-nums">
+                  <span className="font-display font-extrabold text-2xl text-[#073568] dark:text-white tabular-nums">
                     {requests.length}
                   </span>
                 </div>
 
-                <div className="rounded-xl erth-glass p-4 flex items-center justify-between">
+                <div className="rounded-xl erth-glass erth-3d-card p-4 flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-orange-500/12 dark:bg-white/10 border border-orange-500/30 dark:border-sky-300/25 text-[#f97316] dark:text-[#fb923c] flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-lg bg-[#F28C28]/15 dark:bg-white/10 border border-[#F28C28]/35 dark:border-sky-300/25 text-[#F28C28] dark:text-[#FFA64D] flex items-center justify-center erth-3d-icon">
                       <Calendar className="w-5 h-5" />
                     </div>
                     <span className="text-sm font-medium text-slate-600 dark:text-sky-100/80">
                       {isAr ? 'الأنشطة المسجلة' : 'Enrolled Activities'}
                     </span>
                   </div>
-                  <span className="font-display font-extrabold text-2xl text-[#08203a] dark:text-white tabular-nums">
+                  <span className="font-display font-extrabold text-2xl text-[#073568] dark:text-white tabular-nums">
                     {enrolledActivities.length}
                   </span>
                 </div>
@@ -628,14 +633,14 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                     </button>
                   </div>
                   {enrolledActivities.length === 0 ? (
-                    <div className="flex-1 py-6 rounded-xl border border-dashed border-sky-900/20 dark:border-sky-300/25 flex flex-col items-center justify-center text-center gap-2.5 px-3">
+                    <div className="flex-1 py-6 rounded-xl border border-dashed border-[#073568]/20 dark:border-sky-300/25 flex flex-col items-center justify-center text-center gap-2.5 px-3">
                       <p className="text-xs text-slate-500 dark:text-sky-100/70">
                         {isAr ? 'لم تسجل في أي نشاط بعد.' : 'You have not enrolled in any activities yet.'}
                       </p>
                       <button
                         type="button"
                         onClick={() => onNavigate('activities')}
-                        className="px-3.5 py-1.5 rounded-full bg-gradient-to-l from-[#f97316] to-[#ea580c] hover:from-[#fb923c] hover:to-[#f97316] text-white text-[11px] font-bold cursor-pointer"
+                        className="px-3.5 py-1.5 rounded-full erth-btn-vibrant text-[11px] font-bold cursor-pointer"
                       >
                         {isAr ? 'استعراض الأنشطة' : 'Browse Activities'}
                       </button>
@@ -647,7 +652,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                           key={act.id}
                           type="button"
                           onClick={() => onNavigate('activities')}
-                          className="rounded-xl overflow-hidden erth-glass-subtle text-start hover:border-[#f97316] dark:hover:border-[#fb923c] transition-colors cursor-pointer"
+                          className="rounded-xl overflow-hidden erth-glass-subtle erth-3d-card text-start hover:border-[#F28C28] dark:hover:border-[#FFA64D] cursor-pointer"
                         >
                           <SafeImage
                             src={act.image}
@@ -655,7 +660,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                             className="w-full h-16 object-cover"
                           />
                           <div className="p-2">
-                            <div className="text-[11px] font-bold text-[#08203a] dark:text-white line-clamp-1">
+                            <div className="text-[11px] font-bold text-[#073568] dark:text-white line-clamp-1">
                               {isAr ? act.title.ar : act.title.en}
                             </div>
                             <div className="text-[10px] text-slate-500 dark:text-sky-100/60 tabular-nums mt-0.5">
@@ -675,37 +680,37 @@ export const AccountPage: React.FC<AccountPageProps> = ({
           {sidebarTab === 'overview' && activeRole === 'supervisor' && (
             <>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div className="rounded-xl erth-glass p-4 flex items-center justify-between">
+                <div className="rounded-xl erth-glass erth-3d-card p-4 flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-orange-500/12 dark:bg-white/10 border border-orange-500/30 dark:border-sky-300/25 text-[#f97316] dark:text-[#fb923c] flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-lg bg-[#F28C28]/15 dark:bg-white/10 border border-[#F28C28]/35 dark:border-sky-300/25 text-[#F28C28] dark:text-[#FFA64D] flex items-center justify-center erth-3d-icon">
                       <Calendar className="w-5 h-5" />
                     </div>
                     <span className="text-sm font-medium text-slate-600 dark:text-sky-100/80">
                       {isAr ? 'الأنشطة النشطة' : 'Active Activities'}
                     </span>
                   </div>
-                  <span className="font-display font-extrabold text-2xl text-[#08203a] dark:text-white tabular-nums">
+                  <span className="font-display font-extrabold text-2xl text-[#073568] dark:text-white tabular-nums">
                     {activeActivitiesCount}
                   </span>
                 </div>
 
-                <div className="rounded-xl erth-glass p-4 flex items-center justify-between">
+                <div className="rounded-xl erth-glass erth-3d-card p-4 flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-sky-500/15 text-[#0284c7] dark:text-[#38bdf8] flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-lg bg-[#073568]/10 dark:bg-sky-500/15 border border-[#073568]/20 dark:border-sky-300/25 text-[#073568] dark:text-[#38bdf8] flex items-center justify-center erth-3d-icon">
                       <Users className="w-5 h-5" />
                     </div>
                     <span className="text-sm font-medium text-slate-600 dark:text-sky-100/80">
                       {isAr ? 'المشاركون' : 'Participants'}
                     </span>
                   </div>
-                  <span className="font-display font-extrabold text-2xl text-[#08203a] dark:text-white tabular-nums">
+                  <span className="font-display font-extrabold text-2xl text-[#073568] dark:text-white tabular-nums">
                     {totalParticipants}
                   </span>
                 </div>
 
-                <div className="rounded-xl erth-glass p-4 flex items-center justify-between">
+                <div className="rounded-xl erth-glass erth-3d-card p-4 flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-orange-500/12 dark:bg-white/10 border border-orange-500/30 dark:border-sky-300/25 text-[#f97316] dark:text-[#fb923c] flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-lg bg-[#F28C28]/15 dark:bg-white/10 border border-[#F28C28]/35 dark:border-sky-300/25 text-[#F28C28] dark:text-[#FFA64D] flex items-center justify-center erth-3d-icon">
                       <FileText className="w-5 h-5" />
                     </div>
                     <span className="text-sm font-medium text-slate-600 dark:text-sky-100/80">
@@ -715,7 +720,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                   <button
                     type="button"
                     onClick={() => setModalMode('activity')}
-                    className="px-3 py-1.5 rounded-lg bg-gradient-to-l from-[#f97316] to-[#ea580c] hover:from-[#fb923c] hover:to-[#f97316] text-white shadow-[0_6px_18px_rgba(249,115,22,0.35)] text-xs font-bold cursor-pointer"
+                    className="px-3 py-1.5 rounded-lg erth-btn-vibrant text-xs font-bold cursor-pointer"
                   >
                     {isAr ? 'إضافة +' : 'Add +'}
                   </button>
@@ -726,13 +731,13 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                 {/* Quick Stats Rings */}
                 <div className="lg:col-span-4 rounded-2xl erth-glass p-5">
                   <div className="flex items-center justify-between mb-5">
-                    <h3 className="font-display font-bold text-sm text-[#08203a] dark:text-white">
+                    <h3 className="font-display font-bold text-sm text-[#073568] dark:text-white">
                       {isAr ? 'إحصائيات سريعة' : 'Quick Stats'}
                     </h3>
                     <button
                       type="button"
                       onClick={() => setSidebarTab('participants')}
-                      className="text-xs font-semibold text-[#0284c7] dark:text-[#38bdf8] hover:underline cursor-pointer"
+                      className="text-xs font-semibold text-[#073568] dark:text-[#38bdf8] hover:underline cursor-pointer"
                     >
                       {isAr ? 'عرض الكل +' : 'View All +'}
                     </button>
@@ -762,19 +767,19 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                 {/* Recent Submissions */}
                 <div className="lg:col-span-4 rounded-2xl erth-glass p-5 flex flex-col">
                   <div className="flex items-center justify-between mb-4">
-                    <h3 className="font-display font-bold text-sm text-[#08203a] dark:text-white">
+                    <h3 className="font-display font-bold text-sm text-[#073568] dark:text-white">
                       {isAr ? 'آخر الإعلانات والتقارير' : 'Recent Activity Reports'}
                     </h3>
                     <button
                       type="button"
                       onClick={() => setSidebarTab('news')}
-                      className="text-xs font-semibold text-[#0284c7] dark:text-[#38bdf8] hover:underline cursor-pointer"
+                      className="text-xs font-semibold text-[#073568] dark:text-[#38bdf8] hover:underline cursor-pointer"
                     >
                       {isAr ? 'عرض الكل +' : 'View All +'}
                     </button>
                   </div>
                   {news.length === 0 ? (
-                    <div className="flex-1 py-8 rounded-xl border border-dashed border-sky-900/20 dark:border-sky-300/25 flex items-center justify-center text-center text-xs text-slate-500 dark:text-sky-100/70 px-3">
+                    <div className="flex-1 py-8 rounded-xl border border-dashed border-[#073568]/20 dark:border-sky-300/25 flex items-center justify-center text-center text-xs text-slate-500 dark:text-sky-100/70 px-3">
                       {isAr ? 'لا توجد تقارير أو أخبار منشورة حالياً.' : 'No reports or news published yet.'}
                     </div>
                   ) : (
@@ -790,7 +795,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                             className="w-12 h-12 rounded-lg object-cover shrink-0"
                           />
                           <div className="min-w-0">
-                            <div className="text-xs font-bold text-[#08203a] dark:text-white line-clamp-1">
+                            <div className="text-xs font-bold text-[#073568] dark:text-white line-clamp-1">
                               {isAr ? item.title.ar : item.title.en}
                             </div>
                             <div className="text-[11px] text-slate-500 dark:text-sky-100/60 tabular-nums mt-0.5">
@@ -806,13 +811,13 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                 {/* Assigned Current Activities */}
                 <div className="lg:col-span-4 rounded-2xl erth-glass p-5">
                   <div className="flex items-center justify-between mb-4">
-                    <h3 className="font-display font-bold text-sm text-[#08203a] dark:text-white">
+                    <h3 className="font-display font-bold text-sm text-[#073568] dark:text-white">
                       {isAr ? 'الأنشطة الحالية' : 'Current Activities'}
                     </h3>
                     <button
                       type="button"
                       onClick={() => setSidebarTab('activities')}
-                      className="text-xs font-semibold text-[#0284c7] dark:text-[#38bdf8] hover:underline cursor-pointer"
+                      className="text-xs font-semibold text-[#073568] dark:text-[#38bdf8] hover:underline cursor-pointer"
                     >
                       {isAr ? 'عرض الكل +' : 'View All +'}
                     </button>
@@ -824,7 +829,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                         className="flex items-center justify-between gap-2 p-2.5 rounded-xl erth-glass-subtle"
                       >
                         <div className="min-w-0">
-                          <div className="text-xs font-bold text-[#08203a] dark:text-white line-clamp-1">
+                          <div className="text-xs font-bold text-[#073568] dark:text-white line-clamp-1">
                             {isAr ? act.title.ar : act.title.en}
                           </div>
                           <div className="text-[11px] text-slate-500 dark:text-sky-100/60 tabular-nums mt-0.5">
@@ -834,7 +839,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                         <button
                           type="button"
                           onClick={() => setSidebarTab('activities')}
-                          className="px-3 py-1.5 rounded-lg border border-[#0284c7] dark:border-[#38bdf8] text-[#0284c7] dark:text-[#38bdf8] hover:bg-[#0284c7] hover:text-white text-xs font-bold transition-colors cursor-pointer shrink-0"
+                          className="px-3 py-1.5 rounded-lg border border-[#073568] dark:border-[#38bdf8] text-[#073568] dark:text-[#38bdf8] hover:bg-[#073568] hover:text-white text-xs font-bold transition-colors cursor-pointer shrink-0"
                         >
                           {isAr ? 'إدارة' : 'Manage'}
                         </button>
@@ -850,44 +855,44 @@ export const AccountPage: React.FC<AccountPageProps> = ({
           {sidebarTab === 'overview' && activeRole === 'admin' && (
             <>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div className="rounded-xl erth-glass p-4 flex items-center justify-between">
+                <div className="rounded-xl erth-glass erth-3d-card p-4 flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-orange-500/12 dark:bg-white/10 border border-orange-500/30 dark:border-sky-300/25 text-[#f97316] dark:text-[#fb923c] flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-lg bg-[#F28C28]/15 dark:bg-white/10 border border-[#F28C28]/35 dark:border-sky-300/25 text-[#F28C28] dark:text-[#FFA64D] flex items-center justify-center erth-3d-icon">
                       <Users className="w-5 h-5" />
                     </div>
                     <span className="text-sm font-medium text-slate-600 dark:text-sky-100/80">
                       {isAr ? 'إجمالي الأعضاء' : 'Total Members'}
                     </span>
                   </div>
-                  <span className="font-display font-extrabold text-2xl text-[#08203a] dark:text-white tabular-nums">
+                  <span className="font-display font-extrabold text-2xl text-[#073568] dark:text-white tabular-nums">
                     {members.length}
                   </span>
                 </div>
 
-                <div className="rounded-xl erth-glass p-4 flex items-center justify-between">
+                <div className="rounded-xl erth-glass erth-3d-card p-4 flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-sky-500/15 text-[#0284c7] dark:text-[#38bdf8] flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-lg bg-[#073568]/10 dark:bg-sky-500/15 border border-[#073568]/20 dark:border-sky-300/25 text-[#073568] dark:text-[#38bdf8] flex items-center justify-center erth-3d-icon">
                       <Calendar className="w-5 h-5" />
                     </div>
                     <span className="text-sm font-medium text-slate-600 dark:text-sky-100/80">
                       {isAr ? 'الأنشطة الكلية' : 'Total Activities'}
                     </span>
                   </div>
-                  <span className="font-display font-extrabold text-2xl text-[#08203a] dark:text-white tabular-nums">
+                  <span className="font-display font-extrabold text-2xl text-[#073568] dark:text-white tabular-nums">
                     {activities.length}
                   </span>
                 </div>
 
-                <div className="rounded-xl erth-glass p-4 flex items-center justify-between">
+                <div className="rounded-xl erth-glass erth-3d-card p-4 flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-orange-500/12 dark:bg-white/10 border border-orange-500/30 dark:border-sky-300/25 text-[#f97316] dark:text-[#fb923c] flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-lg bg-[#F28C28]/15 dark:bg-white/10 border border-[#F28C28]/35 dark:border-sky-300/25 text-[#F28C28] dark:text-[#FFA64D] flex items-center justify-center erth-3d-icon">
                       <Megaphone className="w-5 h-5" />
                     </div>
                     <span className="text-sm font-medium text-slate-600 dark:text-sky-100/80">
                       {isAr ? 'الأخبار والإعلانات' : 'News & Posts'}
                     </span>
                   </div>
-                  <span className="font-display font-extrabold text-2xl text-[#08203a] dark:text-white tabular-nums">
+                  <span className="font-display font-extrabold text-2xl text-[#073568] dark:text-white tabular-nums">
                     {news.length}
                   </span>
                 </div>
@@ -896,7 +901,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
                 {/* Site Analytics */}
                 <div className="lg:col-span-4 rounded-2xl erth-glass p-5">
-                  <h3 className="font-display font-bold text-sm text-[#08203a] dark:text-white mb-5">
+                  <h3 className="font-display font-bold text-sm text-[#073568] dark:text-white mb-5">
                     {isAr ? 'إحصائيات الموقع' : 'Site Analytics'}
                   </h3>
                   <div className="grid grid-cols-2 gap-4">
@@ -962,19 +967,19 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                 {/* Recent Requests */}
                 <div className="lg:col-span-4 rounded-2xl erth-glass p-5 flex flex-col">
                   <div className="flex items-center justify-between mb-4">
-                    <h3 className="font-display font-bold text-sm text-[#08203a] dark:text-white">
+                    <h3 className="font-display font-bold text-sm text-[#073568] dark:text-white">
                       {isAr ? 'الطلبات الأخيرة' : 'Recent Requests'}
                     </h3>
                     <button
                       type="button"
                       onClick={() => setSidebarTab('requests')}
-                      className="text-xs font-semibold text-[#0284c7] dark:text-[#38bdf8] hover:underline cursor-pointer"
+                      className="text-xs font-semibold text-[#073568] dark:text-[#38bdf8] hover:underline cursor-pointer"
                     >
                       {isAr ? 'عرض الكل +' : 'View All +'}
                     </button>
                   </div>
                   {requests.length === 0 ? (
-                    <div className="flex-1 py-8 rounded-xl border border-dashed border-sky-900/20 dark:border-sky-300/25 flex items-center justify-center text-center text-xs text-slate-500 dark:text-sky-100/70 px-3">
+                    <div className="flex-1 py-8 rounded-xl border border-dashed border-[#073568]/20 dark:border-sky-300/25 flex items-center justify-center text-center text-xs text-slate-500 dark:text-sky-100/70 px-3">
                       {isAr ? 'لا توجد طلبات تسجيل مسجلة حالياً.' : 'No requests submitted yet.'}
                     </div>
                   ) : (
@@ -991,7 +996,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                               size="sm"
                             />
                             <div className="min-w-0">
-                              <div className="text-xs font-bold text-[#08203a] dark:text-white truncate">
+                              <div className="text-xs font-bold text-[#073568] dark:text-white truncate">
                                 {isAr ? req.applicantName.ar : req.applicantName.en}
                               </div>
                               <div className="text-[11px] text-slate-500 dark:text-sky-100/60 tabular-nums">
@@ -1008,18 +1013,20 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               </div>
 
               {/* Admin Quick Actions Row */}
-              <div className="rounded-2xl erth-glass p-5">
-                <h3 className="font-display font-bold text-sm text-[#08203a] dark:text-white mb-4">
+              <div className="rounded-2xl erth-glass erth-generative-surface p-5">
+                <h3 className="font-display font-bold text-sm text-[#073568] dark:text-white mb-4">
                   {isAr ? 'إدارة سريعة' : 'Quick Management'}
                 </h3>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   <button
                     type="button"
                     onClick={() => setModalMode('news')}
-                    className="rounded-xl erth-glass-subtle hover:border-[#f97316] dark:hover:border-[#fb923c] p-4 flex flex-col items-center gap-2 text-center transition-colors cursor-pointer"
+                    className="rounded-xl erth-glass-subtle erth-3d-card hover:border-[#F28C28] dark:hover:border-[#FFA64D] p-4 flex flex-col items-center gap-2.5 text-center cursor-pointer"
                   >
-                    <Megaphone className="w-6 h-6 text-[#f97316] dark:text-[#fb923c]" />
-                    <span className="text-xs font-bold text-[#08203a] dark:text-white">
+                    <div className="w-10 h-10 rounded-xl bg-[#F28C28]/15 dark:bg-white/10 border border-[#F28C28]/30 text-[#F28C28] dark:text-[#FFA64D] flex items-center justify-center erth-3d-icon">
+                      <Megaphone className="w-5 h-5" />
+                    </div>
+                    <span className="text-xs font-bold text-[#073568] dark:text-white">
                       {isAr ? 'نشر خبر / إعلان' : 'Publish News'}
                     </span>
                   </button>
@@ -1027,10 +1034,12 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                   <button
                     type="button"
                     onClick={() => setModalMode('activity')}
-                    className="rounded-xl erth-glass-subtle hover:border-[#f97316] dark:hover:border-[#fb923c] p-4 flex flex-col items-center gap-2 text-center transition-colors cursor-pointer"
+                    className="rounded-xl erth-glass-subtle erth-3d-card hover:border-[#F28C28] dark:hover:border-[#FFA64D] p-4 flex flex-col items-center gap-2.5 text-center cursor-pointer"
                   >
-                    <Calendar className="w-6 h-6 text-[#f97316] dark:text-[#fb923c]" />
-                    <span className="text-xs font-bold text-[#08203a] dark:text-white">
+                    <div className="w-10 h-10 rounded-xl bg-[#F28C28]/15 dark:bg-white/10 border border-[#F28C28]/30 text-[#F28C28] dark:text-[#FFA64D] flex items-center justify-center erth-3d-icon">
+                      <Calendar className="w-5 h-5" />
+                    </div>
+                    <span className="text-xs font-bold text-[#073568] dark:text-white">
                       {isAr ? 'إضافة نشاط جديد' : 'Add Activity'}
                     </span>
                   </button>
@@ -1038,10 +1047,12 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                   <button
                     type="button"
                     onClick={() => setModalMode('member')}
-                    className="rounded-xl erth-glass-subtle hover:border-[#f97316] dark:hover:border-[#fb923c] p-4 flex flex-col items-center gap-2 text-center transition-colors cursor-pointer"
+                    className="rounded-xl erth-glass-subtle erth-3d-card hover:border-[#F28C28] dark:hover:border-[#FFA64D] p-4 flex flex-col items-center gap-2.5 text-center cursor-pointer"
                   >
-                    <UserPlus className="w-6 h-6 text-[#f97316] dark:text-[#fb923c]" />
-                    <span className="text-xs font-bold text-[#08203a] dark:text-white">
+                    <div className="w-10 h-10 rounded-xl bg-[#F28C28]/15 dark:bg-white/10 border border-[#F28C28]/30 text-[#F28C28] dark:text-[#FFA64D] flex items-center justify-center erth-3d-icon">
+                      <UserPlus className="w-5 h-5" />
+                    </div>
+                    <span className="text-xs font-bold text-[#073568] dark:text-white">
                       {isAr ? 'إضافة عضو جديد' : 'Add Member'}
                     </span>
                   </button>
@@ -1049,10 +1060,12 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                   <button
                     type="button"
                     onClick={() => setSidebarTab('requests')}
-                    className="rounded-xl erth-glass-subtle hover:border-[#f97316] dark:hover:border-[#fb923c] p-4 flex flex-col items-center gap-2 text-center transition-colors cursor-pointer"
+                    className="rounded-xl erth-glass-subtle erth-3d-card hover:border-[#F28C28] dark:hover:border-[#FFA64D] p-4 flex flex-col items-center gap-2.5 text-center cursor-pointer"
                   >
-                    <ClipboardList className="w-6 h-6 text-[#f97316] dark:text-[#fb923c]" />
-                    <span className="text-xs font-bold text-[#08203a] dark:text-white">
+                    <div className="w-10 h-10 rounded-xl bg-[#F28C28]/15 dark:bg-white/10 border border-[#F28C28]/30 text-[#F28C28] dark:text-[#FFA64D] flex items-center justify-center erth-3d-icon">
+                      <ClipboardList className="w-5 h-5" />
+                    </div>
+                    <span className="text-xs font-bold text-[#073568] dark:text-white">
                       {isAr ? 'مراجعة الطلبات' : 'Review Requests'}
                     </span>
                   </button>
@@ -1116,7 +1129,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                   <button
                     type="button"
                     onClick={() => onNavigate('membership')}
-                    className="mt-1 px-6 py-2.5 rounded-full bg-gradient-to-l from-[#f97316] to-[#ea580c] hover:from-[#fb923c] hover:to-[#f97316] text-white text-xs font-bold shadow-[0_6px_22px_rgba(249,115,22,0.4)] cursor-pointer"
+                    className="mt-1 px-6 py-2.5 rounded-full erth-btn-vibrant text-xs font-bold cursor-pointer"
                   >
                     {isAr ? 'تقديم طلب العضوية' : 'Apply for Membership'}
                   </button>
@@ -1126,9 +1139,9 @@ export const AccountPage: React.FC<AccountPageProps> = ({
           )}
 
           {sidebarTab === 'requests' && (
-            <div className="rounded-2xl erth-glass p-6">
+            <div className="rounded-2xl erth-glass erth-generative-surface p-6">
               <div className="flex items-center justify-between mb-4">
-                <h3 className="font-display font-bold text-lg text-[#08203a] dark:text-white">
+                <h3 className="font-display font-bold text-lg text-[#073568] dark:text-white">
                   {isAr ? 'إدارة طلبات التسجيل' : 'Enrollment Requests'}
                 </h3>
                 <span className="text-xs text-slate-500 dark:text-sky-100/70 tabular-nums">
@@ -1136,7 +1149,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                 </span>
               </div>
               {requests.length === 0 ? (
-                <div className="py-10 rounded-xl border border-dashed border-sky-900/20 dark:border-sky-300/25 text-center text-sm text-slate-500 dark:text-sky-100/75">
+                <div className="py-10 rounded-xl border border-dashed border-[#073568]/20 dark:border-sky-300/25 text-center text-sm text-slate-500 dark:text-sky-100/75">
                   {isAr
                     ? 'لا توجد طلبات تسجيل حالياً. ستظهر الطلبات هنا فور التسجيل في أي نشاط.'
                     : 'No enrollment requests yet. Submitted activity registrations will appear here.'}
@@ -1155,7 +1168,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                           size="sm"
                         />
                         <div>
-                          <div className="font-bold text-sm text-[#08203a] dark:text-white">
+                          <div className="font-bold text-sm text-[#073568] dark:text-white">
                             {isAr ? req.applicantName.ar : req.applicantName.en}
                           </div>
                           <div className="text-xs text-slate-500 dark:text-sky-100/65 tabular-nums">
@@ -1201,16 +1214,16 @@ export const AccountPage: React.FC<AccountPageProps> = ({
           )}
 
           {sidebarTab === 'activities' && (
-            <div className="rounded-2xl erth-glass p-6">
+            <div className="rounded-2xl erth-glass erth-generative-surface p-6">
               <div className="flex items-center justify-between mb-4">
-                <h3 className="font-display font-bold text-lg text-[#08203a] dark:text-white">
+                <h3 className="font-display font-bold text-lg text-[#073568] dark:text-white">
                   {isAr ? 'الأنشطة الحالية والمسندة' : 'Club Activities'}
                 </h3>
                 {activeRole !== 'member' && (
                   <button
                     type="button"
                     onClick={() => setModalMode('activity')}
-                    className="px-4 py-2 rounded-lg bg-gradient-to-l from-[#f97316] to-[#ea580c] hover:from-[#fb923c] hover:to-[#f97316] text-white shadow-[0_6px_20px_rgba(249,115,22,0.35)] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                    className="px-4 py-2 rounded-lg erth-btn-vibrant text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     <Plus className="w-4 h-4" />
                     <span>{isAr ? 'إضافة نشاط' : 'Add Activity'}</span>
@@ -1222,15 +1235,15 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                 {activities.map((act) => (
                   <div
                     key={act.id}
-                    className="rounded-xl erth-glass-subtle p-4 flex items-center gap-4"
+                    className="rounded-xl erth-glass-subtle erth-3d-card p-4 flex items-center gap-4"
                   >
                     <SafeImage
                       src={act.image}
                       alt={isAr ? act.title.ar : act.title.en}
-                      className="w-20 h-16 rounded-lg object-cover shrink-0"
+                      className="w-20 h-16 rounded-lg object-cover shrink-0 erth-3d-frame"
                     />
                     <div className="flex-1 min-w-0">
-                      <div className="font-bold text-sm text-[#08203a] dark:text-white truncate">
+                      <div className="font-bold text-sm text-[#073568] dark:text-white truncate">
                         {isAr ? act.title.ar : act.title.en}
                       </div>
                       <div className="text-xs text-slate-500 dark:text-sky-100/65 mt-0.5 tabular-nums">
@@ -1244,9 +1257,9 @@ export const AccountPage: React.FC<AccountPageProps> = ({
           )}
 
           {(sidebarTab === 'members' || sidebarTab === 'participants' || sidebarTab === 'permissions') && (
-            <div className="rounded-2xl erth-glass p-6">
+            <div className="rounded-2xl erth-glass erth-generative-surface p-6">
               <div className="flex items-center justify-between mb-4">
-                <h3 className="font-display font-bold text-lg text-[#08203a] dark:text-white">
+                <h3 className="font-display font-bold text-lg text-[#073568] dark:text-white">
                   {sidebarTab === 'permissions'
                     ? isAr
                       ? 'صلاحيات الحسابات'
@@ -1259,7 +1272,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                   <button
                     type="button"
                     onClick={() => setModalMode('member')}
-                    className="px-4 py-2 rounded-lg bg-gradient-to-l from-[#f97316] to-[#ea580c] hover:from-[#fb923c] hover:to-[#f97316] text-white shadow-[0_6px_20px_rgba(249,115,22,0.35)] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                    className="px-4 py-2 rounded-lg erth-btn-vibrant text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     <UserPlus className="w-4 h-4" />
                     <span>{isAr ? 'إضافة عضو' : 'Add Member'}</span>
@@ -1330,16 +1343,16 @@ export const AccountPage: React.FC<AccountPageProps> = ({
           )}
 
           {sidebarTab === 'news' && (
-            <div className="rounded-2xl erth-glass p-6">
+            <div className="rounded-2xl erth-glass erth-generative-surface p-6">
               <div className="flex items-center justify-between mb-4">
-                <h3 className="font-display font-bold text-lg text-[#08203a] dark:text-white">
+                <h3 className="font-display font-bold text-lg text-[#073568] dark:text-white">
                   {isAr ? 'الإعلانات والأخبار' : 'News & Announcements'}
                 </h3>
                 {activeRole !== 'member' && (
                   <button
                     type="button"
                     onClick={() => setModalMode('news')}
-                    className="px-4 py-2 rounded-lg bg-gradient-to-l from-[#f97316] to-[#ea580c] hover:from-[#fb923c] hover:to-[#f97316] text-white shadow-[0_6px_20px_rgba(249,115,22,0.35)] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                    className="px-4 py-2 rounded-lg erth-btn-vibrant text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     <Plus className="w-4 h-4" />
                     <span>{isAr ? 'نشر خبر جديد' : 'Publish News'}</span>
@@ -1347,7 +1360,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                 )}
               </div>
               {news.length === 0 ? (
-                <div className="py-10 rounded-xl border border-dashed border-sky-900/20 dark:border-sky-300/25 text-center text-sm text-slate-500 dark:text-sky-100/75">
+                <div className="py-10 rounded-xl border border-dashed border-[#073568]/20 dark:border-sky-300/25 text-center text-sm text-slate-500 dark:text-sky-100/75">
                   {isAr
                     ? 'لا توجد أخبار أو إعلانات منشورة حالياً.'
                     : 'No news or announcements published yet.'}
@@ -1366,7 +1379,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                           className="w-16 h-12 rounded-lg object-cover shrink-0"
                         />
                         <div>
-                          <div className="font-bold text-sm text-[#08203a] dark:text-white">
+                          <div className="font-bold text-sm text-[#073568] dark:text-white">
                             {isAr ? item.title.ar : item.title.en}
                           </div>
                           <div className="text-xs text-slate-500 dark:text-sky-100/65 tabular-nums">
@@ -1377,7 +1390,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                       <button
                         type="button"
                         onClick={() => onNavigate('news')}
-                        className="text-xs font-bold text-[#0284c7] dark:text-[#38bdf8] hover:underline cursor-pointer shrink-0"
+                        className="text-xs font-bold text-[#073568] dark:text-[#38bdf8] hover:underline cursor-pointer shrink-0"
                       >
                         {isAr ? 'عرض' : 'Open'}
                       </button>
@@ -1389,8 +1402,8 @@ export const AccountPage: React.FC<AccountPageProps> = ({
           )}
 
           {sidebarTab === 'settings' && (
-            <div className="rounded-2xl erth-glass p-6 space-y-4">
-              <h3 className="font-display font-bold text-lg text-[#08203a] dark:text-white">
+            <div className="rounded-2xl erth-glass erth-generative-surface p-6 space-y-4">
+              <h3 className="font-display font-bold text-lg text-[#073568] dark:text-white">
                 {isAr ? 'إعدادات الحساب والموقع' : 'Account & Portal Settings'}
               </h3>
               <p className="text-sm text-slate-600 dark:text-sky-100/80">
@@ -1401,7 +1414,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               <button
                 type="button"
                 onClick={() => showFeedback(isAr ? 'تم حفظ الإعدادات بنجاح.' : 'Settings saved.')}
-                className="px-6 py-2.5 rounded-xl bg-gradient-to-l from-[#f97316] to-[#ea580c] hover:from-[#fb923c] hover:to-[#f97316] text-white shadow-[0_6px_20px_rgba(249,115,22,0.35)] text-xs font-bold cursor-pointer"
+                className="px-6 py-2.5 rounded-xl erth-btn-vibrant text-xs font-bold cursor-pointer"
               >
                 {isAr ? 'حفظ التغييرات' : 'Save Preferences'}
               </button>
@@ -1412,10 +1425,10 @@ export const AccountPage: React.FC<AccountPageProps> = ({
 
       {/* Quick Action Modal (Publish News / Add Activity / Add Member) */}
       {modalMode && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#021226]/75 backdrop-blur-md">
-          <div className="w-full max-w-md rounded-2xl erth-glass p-6">
-            <div className="flex items-center justify-between border-b border-sky-900/10 dark:border-sky-300/18 pb-3 mb-4">
-              <h3 className="font-display font-bold text-base text-[#08203a] dark:text-white">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#031934]/78 backdrop-blur-md">
+          <div className="w-full max-w-md rounded-2xl erth-glass erth-generative-surface p-6">
+            <div className="flex items-center justify-between border-b border-[#073568]/12 dark:border-sky-300/18 pb-3 mb-4">
+              <h3 className="font-display font-bold text-base text-[#073568] dark:text-white">
                 {modalMode === 'news'
                   ? isAr
                     ? 'نشر خبر / إعلان جديد'
@@ -1431,7 +1444,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               <button
                 type="button"
                 onClick={() => setModalMode(null)}
-                className="p-1 rounded-lg hover:bg-sky-950/5 dark:hover:bg-white/10 cursor-pointer"
+                className="p-1 rounded-lg hover:bg-[#073568]/8 dark:hover:bg-white/10 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1439,7 +1452,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
 
             <form onSubmit={handleQuickSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-sky-50 mb-1.5">
+                <label className="block text-xs font-bold text-[#073568] dark:text-sky-50 mb-1.5">
                   {modalMode === 'member'
                     ? isAr
                       ? 'اسم العضو'
@@ -1453,19 +1466,19 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                   required
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
-                  className="w-full h-10 px-3.5 rounded-xl border border-sky-900/15 dark:border-sky-300/25 bg-white/75 dark:bg-[#021327]/55 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#0284c7] dark:focus:border-[#38bdf8]"
+                  className="w-full h-10 px-3.5 rounded-xl border border-[#073568]/15 dark:border-sky-300/25 bg-white/80 dark:bg-[#031934]/60 text-sm text-[#073568] dark:text-white focus:outline-none focus:border-[#F28C28] dark:focus:border-[#F28C28] transition-colors"
                 />
               </div>
 
               {modalMode === 'activity' && (
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-sky-50 mb-1.5">
+                  <label className="block text-xs font-bold text-[#073568] dark:text-sky-50 mb-1.5">
                     {isAr ? 'المجال' : 'Category'}
                   </label>
                   <select
                     value={newCategory}
                     onChange={(e) => setNewCategory(e.target.value as ActivityCategoryId)}
-                    className="w-full h-10 px-3.5 rounded-xl border border-sky-900/15 dark:border-sky-300/25 bg-white/75 dark:bg-[#021327]/55 dark:[&>option]:bg-[#041d38] dark:[&>option]:text-white text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#0284c7] dark:focus:border-[#38bdf8]"
+                    className="w-full h-10 px-3.5 rounded-xl border border-[#073568]/15 dark:border-sky-300/25 bg-white/80 dark:bg-[#031934]/60 dark:[&>option]:bg-[#041d38] dark:[&>option]:text-white text-sm text-[#073568] dark:text-white focus:outline-none focus:border-[#F28C28] dark:focus:border-[#F28C28] transition-colors"
                   >
                     {ACTIVITY_CATEGORIES.map((c) => (
                       <option key={c.id} value={c.id}>
@@ -1479,7 +1492,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               {modalMode === 'member' ? (
                 <>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 dark:text-sky-50 mb-1.5">
+                    <label className="block text-xs font-bold text-[#073568] dark:text-sky-50 mb-1.5">
                       {isAr ? 'البريد الإلكتروني' : 'Email'}
                     </label>
                     <input
@@ -1488,17 +1501,17 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                       value={newMemberEmail}
                       onChange={(e) => setNewMemberEmail(e.target.value)}
                       placeholder="name@example.com"
-                      className="w-full h-10 px-3.5 rounded-xl border border-sky-900/15 dark:border-sky-300/25 bg-white/75 dark:bg-[#021327]/55 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-100/45 focus:outline-none focus:border-[#0284c7] dark:focus:border-[#38bdf8]"
+                      className="w-full h-10 px-3.5 rounded-xl border border-[#073568]/15 dark:border-sky-300/25 bg-white/80 dark:bg-[#031934]/60 text-sm text-[#073568] dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-100/45 focus:outline-none focus:border-[#F28C28] dark:focus:border-[#F28C28] transition-colors"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 dark:text-sky-50 mb-1.5">
+                    <label className="block text-xs font-bold text-[#073568] dark:text-sky-50 mb-1.5">
                       {isAr ? 'الصلاحية' : 'Role'}
                     </label>
                     <select
                       value={newMemberRole}
                       onChange={(e) => setNewMemberRole(e.target.value as AccountRole)}
-                      className="w-full h-10 px-3.5 rounded-xl border border-sky-900/15 dark:border-sky-300/25 bg-white/75 dark:bg-[#021327]/55 dark:[&>option]:bg-[#041d38] dark:[&>option]:text-white text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#0284c7] dark:focus:border-[#38bdf8]"
+                      className="w-full h-10 px-3.5 rounded-xl border border-[#073568]/15 dark:border-sky-300/25 bg-white/80 dark:bg-[#031934]/60 dark:[&>option]:bg-[#041d38] dark:[&>option]:text-white text-sm text-[#073568] dark:text-white focus:outline-none focus:border-[#F28C28] dark:focus:border-[#F28C28] transition-colors"
                     >
                       <option value="member">{isAr ? 'عضو' : 'Member'}</option>
                       <option value="supervisor">{isAr ? 'مشرف نشاط' : 'Supervisor'}</option>
@@ -1508,14 +1521,14 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                 </>
               ) : (
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-sky-50 mb-1.5">
+                  <label className="block text-xs font-bold text-[#073568] dark:text-sky-50 mb-1.5">
                     {isAr ? 'التفاصيل' : 'Description'}
                   </label>
                   <textarea
                     rows={3}
                     value={newDesc}
                     onChange={(e) => setNewDesc(e.target.value)}
-                    className="w-full p-3 rounded-xl border border-sky-900/15 dark:border-sky-300/25 bg-white/75 dark:bg-[#021327]/55 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#0284c7] dark:focus:border-[#38bdf8]"
+                    className="w-full p-3 rounded-xl border border-[#073568]/15 dark:border-sky-300/25 bg-white/80 dark:bg-[#031934]/60 text-sm text-[#073568] dark:text-white focus:outline-none focus:border-[#F28C28] dark:focus:border-[#F28C28] transition-colors"
                   />
                 </div>
               )}
@@ -1524,13 +1537,13 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                 <button
                   type="button"
                   onClick={() => setModalMode(null)}
-                  className="px-4 py-2 rounded-xl border border-sky-900/15 dark:border-sky-300/25 text-xs font-semibold cursor-pointer"
+                  className="px-4 py-2 rounded-xl border border-[#073568]/15 dark:border-sky-300/25 text-xs font-semibold cursor-pointer"
                 >
                   {isAr ? 'إلغاء' : 'Cancel'}
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-gradient-to-l from-[#f97316] to-[#ea580c] hover:from-[#fb923c] hover:to-[#f97316] text-white text-xs font-bold shadow-[0_6px_20px_rgba(249,115,22,0.4)] cursor-pointer"
+                  className="px-5 py-2 rounded-xl erth-btn-vibrant text-xs font-bold cursor-pointer"
                 >
                   {isAr ? 'حفظ' : 'Save'}
                 </button>

@@ -17,13 +17,13 @@ export const ErthLogo: React.FC<ErthLogoProps> = ({ size = 'md', className = '' 
   if (size === 'xl') {
     return (
       <div
-        className={`relative overflow-hidden ${sizeClasses} rounded-2xl erth-glass p-4 flex items-center justify-center ${className}`}
+        className={`relative overflow-hidden ${sizeClasses} rounded-2xl erth-glass erth-3d-frame erth-generative-surface p-4 flex items-center justify-center ${className}`}
       >
         <img
           src={ERTH_LOGO_PATH}
           alt="شعار نادي إرث"
           referrerPolicy="no-referrer"
-          className="w-full h-full object-contain"
+          className="w-full h-full object-contain drop-shadow-[0_8px_20px_rgba(7,53,104,0.35)]"
         />
       </div>
     );
@@ -63,18 +63,18 @@ export const AvatarIllustration: React.FC<AvatarIllustrationProps> = ({
   }[size];
 
   const bgGradients = [
-    'from-[#0d3b66] to-[#041932]',
-    'from-[#114275] to-[#051c38]',
-    'from-[#0b355e] to-[#04182e]',
-    'from-[#134a80] to-[#051e3b]',
-    'from-[#0c3963] to-[#04172b]',
+    'from-[#073568] to-[#03172e]',
+    'from-[#0b4585] to-[#041d3b]',
+    'from-[#073568] to-[#04182e]',
+    'from-[#0d4d94] to-[#051e3b]',
+    'from-[#083c75] to-[#03172b]',
   ];
   const bg = bgGradients[variant % bgGradients.length];
 
   return (
     <div
       aria-label={name}
-      className={`relative shrink-0 ${dims} rounded-full overflow-hidden bg-gradient-to-b ${bg} border-2 border-[#fb923c]/85 shadow-[0_0_18px_rgba(249,115,22,0.34),inset_0_1px_4px_rgba(0,0,0,0.45)] flex items-center justify-center ${className}`}
+      className={`relative shrink-0 ${dims} rounded-full overflow-hidden bg-gradient-to-b ${bg} border-2 border-[#F28C28]/90 shadow-[0_8px_22px_rgba(7,53,104,0.35),0_0_18px_rgba(242,140,40,0.35),inset_0_1px_4px_rgba(255,255,255,0.28)] flex items-center justify-center ${className}`}
     >
       <svg viewBox="0 0 80 80" className="w-full h-full" aria-hidden="true">
         <defs>

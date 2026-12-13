@@ -76,7 +76,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
   return (
     <div className="pb-10">
       {/* Subpage Hero Banner */}
-      <section className="relative h-64 sm:h-72 pt-16 flex items-center overflow-hidden bg-[#03172e] border-b border-sky-400/25">
+      <section className="relative h-64 sm:h-72 pt-16 flex items-center overflow-hidden bg-[#03172e] border-b border-white/15">
         <SafeImage
           src={IMAGES.heroSunset}
           alt={isAr ? 'عن نادي إرث' : 'About Erth Club'}
@@ -85,9 +85,17 @@ export const AboutPage: React.FC<AboutPageProps> = ({
         <div
           className={`absolute inset-0 ${
             isAr
-              ? 'bg-gradient-to-l from-[#021327]/96 via-[#052344]/80 to-[#083562]/40'
-              : 'bg-gradient-to-r from-[#021327]/96 via-[#052344]/80 to-[#083562]/40'
+              ? 'bg-gradient-to-l from-[#031934]/96 via-[#073568]/82 to-[#073568]/38'
+              : 'bg-gradient-to-r from-[#031934]/96 via-[#073568]/82 to-[#073568]/38'
           }`}
+        />
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(circle at 18% 32%, rgba(242, 140, 40, 0.22), transparent 52%)',
+          }}
+          aria-hidden="true"
         />
 
         <div className="relative z-10 max-w-[1400px] mx-auto w-full px-4 sm:px-6 lg:px-8">
@@ -95,17 +103,17 @@ export const AboutPage: React.FC<AboutPageProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('home')}
-              className="hover:text-[#38bdf8] inline-flex items-center gap-1 cursor-pointer"
+              className="hover:text-[#F28C28] inline-flex items-center gap-1 cursor-pointer"
             >
               <Home className="w-3.5 h-3.5" />
               <span>{isAr ? 'الرئيسية' : 'Home'}</span>
             </button>
             <span aria-hidden="true">/</span>
-            <span className="text-[#38bdf8] font-semibold">{isAr ? 'عن النادي' : 'About Us'}</span>
+            <span className="text-[#FFA64D] font-semibold">{isAr ? 'عن النادي' : 'About Us'}</span>
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-xl bg-white/10 backdrop-blur-xl border border-sky-300/25 text-[#fb923c] flex items-center justify-center shadow-[0_6px_18px_rgba(2,19,39,0.5)]">
+            <div className="w-11 h-11 rounded-xl bg-white/12 backdrop-blur-xl border border-white/25 text-[#F28C28] erth-3d-icon flex items-center justify-center">
               <Users className="w-6 h-6" />
             </div>
             <div>
@@ -125,10 +133,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
           {/* Vision, Mission, Goals */}
           <div className="lg:col-span-4 space-y-4 flex flex-col">
-            <div className="rounded-2xl erth-glass p-5 flex-1">
+            <div className="rounded-2xl erth-glass erth-3d-card p-5 flex-1">
               <div className="flex items-center gap-2.5 mb-2">
-                <Eye className="w-5 h-5 text-[#f97316] dark:text-[#fb923c]" />
-                <h2 className="font-display font-bold text-base text-[#08203a] dark:text-white">
+                <Eye className="w-5 h-5 text-[#F28C28] dark:text-[#FFA64D]" />
+                <h2 className="font-display font-bold text-base text-[#073568] dark:text-white">
                   {isAr ? 'الرؤية' : 'Vision'}
                 </h2>
               </div>
@@ -139,10 +147,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               </p>
             </div>
 
-            <div className="rounded-2xl erth-glass p-5 flex-1">
+            <div className="rounded-2xl erth-glass erth-3d-card p-5 flex-1">
               <div className="flex items-center gap-2.5 mb-2">
-                <Target className="w-5 h-5 text-[#f97316] dark:text-[#fb923c]" />
-                <h2 className="font-display font-bold text-base text-[#08203a] dark:text-white">
+                <Target className="w-5 h-5 text-[#F28C28] dark:text-[#FFA64D]" />
+                <h2 className="font-display font-bold text-base text-[#073568] dark:text-white">
                   {isAr ? 'الرسالة' : 'Mission'}
                 </h2>
               </div>
@@ -153,28 +161,28 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               </p>
             </div>
 
-            <div className="rounded-2xl erth-glass p-5 flex-1">
+            <div className="rounded-2xl erth-glass erth-3d-card p-5 flex-1">
               <div className="flex items-center gap-2.5 mb-2.5">
-                <BarChart3 className="w-5 h-5 text-[#f97316] dark:text-[#fb923c]" />
-                <h2 className="font-display font-bold text-base text-[#08203a] dark:text-white">
+                <BarChart3 className="w-5 h-5 text-[#F28C28] dark:text-[#FFA64D]" />
+                <h2 className="font-display font-bold text-base text-[#073568] dark:text-white">
                   {isAr ? 'الأهداف' : 'Objectives'}
                 </h2>
               </div>
               <ul className="space-y-1.5 text-sm text-slate-600 dark:text-sky-50/85">
                 <li className="flex items-center gap-2">
-                  <span className="text-[#f97316] dark:text-[#fb923c] font-bold">·</span>
+                  <span className="text-[#F28C28] dark:text-[#FFA64D] font-bold">·</span>
                   <span>{isAr ? 'تنمية مهارات الشباب ورفع قدراتهم.' : 'Develop youth skills and leadership capacity.'}</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="text-[#f97316] dark:text-[#fb923c] font-bold">·</span>
+                  <span className="text-[#F28C28] dark:text-[#FFA64D] font-bold">·</span>
                   <span>{isAr ? 'إتاحة فرص الإبداع والتميز.' : 'Provide opportunities for creativity and excellence.'}</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="text-[#f97316] dark:text-[#fb923c] font-bold">·</span>
+                  <span className="text-[#F28C28] dark:text-[#FFA64D] font-bold">·</span>
                   <span>{isAr ? 'بناء شبكة علاقات وشراكات مجتمعية.' : 'Build meaningful community networks and partnerships.'}</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="text-[#f97316] dark:text-[#fb923c] font-bold">·</span>
+                  <span className="text-[#F28C28] dark:text-[#FFA64D] font-bold">·</span>
                   <span>{isAr ? 'المساهمة في خدمة المجتمع.' : 'Contribute actively to community service.'}</span>
                 </li>
               </ul>
@@ -182,11 +190,11 @@ export const AboutPage: React.FC<AboutPageProps> = ({
           </div>
 
           {/* Historical Overview & Quote */}
-          <div className="lg:col-span-4 rounded-2xl erth-glass p-6 flex flex-col justify-between">
+          <div className="lg:col-span-4 rounded-2xl erth-glass erth-3d-card erth-generative-surface p-6 flex flex-col justify-between">
             <div>
               <div className="flex items-center gap-2.5 mb-4">
-                <FileText className="w-5 h-5 text-[#f97316] dark:text-[#fb923c]" />
-                <h2 className="font-display font-bold text-lg text-[#08203a] dark:text-white">
+                <FileText className="w-5 h-5 text-[#F28C28] dark:text-[#FFA64D]" />
+                <h2 className="font-display font-bold text-lg text-[#073568] dark:text-white">
                   {isAr ? 'نبذة تاريخية عن النادي' : 'Historical Overview'}
                 </h2>
               </div>
@@ -198,9 +206,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               </p>
             </div>
 
-            <div className="mt-6 rounded-xl border border-orange-500/40 bg-orange-500/10 dark:bg-orange-400/10 backdrop-blur-md p-5 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]">
-              <Quote className="w-6 h-6 text-[#f97316] dark:text-[#fb923c] mx-auto mb-2" />
-              <p className="font-display font-bold text-base sm:text-lg text-[#9a3412] dark:text-orange-100 leading-relaxed">
+            <div className="mt-6 rounded-xl border border-[#F28C28]/45 bg-[#F28C28]/12 dark:bg-[#F28C28]/14 backdrop-blur-md p-5 text-center shadow-[0_10px_28px_rgba(242,140,40,0.14),inset_0_1px_0_rgba(255,255,255,0.28)]">
+              <Quote className="w-6 h-6 text-[#F28C28] dark:text-[#FFA64D] mx-auto mb-2" />
+              <p className="font-display font-bold text-base sm:text-lg text-[#073568] dark:text-orange-100 leading-relaxed">
                 {isAr
                   ? '«من فكرة صغيرة .. بدأ الحلم، ليصبح واقعاً يصنع الفرق»'
                   : '"From a small idea .. the dream began, becoming a reality that makes a difference"'}
@@ -209,16 +217,16 @@ export const AboutPage: React.FC<AboutPageProps> = ({
           </div>
 
           {/* Club HQ Showcase + Stats */}
-          <div className="lg:col-span-4 rounded-2xl erth-glass p-5 flex flex-col justify-between">
+          <div className="lg:col-span-4 rounded-2xl erth-glass erth-3d-card p-5 flex flex-col justify-between">
             <div className="grid grid-cols-12 gap-3">
               {/* Main HQ Image */}
-              <div className="col-span-8 relative rounded-xl overflow-hidden h-52 bg-[#03172e] border border-sky-300/20">
+              <div className="col-span-8 relative rounded-xl erth-3d-frame overflow-hidden h-52 bg-[#03172e] border border-white/20">
                 <SafeImage
                   src={GALLERY_IMAGES[activePhotoIdx].src}
                   alt={isAr ? GALLERY_IMAGES[activePhotoIdx].ar : GALLERY_IMAGES[activePhotoIdx].en}
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#021327]/85 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#031934]/85 via-transparent to-transparent" />
 
                 <div className="absolute top-2.5 right-2.5">
                   <ErthLogo size="sm" />
@@ -234,7 +242,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                         (prev) => (prev - 1 + GALLERY_IMAGES.length) % GALLERY_IMAGES.length
                       )
                     }
-                    className="w-7 h-7 rounded-full bg-black/50 backdrop-blur-md text-white hover:bg-[#f97316] flex items-center justify-center cursor-pointer"
+                    className="w-7 h-7 rounded-full bg-[#073568]/65 backdrop-blur-md border border-white/25 text-white hover:bg-[#F28C28] flex items-center justify-center cursor-pointer transition-colors"
                   >
                     <ChevronRight className="w-4 h-4" />
                   </button>
@@ -244,7 +252,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                     onClick={() =>
                       setActivePhotoIdx((prev) => (prev + 1) % GALLERY_IMAGES.length)
                     }
-                    className="w-7 h-7 rounded-full bg-black/50 backdrop-blur-md text-white hover:bg-[#f97316] flex items-center justify-center cursor-pointer"
+                    className="w-7 h-7 rounded-full bg-[#073568]/65 backdrop-blur-md border border-white/25 text-white hover:bg-[#F28C28] flex items-center justify-center cursor-pointer transition-colors"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
@@ -253,7 +261,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                 <button
                   type="button"
                   onClick={() => setLightboxOpen(true)}
-                  className="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-[#f97316] hover:bg-[#fb923c] text-white text-xs font-bold shadow-[0_6px_18px_rgba(249,115,22,0.45)] cursor-pointer"
+                  className="absolute bottom-3 right-3 px-3 py-1 rounded-full erth-btn-vibrant text-xs font-bold cursor-pointer"
                 >
                   {isAr ? 'معرض الصور' : 'Photo Gallery'}
                 </button>
@@ -286,10 +294,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({
             </div>
 
             {/* Club Metrics Strip */}
-            <div className="grid grid-cols-3 gap-3 my-4 pt-4 border-t border-sky-900/10 dark:border-sky-300/18 text-center tabular-nums">
+            <div className="grid grid-cols-3 gap-3 my-4 pt-4 border-t border-[#073568]/10 dark:border-white/15 text-center tabular-nums">
               <div className="flex flex-col items-center">
-                <Star className="w-5 h-5 text-[#f97316] dark:text-[#fb923c] mb-1" />
-                <div className="font-display font-extrabold text-lg text-[#08203a] dark:text-white">
+                <Star className="w-5 h-5 text-[#F28C28] dark:text-[#FFA64D] mb-1" />
+                <div className="font-display font-extrabold text-lg text-[#073568] dark:text-white">
                   2026
                 </div>
                 <div className="text-[11px] text-slate-500 dark:text-sky-100/65">
@@ -297,8 +305,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                 </div>
               </div>
               <div className="flex flex-col items-center">
-                <Calendar className="w-5 h-5 text-[#f97316] dark:text-[#fb923c] mb-1" />
-                <div className="font-display font-extrabold text-lg text-[#08203a] dark:text-white">
+                <Calendar className="w-5 h-5 text-[#F28C28] dark:text-[#FFA64D] mb-1" />
+                <div className="font-display font-extrabold text-lg text-[#073568] dark:text-white">
                   {activitiesCount}
                 </div>
                 <div className="text-[11px] text-slate-500 dark:text-sky-100/65">
@@ -306,8 +314,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                 </div>
               </div>
               <div className="flex flex-col items-center">
-                <Users className="w-5 h-5 text-[#0284c7] dark:text-[#38bdf8] mb-1" />
-                <div className="font-display font-extrabold text-lg text-[#08203a] dark:text-white">
+                <Users className="w-5 h-5 text-[#073568] dark:text-[#38bdf8] mb-1" />
+                <div className="font-display font-extrabold text-lg text-[#073568] dark:text-white">
                   {members.length}
                 </div>
                 <div className="text-[11px] text-slate-500 dark:text-sky-100/65">
@@ -320,7 +328,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('activities')}
-                className="px-5 py-2 rounded-full border border-[#f97316]/70 dark:border-[#fb923c]/55 erth-glass-subtle text-[#08203a] dark:text-white hover:bg-[#f97316] hover:text-white hover:border-[#f97316] text-xs font-bold inline-flex items-center gap-2 transition-colors cursor-pointer"
+                className="px-5 py-2 rounded-full border border-[#F28C28]/70 dark:border-[#FFA64D]/55 erth-glass-subtle text-[#073568] dark:text-white hover:bg-[#F28C28] hover:text-white hover:border-[#F28C28] text-xs font-bold inline-flex items-center gap-2 transition-colors cursor-pointer"
               >
                 <span>{isAr ? 'اكتشف المزيد' : 'Discover More'}</span>
                 <ArrowIcon className="w-3.5 h-3.5" />
@@ -335,8 +343,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({
           <div className="lg:col-span-7 rounded-2xl erth-glass p-6 flex flex-col justify-between">
             <div className="flex items-center justify-between mb-5">
               <div className="flex items-center gap-2.5">
-                <Users className="w-5 h-5 text-[#f97316] dark:text-[#fb923c]" />
-                <h2 className="font-display font-bold text-lg text-[#08203a] dark:text-white">
+                <Users className="w-5 h-5 text-[#F28C28] dark:text-[#FFA64D]" />
+                <h2 className="font-display font-bold text-lg text-[#073568] dark:text-white">
                   {isAr ? 'أعضاء الإدارة والمشرفون' : 'Board & Supervisors'}
                 </h2>
               </div>
@@ -344,7 +352,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowAllMembers((prev) => !prev)}
-                  className="text-xs font-semibold text-slate-600 dark:text-sky-100/75 hover:text-[#0284c7] dark:hover:text-[#38bdf8] inline-flex items-center gap-1 cursor-pointer"
+                  className="text-xs font-semibold text-[#073568]/80 dark:text-sky-100/75 hover:text-[#F28C28] dark:hover:text-[#FFA64D] inline-flex items-center gap-1 cursor-pointer"
                 >
                   <span>
                     {showAllMembers
@@ -361,8 +369,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({
             </div>
 
             {leadershipList.length === 0 ? (
-              <div className="flex-1 rounded-xl border border-dashed border-sky-900/20 dark:border-sky-300/25 bg-white/45 dark:bg-[#041d38]/40 p-8 flex flex-col items-center justify-center text-center gap-3">
-                <Users className="w-8 h-8 text-[#0284c7] dark:text-[#38bdf8]" />
+              <div className="flex-1 rounded-xl border border-dashed border-[#073568]/20 dark:border-sky-300/25 bg-white/45 dark:bg-[#041d38]/40 p-8 flex flex-col items-center justify-center text-center gap-3">
+                <Users className="w-8 h-8 text-[#073568] dark:text-[#38bdf8]" />
                 <p className="text-sm font-medium text-slate-600 dark:text-sky-100/80">
                   {isAr
                     ? 'لم تُضف بيانات أعضاء الإدارة والمشرفين بعد.'
@@ -376,7 +384,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                     key={member.id}
                     type="button"
                     onClick={() => setSelectedMember(member)}
-                    className="rounded-xl erth-glass-subtle hover:border-[#f97316] dark:hover:border-[#fb923c]/70 dark:hover:bg-[#083562]/55 p-4 flex flex-col items-center text-center transition-all cursor-pointer"
+                    className="rounded-xl erth-glass-subtle erth-3d-card hover:border-[#F28C28] dark:hover:border-[#FFA64D]/75 dark:hover:bg-[#073568]/65 p-4 flex flex-col items-center text-center cursor-pointer"
                   >
                     <AvatarIllustration
                       name={isAr ? member.name.ar : member.name.en}
@@ -385,14 +393,14 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                       size="md"
                       className="mb-3"
                     />
-                    <h3 className="font-display font-bold text-xs sm:text-sm text-[#08203a] dark:text-white leading-snug">
+                    <h3 className="font-display font-bold text-xs sm:text-sm text-[#073568] dark:text-white leading-snug">
                       {isAr ? member.name.ar : member.name.en}
                     </h3>
-                    <p className="text-[11px] font-semibold text-[#f97316] dark:text-[#fb923c] mt-1">
+                    <p className="text-[11px] font-semibold text-[#F28C28] dark:text-[#FFA64D] mt-1">
                       {isAr ? member.role.ar : member.role.en}
                     </p>
                     {showAllMembers && (
-                      <p className="text-[11px] text-slate-600 dark:text-sky-50/75 mt-2 pt-2 border-t border-sky-900/10 dark:border-sky-300/18">
+                      <p className="text-[11px] text-slate-600 dark:text-sky-50/75 mt-2 pt-2 border-t border-[#073568]/10 dark:border-white/15">
                         {isAr ? member.bio.ar : member.bio.en}
                       </p>
                     )}
@@ -405,8 +413,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({
           {/* Club Photos & Contact Info */}
           <div className="lg:col-span-5 rounded-2xl erth-glass p-6">
             <div className="flex items-center gap-2.5 mb-4">
-              <Camera className="w-5 h-5 text-[#f97316] dark:text-[#fb923c]" />
-              <h2 className="font-display font-bold text-lg text-[#08203a] dark:text-white">
+              <Camera className="w-5 h-5 text-[#F28C28] dark:text-[#FFA64D]" />
+              <h2 className="font-display font-bold text-lg text-[#073568] dark:text-white">
                 {isAr ? 'صور ومعلومات عن النادي' : 'Club Media & Information'}
               </h2>
             </div>
@@ -504,7 +512,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                 <button
                   type="button"
                   onClick={() => setLightboxOpen(true)}
-                  className="w-full py-2 rounded-full bg-gradient-to-l from-[#f97316] to-[#ea580c] hover:from-[#fb923c] hover:to-[#f97316] text-white font-bold shadow-[0_6px_20px_rgba(249,115,22,0.4)] inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="w-full py-2 rounded-full erth-btn-vibrant font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <span>{isAr ? 'كل الصور' : 'All Photos'}</span>
                   <ArrowIcon className="w-3.5 h-3.5" />
@@ -517,10 +525,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({
 
       {/* Photo Lightbox Modal */}
       {lightboxOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#021226]/75 backdrop-blur-md">
-          <div className="w-full max-w-3xl rounded-2xl erth-glass overflow-hidden">
-            <div className="flex items-center justify-between px-5 py-3.5 border-b border-sky-900/10 dark:border-sky-300/18">
-              <h3 className="font-display font-bold text-base text-[#08203a] dark:text-white">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#021226]/78 backdrop-blur-md">
+          <div className="w-full max-w-3xl rounded-2xl erth-glass erth-generative-surface overflow-hidden">
+            <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#073568]/12 dark:border-white/15">
+              <h3 className="font-display font-bold text-base text-[#073568] dark:text-white">
                 {isAr
                   ? GALLERY_IMAGES[activePhotoIdx].ar
                   : GALLERY_IMAGES[activePhotoIdx].en}
@@ -528,7 +536,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               <button
                 type="button"
                 onClick={() => setLightboxOpen(false)}
-                className="p-1.5 rounded-lg hover:bg-sky-900/5 dark:hover:bg-white/10 cursor-pointer"
+                className="p-1.5 rounded-lg hover:bg-[#073568]/8 dark:hover:bg-white/10 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -547,7 +555,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                   type="button"
                   onClick={() => setActivePhotoIdx(i)}
                   className={`h-16 rounded-lg overflow-hidden border-2 transition-all cursor-pointer ${
-                    i === activePhotoIdx ? 'border-[#f97316]' : 'border-transparent opacity-70 hover:opacity-100'
+                    i === activePhotoIdx ? 'border-[#F28C28]' : 'border-transparent opacity-70 hover:opacity-100'
                   }`}
                 >
                   <SafeImage
@@ -564,13 +572,13 @@ export const AboutPage: React.FC<AboutPageProps> = ({
 
       {/* Board Member Modal */}
       {selectedMember && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#021226]/75 backdrop-blur-md">
-          <div className="w-full max-w-md rounded-2xl erth-glass p-6 text-center">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#021226]/78 backdrop-blur-md">
+          <div className="w-full max-w-md rounded-2xl erth-glass erth-generative-surface p-6 text-center">
             <div className="flex justify-end">
               <button
                 type="button"
                 onClick={() => setSelectedMember(null)}
-                className="p-1.5 rounded-lg hover:bg-sky-900/5 dark:hover:bg-white/10 cursor-pointer"
+                className="p-1.5 rounded-lg hover:bg-[#073568]/8 dark:hover:bg-white/10 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -581,10 +589,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               size="lg"
               className="mx-auto mb-4"
             />
-            <h3 className="font-display font-bold text-xl text-[#08203a] dark:text-white">
+            <h3 className="font-display font-bold text-xl text-[#073568] dark:text-white">
               {isAr ? selectedMember.name.ar : selectedMember.name.en}
             </h3>
-            <p className="text-sm font-semibold text-[#f97316] dark:text-[#fb923c] mt-1">
+            <p className="text-sm font-semibold text-[#F28C28] dark:text-[#FFA64D] mt-1">
               {isAr ? selectedMember.role.ar : selectedMember.role.en}
             </p>
             <p className="text-sm text-slate-600 dark:text-sky-50/85 mt-4 leading-relaxed">
@@ -596,7 +604,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                 setSelectedMember(null);
                 onNavigate('contact');
               }}
-              className="mt-6 px-6 py-2 rounded-full bg-gradient-to-l from-[#f97316] to-[#ea580c] hover:from-[#fb923c] hover:to-[#f97316] text-white text-xs font-bold shadow-[0_6px_20px_rgba(249,115,22,0.4)] cursor-pointer"
+              className="mt-6 px-6 py-2 rounded-full erth-btn-vibrant text-xs font-bold cursor-pointer"
             >
               {isAr ? 'التواصل مع الإدارة' : 'Contact Leadership'}
             </button>
