@@ -55,33 +55,34 @@ export default function App() {
   );
   const [activeRole, setActiveRole] = useState<AccountRole>('member');
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
+  const [userEmail, setUserEmail] = useState<string>('');
 
   const [selectedActivityCategory, setSelectedActivityCategory] = useState<
     ActivityCategoryId | 'all'
   >('all');
   const [activityNavVersion, setActivityNavVersion] = useState(0);
-  const [selectedNewsId, setSelectedNewsId] = useState<string>(INITIAL_NEWS[0].id);
+  const [selectedNewsId, setSelectedNewsId] = useState<string>(INITIAL_NEWS[0]?.id ?? '');
 
   const [activities, setActivities] = useState<ClubActivity[]>(() =>
-    loadStored<ClubActivity[]>('erth_activities_v2', INITIAL_ACTIVITIES)
+    loadStored<ClubActivity[]>('erth_activities_v4', INITIAL_ACTIVITIES)
   );
   const [news, setNews] = useState<NewsArticle[]>(() =>
-    loadStored<NewsArticle[]>('erth_news', INITIAL_NEWS)
+    loadStored<NewsArticle[]>('erth_news_v2', INITIAL_NEWS)
   );
   const [requests, setRequests] = useState<EnrollmentRequest[]>(() =>
-    loadStored<EnrollmentRequest[]>('erth_requests', INITIAL_REQUESTS)
+    loadStored<EnrollmentRequest[]>('erth_requests_v2', INITIAL_REQUESTS)
   );
   const [members, setMembers] = useState<ClubMemberRecord[]>(() =>
-    loadStored<ClubMemberRecord[]>('erth_members', INITIAL_MEMBERS_LIST)
+    loadStored<ClubMemberRecord[]>('erth_members_v2', INITIAL_MEMBERS_LIST)
   );
   const [enrolledActivityIds, setEnrolledActivityIds] = useState<string[]>(() =>
-    loadStored<string[]>('erth_enrolled_activities', ['act-reading'])
+    loadStored<string[]>('erth_enrolled_activities_v2', [])
   );
   const [registeredEventIds, setRegisteredEventIds] = useState<string[]>(() =>
-    loadStored<string[]>('erth_registered_events', [])
+    loadStored<string[]>('erth_registered_events_v2', [])
   );
   const [contactSubmissions, setContactSubmissions] = useState<ContactSubmission[]>(() =>
-    loadStored<ContactSubmission[]>('erth_contacts', [])
+    loadStored<ContactSubmission[]>('erth_contacts_v2', [])
   );
 
   // Sync document dir, lang, and Tailwind dark class
@@ -104,19 +105,19 @@ export default function App() {
 
   useEffect(() => {
     try {
-      window.localStorage.setItem('erth_activities_v2', JSON.stringify(activities));
-      window.localStorage.setItem('erth_news', JSON.stringify(news));
-      window.localStorage.setItem('erth_requests', JSON.stringify(requests));
-      window.localStorage.setItem('erth_members', JSON.stringify(members));
+      window.localStorage.setItem('erth_activities_v4', JSON.stringify(activities));
+      window.localStorage.setItem('erth_news_v2', JSON.stringify(news));
+      window.localStorage.setItem('erth_requests_v2', JSON.stringify(requests));
+      window.localStorage.setItem('erth_members_v2', JSON.stringify(members));
       window.localStorage.setItem(
-        'erth_enrolled_activities',
+        'erth_enrolled_activities_v2',
         JSON.stringify(enrolledActivityIds)
       );
       window.localStorage.setItem(
-        'erth_registered_events',
+        'erth_registered_events_v2',
         JSON.stringify(registeredEventIds)
       );
-      window.localStorage.setItem('erth_contacts', JSON.stringify(contactSubmissions));
+      window.localStorage.setItem('erth_contacts_v2', JSON.stringify(contactSubmissions));
     } catch {
       // Ignore storage quota issues
     }
@@ -131,6 +132,10 @@ export default function App() {
   ]);
 
   const navigateTo = (page: PageId) => {
+    if (page === 'activities') {
+      setSelectedActivityCategory('all');
+      setActivityNavVersion((prev) => prev + 1);
+    }
     setCurrentPage(page);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -138,7 +143,8 @@ export default function App() {
   const handleSelectCategoryFromHome = (category: ActivityCategoryId) => {
     setSelectedActivityCategory(category);
     setActivityNavVersion((prev) => prev + 1);
-    navigateTo('activities');
+    setCurrentPage('activities');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleOpenNewsArticle = (articleId: string) => {
@@ -171,12 +177,12 @@ export default function App() {
       );
     }
     const today = new Date().toISOString().slice(0, 10).replace(/-/g, '/');
-    const applicant = details?.fullName?.trim();
+    const applicant = details?.fullName?.trim() || details?.email?.trim() || userEmail.trim();
     const newReq: EnrollmentRequest = {
       id: `req-${Date.now()}`,
       applicantName: applicant
         ? { ar: applicant, en: applicant }
-        : { ar: 'أحمد محمد', en: 'Ahmed Mohammed' },
+        : { ar: 'متقدم للتسجيل', en: 'Activity Applicant' },
       activityId: act.id,
       activityTitle: act.title,
       date: today,
@@ -210,7 +216,7 @@ export default function App() {
     const created: ClubActivity = {
       ...draft,
       id: `act-${Date.now()}`,
-      participantsCount: 1,
+      participantsCount: 0,
     };
     setActivities((prev) => [created, ...prev]);
   };
@@ -249,13 +255,26 @@ export default function App() {
   };
 
   return (
-    <div className="relative min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-[#021428] dark:bg-gradient-to-b dark:from-[#021428] dark:via-[#041d38] dark:to-[#03162b] dark:text-slate-100 transition-colors overflow-x-clip">
-      {/* Atmospheric oceanic sapphire & warm amber light blooms behind elevated cards */}
+    <div className="relative min-h-screen flex flex-col bg-[#f4f8fc] bg-gradient-to-b from-[#f4f8fc] via-[#eaf2fa] to-[#e2ecf7] text-[#08203a] dark:bg-[#03172e] dark:bg-gradient-to-br dark:from-[#021327] dark:via-[#041e3c] dark:to-[#021226] dark:text-slate-100 transition-colors overflow-x-clip">
+      {/* Atmospheric ocean blue, sky & sunset orange light blooms behind frosted glass panels */}
       <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
-        <div className="absolute -top-36 right-[8%] w-[600px] h-[600px] rounded-full bg-sky-400/22 blur-[145px]" />
-        <div className="absolute top-[34%] left-[10%] w-[560px] h-[560px] rounded-full bg-cyan-400/18 blur-[150px]" />
-        <div className="absolute top-[42%] -left-24 w-[440px] h-[440px] rounded-full bg-[#f97316]/18 blur-[135px]" />
-        <div className="absolute -bottom-36 right-[18%] w-[580px] h-[580px] rounded-full bg-sky-500/18 blur-[145px]" />
+        <div className="absolute -top-44 right-[4%] w-[680px] h-[680px] rounded-full bg-sky-400/20 dark:bg-sky-500/18 blur-[155px]" />
+        <div className="absolute top-[22%] left-[5%] w-[580px] h-[580px] rounded-full bg-blue-500/16 dark:bg-blue-600/18 blur-[160px]" />
+        <div className="absolute top-[42%] -left-24 w-[460px] h-[460px] rounded-full bg-orange-400/14 dark:bg-orange-500/10 blur-[150px]" />
+        <div className="absolute -bottom-40 right-[14%] w-[620px] h-[620px] rounded-full bg-sky-600/14 dark:bg-sky-400/14 blur-[155px]" />
+        {/* Subtle luminous grid echoing the frosted glass backdrop */}
+        <svg
+          className="absolute inset-0 w-full h-full opacity-[0.04] dark:opacity-[0.06]"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <pattern id="erth-glass-grid" width="64" height="64" patternUnits="userSpaceOnUse">
+              <path d="M 64 0 L 0 0 0 64" fill="none" stroke="currentColor" strokeWidth="0.7" />
+              <circle cx="0" cy="0" r="1.4" fill="currentColor" />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#erth-glass-grid)" className="text-sky-900 dark:text-sky-200" />
+        </svg>
       </div>
 
       <Header
@@ -268,11 +287,15 @@ export default function App() {
         activeRole={activeRole}
         onSelectRole={setActiveRole}
         isAuthenticated={isAuthenticated}
-        onSignIn={(role) => {
+        onSignIn={(role, email) => {
           setActiveRole(role);
+          if (email) setUserEmail(email);
           setIsAuthenticated(true);
         }}
-        onSignOut={() => setIsAuthenticated(false)}
+        onSignOut={() => {
+          setIsAuthenticated(false);
+          setUserEmail('');
+        }}
       />
 
       <main className="relative z-10 flex-1">
@@ -289,7 +312,12 @@ export default function App() {
         )}
 
         {currentPage === 'about' && (
-          <AboutPage language={language} onNavigate={navigateTo} />
+          <AboutPage
+            language={language}
+            members={members}
+            activitiesCount={activities.length}
+            onNavigate={navigateTo}
+          />
         )}
 
         {currentPage === 'activities' && (
@@ -347,13 +375,20 @@ export default function App() {
             activeRole={activeRole}
             onSelectRole={setActiveRole}
             activities={activities}
+            enrolledActivityIds={enrolledActivityIds}
             news={news}
             requests={requests}
             members={members}
+            userEmail={userEmail}
             onUpdateRequestStatus={handleUpdateRequestStatus}
             onAddActivity={handleAddActivity}
             onPublishNews={handlePublishNews}
             onAddMember={handleAddMember}
+            onSignOut={() => {
+              setIsAuthenticated(false);
+              setUserEmail('');
+              navigateTo('home');
+            }}
             onNavigate={navigateTo}
           />
         )}

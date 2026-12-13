@@ -41,13 +41,16 @@ interface AccountPageProps {
   activeRole: AccountRole;
   onSelectRole: (role: AccountRole) => void;
   activities: ClubActivity[];
+  enrolledActivityIds: string[];
   news: NewsArticle[];
   requests: EnrollmentRequest[];
   members: ClubMemberRecord[];
+  userEmail?: string;
   onUpdateRequestStatus: (id: string, status: RequestStatus) => void;
   onAddActivity: (activity: Omit<ClubActivity, 'id' | 'participantsCount'>) => void;
   onPublishNews: (article: Omit<NewsArticle, 'id'>) => void;
   onAddMember: (member: Omit<ClubMemberRecord, 'id' | 'joinedDate' | 'status'>) => void;
+  onSignOut?: () => void;
   onNavigate: (page: PageId) => void;
 }
 
@@ -80,7 +83,7 @@ const CircularRing: React.FC<CircularRingProps> = ({
             fill="none"
             stroke="currentColor"
             strokeWidth="5"
-            className="text-slate-200 dark:text-sky-400/25"
+            className="text-sky-950/12 dark:text-white/15"
           />
           <circle
             cx="40"
@@ -94,11 +97,11 @@ const CircularRing: React.FC<CircularRingProps> = ({
             strokeDashoffset={dashOffset}
           />
         </svg>
-        <span className="absolute font-display font-extrabold text-lg text-slate-900 dark:text-white tabular-nums">
+        <span className="absolute font-display font-extrabold text-lg text-[#08203a] dark:text-white tabular-nums">
           {displayText}
         </span>
       </div>
-      <span className="text-xs font-medium text-slate-600 dark:text-slate-300 leading-snug max-w-[110px]">
+      <span className="text-xs font-medium text-slate-600 dark:text-sky-100/75 leading-snug max-w-[110px]">
         {label}
       </span>
     </div>
@@ -110,13 +113,16 @@ export const AccountPage: React.FC<AccountPageProps> = ({
   activeRole,
   onSelectRole,
   activities,
+  enrolledActivityIds,
   news,
   requests,
   members,
+  userEmail = '',
   onUpdateRequestStatus,
   onAddActivity,
   onPublishNews,
   onAddMember,
+  onSignOut,
   onNavigate,
 }) => {
   const [sidebarTab, setSidebarTab] = useState<string>('overview');
@@ -153,7 +159,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
     }
     if (status === 'pending') {
       return (
-        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-bold bg-[#f97316]/15 text-[#f97316] border border-[#f97316]/35">
+        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/35">
           <Clock className="w-3.5 h-3.5" />
           <span>{isAr ? 'قيد المراجعة' : 'Pending'}</span>
         </span>
@@ -167,7 +173,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
     );
   };
 
-  // Sidebar Items per Role (Matching Screenshot 5)
+  // Sidebar Items per Role
   const sidebarItems =
     activeRole === 'member'
       ? [
@@ -197,24 +203,47 @@ export const AccountPage: React.FC<AccountPageProps> = ({
             { id: 'settings', ar: 'إعدادات الموقع', en: 'Site Settings', icon: Settings },
           ];
 
+  const matchedMember =
+    (userEmail
+      ? members.find((m) => m.email.toLowerCase() === userEmail.toLowerCase())
+      : undefined) || members[0];
+
   const profileInfo =
     activeRole === 'member'
       ? {
-          greeting: isAr ? 'مرحباً أحمد' : 'Welcome, Ahmed',
-          roleSubtitle: isAr ? 'عضو في نادي إرث' : 'Member at Erth Club',
-          gender: 'male' as const,
+          greeting: matchedMember
+            ? isAr
+              ? `مرحباً ${matchedMember.name.ar}`
+              : `Welcome, ${matchedMember.name.en}`
+            : isAr
+              ? 'مرحباً بك في حساب العضو'
+              : 'Member Portal',
+          roleSubtitle: userEmail
+            ? userEmail
+            : isAr
+              ? 'عضو في نادي إرث'
+              : 'Member at Erth Club',
+          gender: matchedMember?.gender || ('male' as const),
           variant: 0,
         }
       : activeRole === 'supervisor'
         ? {
-            greeting: isAr ? 'مرحباً خالد' : 'Welcome, Khalid',
-            roleSubtitle: isAr ? 'مشرف نشاط - فريق الندوات' : 'Activity Supervisor - Seminars Team',
+            greeting: isAr ? 'لوحة مشرف النشاط' : 'Supervisor Portal',
+            roleSubtitle: userEmail
+              ? userEmail
+              : isAr
+                ? 'لجنة الإشراف — نادي إرث'
+                : 'Supervision Committee — Erth Club',
             gender: 'male' as const,
             variant: 1,
           }
         : {
-            greeting: isAr ? 'مرحباً سارة' : 'Welcome, Sara',
-            roleSubtitle: isAr ? 'مدير الموقع' : 'Site Administrator',
+            greeting: isAr ? 'لوحة مدير الموقع' : 'Site Admin Console',
+            roleSubtitle: userEmail
+              ? userEmail
+              : isAr
+                ? 'إدارة نادي إرث'
+                : 'Erth Club Administration',
             gender: 'female' as const,
             variant: 2,
           };
@@ -223,7 +252,14 @@ export const AccountPage: React.FC<AccountPageProps> = ({
     e.preventDefault();
     if (!newTitle.trim()) return;
 
+    const todayStr = new Date().toISOString().slice(0, 10).replace(/-/g, '/');
+
     if (modalMode === 'news') {
+      const formattedDate = new Date().toLocaleDateString(isAr ? 'ar-DZ' : 'en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+      });
       onPublishNews({
         category: 'general',
         categoryLabel: { ar: 'أخبار عامة', en: 'General News' },
@@ -238,14 +274,21 @@ export const AccountPage: React.FC<AccountPageProps> = ({
             en: newDesc.trim() || newTitle.trim(),
           },
         ],
-        quote: { ar: '« نادي إرث .. إبداع وتواصل وبناء »', en: '"Erth Club .. Create, Connect, Build"' },
-        date: { ar: '12 مايو 2025', en: 'May 12, 2025' },
+        quote: {
+          ar: '« نصنع الحاضر... ونترك إرث المستقبل »',
+          en: '"Shaping the Present... Leaving Future Legacy"',
+        },
+        date: { ar: formattedDate, en: formattedDate },
         author: { ar: 'إدارة النادي', en: 'Club Administration' },
         image: IMAGES.workshopSeminar,
         gallery: [IMAGES.workshopSeminar, IMAGES.clubBuilding, IMAGES.techAward, IMAGES.outdoorTeam],
       });
       showFeedback(isAr ? 'تم نشر الخبر بنجاح!' : 'News published successfully!');
     } else if (modalMode === 'activity') {
+      const endDateStr = new Date(Date.now() + 30 * 86400000)
+        .toISOString()
+        .slice(0, 10)
+        .replace(/-/g, '/');
       onAddActivity({
         category: newCategory,
         title: { ar: newTitle.trim(), en: newTitle.trim() },
@@ -253,19 +296,20 @@ export const AccountPage: React.FC<AccountPageProps> = ({
           ar: newDesc.trim() || 'برنامج شبابي تفاعلي ضمن خطة نادي إرث.',
           en: newDesc.trim() || 'Interactive youth program within Erth Club.',
         },
-        schedule: { ar: 'الأربعاء · 6:00 م', en: 'Wednesdays · 6:00 PM' },
-        dateRange: '2025/05/20 - 2025/06/20',
-        supervisor: { ar: 'أ. خالد السالم', en: 'Khalid Al-Salem' },
+        schedule: { ar: 'وفق جدول النادي الأسبوعي', en: 'Per club weekly schedule' },
+        dateRange: `${todayStr} - ${endDateStr}`,
+        supervisor: { ar: 'لجنة الإشراف — نادي إرث', en: 'Club Supervision Committee' },
         capacity: 40,
         image: IMAGES.outdoorTeam,
-        location: { ar: 'مقر نادي إرث', en: 'Erth Club HQ' },
+        location: { ar: 'دار الشباب مراكب قدور - سوق أهراس', en: 'Dar El Chebab Marakeb Kaddour - Souk Ahras' },
         status: 'active',
       });
       showFeedback(isAr ? 'تمت إضافة النشاط بنجاح!' : 'Activity created successfully!');
     } else if (modalMode === 'member') {
+      if (!newMemberEmail.trim()) return;
       onAddMember({
         name: { ar: newTitle.trim(), en: newTitle.trim() },
-        email: newMemberEmail.trim() || 'member@erth-club.org',
+        email: newMemberEmail.trim(),
         role: newMemberRole,
         committee: { ar: 'اللجنة الثقافية', en: 'Cultural Committee' },
         gender: 'male',
@@ -280,18 +324,24 @@ export const AccountPage: React.FC<AccountPageProps> = ({
   };
 
   const pendingCount = requests.filter((r) => r.status === 'pending').length;
+  const enrolledActivities = activities.filter((a) => enrolledActivityIds.includes(a.id));
+  const activeActivitiesCount = activities.filter((a) => a.status === 'active').length;
+  const totalParticipants = activities.reduce((sum, a) => sum + a.participantsCount, 0);
+  const totalCapacity = activities.reduce((sum, a) => sum + a.capacity, 0);
+  const participationRate =
+    totalCapacity > 0 ? Math.round((totalParticipants / totalCapacity) * 100) : 0;
 
   return (
-    <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-      {/* Role Switcher Banner (Member / Supervisor / Site Manager from Screenshot 5) */}
-      <div className="rounded-2xl border border-slate-200/80 dark:border-cyan-400/35 bg-white/85 dark:bg-gradient-to-b dark:from-[#073058]/92 dark:via-[#052342]/94 dark:to-[#031931]/96 backdrop-blur-2xl shadow-[0_12px_36px_rgba(2,10,24,0.28)] dark:shadow-[0_18px_48px_rgba(2,10,24,0.55),inset_0_1px_0_rgba(56,189,248,0.22)] p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-8 space-y-6">
+      {/* Role Switcher Banner */}
+      <div className="rounded-2xl erth-glass p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <ErthLogo size="sm" />
           <div>
-            <h1 className="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white">
+            <h1 className="font-display font-bold text-base sm:text-lg text-[#08203a] dark:text-white">
               {isAr ? 'بوابة الحسابات والصلاحيات — نادي إرث' : 'Erth Club Account Portals'}
             </h1>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-slate-500 dark:text-sky-100/70">
               {isAr
                 ? 'استعرض واجهة العضو، مشرف النشاط، ومدير الموقع بشكل تفاعلي'
                 : 'Switch seamlessly between Member, Activity Supervisor, and Site Manager portals'}
@@ -299,14 +349,14 @@ export const AccountPage: React.FC<AccountPageProps> = ({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 bg-slate-100 dark:bg-[#03172e]/90 border border-slate-200 dark:border-cyan-400/30 p-1.5 rounded-xl">
+        <div className="flex flex-wrap items-center gap-2 bg-white/70 dark:bg-[#021327]/55 border border-sky-900/15 dark:border-sky-300/25 p-1.5 rounded-xl">
           <button
             type="button"
             onClick={() => switchRole('member')}
             className={`px-4 py-2 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
               activeRole === 'member'
-                ? 'bg-[#f97316] text-white shadow-sm'
-                : 'text-slate-700 dark:text-slate-300 hover:text-[#f97316]'
+                ? 'bg-gradient-to-l from-[#f97316] to-[#ea580c] text-white shadow-sm'
+                : 'text-slate-700 dark:text-sky-100/80 hover:text-[#f97316] dark:hover:text-[#fb923c]'
             }`}
           >
             <User className="w-3.5 h-3.5" />
@@ -318,8 +368,8 @@ export const AccountPage: React.FC<AccountPageProps> = ({
             onClick={() => switchRole('supervisor')}
             className={`px-4 py-2 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
               activeRole === 'supervisor'
-                ? 'bg-[#f97316] text-white shadow-sm'
-                : 'text-slate-700 dark:text-slate-300 hover:text-[#f97316]'
+                ? 'bg-gradient-to-l from-[#f97316] to-[#ea580c] text-white shadow-sm'
+                : 'text-slate-700 dark:text-sky-100/80 hover:text-[#f97316] dark:hover:text-[#fb923c]'
             }`}
           >
             <UserCheck className="w-3.5 h-3.5" />
@@ -331,8 +381,8 @@ export const AccountPage: React.FC<AccountPageProps> = ({
             onClick={() => switchRole('admin')}
             className={`px-4 py-2 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
               activeRole === 'admin'
-                ? 'bg-[#f97316] text-white shadow-sm'
-                : 'text-slate-700 dark:text-slate-300 hover:text-[#f97316]'
+                ? 'bg-gradient-to-l from-[#f97316] to-[#ea580c] text-white shadow-sm'
+                : 'text-slate-700 dark:text-sky-100/80 hover:text-[#f97316] dark:hover:text-[#fb923c]'
             }`}
           >
             <Settings className="w-3.5 h-3.5" />
@@ -342,7 +392,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
       </div>
 
       {feedbackBanner && (
-        <div className="rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 flex items-center gap-2 text-sm text-emerald-700 dark:text-emerald-300">
+        <div className="rounded-xl border border-emerald-500/40 bg-emerald-500/15 backdrop-blur-md px-4 py-3 flex items-center gap-2 text-sm text-emerald-800 dark:text-emerald-200">
           <CheckCircle2 className="w-5 h-5 shrink-0" />
           <span>{feedbackBanner}</span>
         </div>
@@ -351,7 +401,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
       {/* Main Dashboard Grid: Sidebar + Workspace */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* Role Sidebar */}
-        <aside className="lg:col-span-3 rounded-2xl border border-slate-200/80 dark:border-cyan-400/35 bg-white/85 dark:bg-gradient-to-b dark:from-[#073058]/92 dark:via-[#052342]/94 dark:to-[#031931]/96 backdrop-blur-2xl shadow-[0_12px_36px_rgba(2,10,24,0.28)] dark:shadow-[0_18px_48px_rgba(2,10,24,0.55),inset_0_1px_0_rgba(56,189,248,0.22)] p-3 flex flex-col justify-between">
+        <aside className="lg:col-span-3 rounded-2xl erth-glass p-3 flex flex-col justify-between">
           <div className="space-y-1">
             {sidebarItems.map((item) => {
               const Icon = item.icon;
@@ -363,8 +413,8 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                   onClick={() => setSidebarTab(item.id)}
                   className={`w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3 transition-colors cursor-pointer ${
                     active
-                      ? 'bg-[#f97316]/15 text-[#f97316] border border-[#f97316]/40'
-                      : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#082d52]/90'
+                      ? 'bg-orange-500/15 text-[#f97316] dark:text-[#fb923c] border border-orange-500/35 dark:border-[#fb923c]/35'
+                      : 'text-slate-700 dark:text-sky-50/85 hover:bg-sky-950/5 dark:hover:bg-white/10'
                   }`}
                 >
                   <Icon className="w-4 h-4 shrink-0" />
@@ -374,11 +424,11 @@ export const AccountPage: React.FC<AccountPageProps> = ({
             })}
           </div>
 
-          <div className="mt-6 pt-3 border-t border-slate-200 dark:border-sky-400/20">
+          <div className="mt-6 pt-3 border-t border-sky-900/10 dark:border-sky-300/18">
             <button
               type="button"
-              onClick={() => onNavigate('home')}
-              className="w-full px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-red-500/10 hover:text-red-500 flex items-center gap-3 transition-colors cursor-pointer"
+              onClick={() => (onSignOut ? onSignOut() : onNavigate('home'))}
+              className="w-full px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-sky-100/80 hover:bg-red-500/10 hover:text-red-500 flex items-center gap-3 transition-colors cursor-pointer"
             >
               <LogOut className="w-4 h-4 shrink-0" />
               <span>{isAr ? 'تسجيل الخروج' : 'Sign Out'}</span>
@@ -388,8 +438,8 @@ export const AccountPage: React.FC<AccountPageProps> = ({
 
         {/* Main Workspace Panel */}
         <div className="lg:col-span-9 space-y-5">
-          {/* Profile Greeting Header Banner (matching Screenshot 5) */}
-          <div className="relative rounded-2xl overflow-hidden border border-slate-200 dark:border-cyan-400/35 h-32 sm:h-36 flex items-center px-6 bg-[#021428]">
+          {/* Profile Greeting Header Banner */}
+          <div className="relative rounded-2xl overflow-hidden border border-sky-900/15 dark:border-sky-300/25 h-32 sm:h-36 flex items-center px-6 bg-[#03172e]">
             <SafeImage
               src={
                 activeRole === 'member'
@@ -404,8 +454,8 @@ export const AccountPage: React.FC<AccountPageProps> = ({
             <div
               className={`absolute inset-0 ${
                 isAr
-                  ? 'bg-gradient-to-l from-[#021428]/95 via-[#041d38]/70 to-transparent'
-                  : 'bg-gradient-to-r from-[#021428]/95 via-[#041d38]/70 to-transparent'
+                  ? 'bg-gradient-to-l from-[#021327]/95 via-[#052344]/75 to-transparent'
+                  : 'bg-gradient-to-r from-[#021327]/95 via-[#052344]/75 to-transparent'
               }`}
             />
 
@@ -420,175 +470,202 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                 <h2 className="font-display font-extrabold text-xl sm:text-2xl text-white">
                   {profileInfo.greeting}
                 </h2>
-                <p className="text-xs sm:text-sm text-sky-200 mt-0.5">
+                <p className="text-xs sm:text-sm text-[#38bdf8] mt-0.5">
                   {profileInfo.roleSubtitle}
                 </p>
               </div>
             </div>
           </div>
 
-          {/* VIEW 1: OVERVIEW (Default home for each of the 3 roles matching Screenshot 5) */}
+          {/* VIEW 1: OVERVIEW (Member) */}
           {sidebarTab === 'overview' && activeRole === 'member' && (
             <>
               {/* Member KPI Strip */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div className="rounded-xl border border-slate-200/80 dark:border-cyan-400/35 bg-white/85 dark:bg-gradient-to-b dark:from-[#073058]/92 dark:to-[#031931]/96 backdrop-blur-xl shadow-[0_8px_24px_rgba(2,10,24,0.22)] dark:shadow-[0_12px_32px_rgba(2,10,24,0.48),inset_0_1px_0_rgba(56,189,248,0.2)] p-4 flex items-center justify-between">
+                <div className="rounded-xl erth-glass p-4 flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-orange-50 dark:bg-[#223042]/90 border border-orange-200 dark:border-sky-300/20 text-[#f97316] flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-lg bg-orange-500/12 dark:bg-white/10 border border-orange-500/30 dark:border-sky-300/25 text-[#f97316] dark:text-[#fb923c] flex items-center justify-center">
                       <Bell className="w-5 h-5" />
                     </div>
-                    <span className="text-sm font-medium text-slate-600 dark:text-slate-300">
-                      {isAr ? 'إشعارات جديدة' : 'New Notifications'}
+                    <span className="text-sm font-medium text-slate-600 dark:text-sky-100/80">
+                      {isAr ? 'الإعلانات المنشورة' : 'Announcements'}
                     </span>
                   </div>
-                  <span className="font-display font-extrabold text-2xl text-slate-900 dark:text-white tabular-nums">
-                    3
+                  <span className="font-display font-extrabold text-2xl text-[#08203a] dark:text-white tabular-nums">
+                    {news.length}
                   </span>
                 </div>
 
-                <div className="rounded-xl border border-slate-200/80 dark:border-cyan-400/35 bg-white/85 dark:bg-gradient-to-b dark:from-[#073058]/92 dark:to-[#031931]/96 backdrop-blur-xl shadow-[0_8px_24px_rgba(2,10,24,0.22)] dark:shadow-[0_12px_32px_rgba(2,10,24,0.48),inset_0_1px_0_rgba(56,189,248,0.2)] p-4 flex items-center justify-between">
+                <div className="rounded-xl erth-glass p-4 flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-sky-500/15 text-sky-500 flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-lg bg-sky-500/15 text-[#0284c7] dark:text-[#38bdf8] flex items-center justify-center">
                       <ClipboardList className="w-5 h-5" />
                     </div>
-                    <span className="text-sm font-medium text-slate-600 dark:text-slate-300">
+                    <span className="text-sm font-medium text-slate-600 dark:text-sky-100/80">
                       {isAr ? 'طلبات التسجيل' : 'Enrollment Requests'}
                     </span>
                   </div>
-                  <span className="font-display font-extrabold text-2xl text-slate-900 dark:text-white tabular-nums">
+                  <span className="font-display font-extrabold text-2xl text-[#08203a] dark:text-white tabular-nums">
                     {requests.length}
                   </span>
                 </div>
 
-                <div className="rounded-xl border border-slate-200/80 dark:border-cyan-400/35 bg-white/85 dark:bg-gradient-to-b dark:from-[#073058]/92 dark:to-[#031931]/96 backdrop-blur-xl shadow-[0_8px_24px_rgba(2,10,24,0.22)] dark:shadow-[0_12px_32px_rgba(2,10,24,0.48),inset_0_1px_0_rgba(56,189,248,0.2)] p-4 flex items-center justify-between">
+                <div className="rounded-xl erth-glass p-4 flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-orange-50 dark:bg-[#223042]/90 border border-orange-200 dark:border-sky-300/20 text-[#f97316] flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-lg bg-orange-500/12 dark:bg-white/10 border border-orange-500/30 dark:border-sky-300/25 text-[#f97316] dark:text-[#fb923c] flex items-center justify-center">
                       <Calendar className="w-5 h-5" />
                     </div>
-                    <span className="text-sm font-medium text-slate-600 dark:text-slate-300">
+                    <span className="text-sm font-medium text-slate-600 dark:text-sky-100/80">
                       {isAr ? 'الأنشطة المسجلة' : 'Enrolled Activities'}
                     </span>
                   </div>
-                  <span className="font-display font-extrabold text-2xl text-slate-900 dark:text-white tabular-nums">
-                    5
+                  <span className="font-display font-extrabold text-2xl text-[#08203a] dark:text-white tabular-nums">
+                    {enrolledActivities.length}
                   </span>
                 </div>
               </div>
 
-              {/* Member 3 Cards Row: Latest Announcements | Request Status | Enrolled Activities */}
+              {/* Member 3 Cards Row */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
                 {/* Announcements */}
-                <div className="lg:col-span-4 rounded-2xl border border-slate-200/80 dark:border-cyan-400/35 bg-white/85 dark:bg-gradient-to-b dark:from-[#073058]/92 dark:via-[#052342]/94 dark:to-[#031931]/96 backdrop-blur-2xl shadow-[0_12px_36px_rgba(2,10,24,0.28)] dark:shadow-[0_18px_48px_rgba(2,10,24,0.55),inset_0_1px_0_rgba(56,189,248,0.22)] p-5">
+                <div className="lg:col-span-4 rounded-2xl erth-glass p-5 flex flex-col">
                   <div className="flex items-center justify-between mb-4">
-                    <h3 className="font-display font-bold text-sm text-slate-900 dark:text-white">
+                    <h3 className="font-display font-bold text-sm text-[#08203a] dark:text-white">
                       {isAr ? 'آخر الإعلانات والأخبار' : 'Latest Announcements'}
                     </h3>
                     <button
                       type="button"
                       onClick={() => onNavigate('news')}
-                      className="text-xs font-semibold text-[#f97316] hover:underline cursor-pointer"
+                      className="text-xs font-semibold text-[#0284c7] dark:text-[#38bdf8] hover:underline cursor-pointer"
                     >
                       {isAr ? 'عرض الكل +' : 'View All +'}
                     </button>
                   </div>
-                  <div className="space-y-3">
-                    {news.slice(0, 3).map((item) => (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={() => onNavigate('news')}
-                        className="w-full flex items-center gap-3 text-start hover:bg-slate-50 dark:hover:bg-[#082d52]/90 p-1.5 rounded-lg transition-colors cursor-pointer"
-                      >
-                        <SafeImage
-                          src={item.image}
-                          alt={isAr ? item.title.ar : item.title.en}
-                          className="w-12 h-12 rounded-lg object-cover shrink-0"
-                        />
-                        <div className="min-w-0">
-                          <p className="text-xs font-bold text-slate-900 dark:text-slate-100 line-clamp-1">
-                            {isAr ? item.title.ar : item.title.en}
-                          </p>
-                          <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
-                            {isAr ? item.date.ar : item.date.en}
-                          </p>
-                        </div>
-                      </button>
-                    ))}
-                  </div>
+                  {news.length === 0 ? (
+                    <div className="flex-1 py-8 rounded-xl border border-dashed border-sky-900/20 dark:border-sky-300/25 flex items-center justify-center text-center text-xs text-slate-500 dark:text-sky-100/70 px-3">
+                      {isAr ? 'لا توجد إعلانات منشورة حالياً.' : 'No announcements published yet.'}
+                    </div>
+                  ) : (
+                    <div className="space-y-3">
+                      {news.slice(0, 3).map((item) => (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => onNavigate('news')}
+                          className="w-full flex items-center gap-3 text-start hover:bg-sky-950/5 dark:hover:bg-white/10 p-1.5 rounded-lg transition-colors cursor-pointer"
+                        >
+                          <SafeImage
+                            src={item.image}
+                            alt={isAr ? item.title.ar : item.title.en}
+                            className="w-12 h-12 rounded-lg object-cover shrink-0"
+                          />
+                          <div className="min-w-0">
+                            <p className="text-xs font-bold text-[#08203a] dark:text-white line-clamp-1">
+                              {isAr ? item.title.ar : item.title.en}
+                            </p>
+                            <p className="text-[11px] text-slate-500 dark:text-sky-100/60 mt-0.5 tabular-nums">
+                              {isAr ? item.date.ar : item.date.en}
+                            </p>
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </div>
 
                 {/* Request Status */}
-                <div className="lg:col-span-4 rounded-2xl border border-slate-200/80 dark:border-cyan-400/35 bg-white/85 dark:bg-gradient-to-b dark:from-[#073058]/92 dark:via-[#052342]/94 dark:to-[#031931]/96 backdrop-blur-2xl shadow-[0_12px_36px_rgba(2,10,24,0.28)] dark:shadow-[0_18px_48px_rgba(2,10,24,0.55),inset_0_1px_0_rgba(56,189,248,0.22)] p-5">
+                <div className="lg:col-span-4 rounded-2xl erth-glass p-5 flex flex-col">
                   <div className="flex items-center justify-between mb-4">
-                    <h3 className="font-display font-bold text-sm text-slate-900 dark:text-white">
+                    <h3 className="font-display font-bold text-sm text-[#08203a] dark:text-white">
                       {isAr ? 'حالة طلبات التسجيل' : 'Enrollment Status'}
                     </h3>
                     <button
                       type="button"
                       onClick={() => setSidebarTab('requests')}
-                      className="text-xs font-semibold text-[#f97316] hover:underline cursor-pointer"
+                      className="text-xs font-semibold text-[#0284c7] dark:text-[#38bdf8] hover:underline cursor-pointer"
                     >
                       {isAr ? 'عرض الكل +' : 'View All +'}
                     </button>
                   </div>
-                  <div className="space-y-2.5">
-                    {requests.slice(0, 3).map((req) => (
-                      <div
-                        key={req.id}
-                        className="rounded-xl border border-slate-200 dark:border-cyan-400/25 bg-slate-50/90 dark:bg-[#041d38]/85 px-3.5 py-2.5 flex items-center justify-between gap-2"
-                      >
-                        <div>
-                          <div className="text-xs font-bold text-slate-900 dark:text-white">
-                            {isAr ? req.activityTitle.ar : req.activityTitle.en}
+                  {requests.length === 0 ? (
+                    <div className="flex-1 py-8 rounded-xl border border-dashed border-sky-900/20 dark:border-sky-300/25 flex items-center justify-center text-center text-xs text-slate-500 dark:text-sky-100/70 px-3">
+                      {isAr ? 'لا توجد طلبات تسجيل مسجلة حالياً.' : 'No enrollment requests submitted yet.'}
+                    </div>
+                  ) : (
+                    <div className="space-y-2.5">
+                      {requests.slice(0, 3).map((req) => (
+                        <div
+                          key={req.id}
+                          className="rounded-xl erth-glass-subtle px-3.5 py-2.5 flex items-center justify-between gap-2"
+                        >
+                          <div>
+                            <div className="text-xs font-bold text-[#08203a] dark:text-white">
+                              {isAr ? req.activityTitle.ar : req.activityTitle.en}
+                            </div>
+                            <div className="text-[11px] text-slate-500 dark:text-sky-100/60 tabular-nums">
+                              {req.date}
+                            </div>
                           </div>
-                          <div className="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
-                            {req.date}
-                          </div>
+                          {renderStatusBadge(req.status)}
                         </div>
-                        {renderStatusBadge(req.status)}
-                      </div>
-                    ))}
-                  </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
 
                 {/* Enrolled Activities */}
-                <div className="lg:col-span-4 rounded-2xl border border-slate-200/80 dark:border-cyan-400/35 bg-white/85 dark:bg-gradient-to-b dark:from-[#073058]/92 dark:via-[#052342]/94 dark:to-[#031931]/96 backdrop-blur-2xl shadow-[0_12px_36px_rgba(2,10,24,0.28)] dark:shadow-[0_18px_48px_rgba(2,10,24,0.55),inset_0_1px_0_rgba(56,189,248,0.22)] p-5">
+                <div className="lg:col-span-4 rounded-2xl erth-glass p-5 flex flex-col">
                   <div className="flex items-center justify-between mb-4">
-                    <h3 className="font-display font-bold text-sm text-slate-900 dark:text-white">
+                    <h3 className="font-display font-bold text-sm text-[#08203a] dark:text-white">
                       {isAr ? 'الأنشطة التي سجلت فيها' : 'Registered Activities'}
                     </h3>
                     <button
                       type="button"
                       onClick={() => onNavigate('activities')}
-                      className="text-xs font-semibold text-[#f97316] hover:underline cursor-pointer"
+                      className="text-xs font-semibold text-[#0284c7] dark:text-[#38bdf8] hover:underline cursor-pointer"
                     >
                       {isAr ? 'عرض الكل +' : 'View All +'}
                     </button>
                   </div>
-                  <div className="grid grid-cols-2 gap-2.5">
-                    {activities.slice(0, 4).map((act) => (
+                  {enrolledActivities.length === 0 ? (
+                    <div className="flex-1 py-6 rounded-xl border border-dashed border-sky-900/20 dark:border-sky-300/25 flex flex-col items-center justify-center text-center gap-2.5 px-3">
+                      <p className="text-xs text-slate-500 dark:text-sky-100/70">
+                        {isAr ? 'لم تسجل في أي نشاط بعد.' : 'You have not enrolled in any activities yet.'}
+                      </p>
                       <button
-                        key={act.id}
                         type="button"
                         onClick={() => onNavigate('activities')}
-                        className="rounded-xl overflow-hidden border border-slate-200 dark:border-cyan-400/25 bg-slate-50 dark:bg-[#041d38]/85 text-start hover:border-[#f97316] transition-colors cursor-pointer"
+                        className="px-3.5 py-1.5 rounded-full bg-gradient-to-l from-[#f97316] to-[#ea580c] hover:from-[#fb923c] hover:to-[#f97316] text-white text-[11px] font-bold cursor-pointer"
                       >
-                        <SafeImage
-                          src={act.image}
-                          alt={isAr ? act.title.ar : act.title.en}
-                          className="w-full h-16 object-cover"
-                        />
-                        <div className="p-2">
-                          <div className="text-[11px] font-bold text-slate-900 dark:text-white line-clamp-1">
-                            {isAr ? act.title.ar : act.title.en}
-                          </div>
-                          <div className="text-[10px] text-slate-500 dark:text-slate-400 tabular-nums mt-0.5">
-                            {act.dateRange.split(' - ')[0]}
-                          </div>
-                        </div>
+                        {isAr ? 'استعراض الأنشطة' : 'Browse Activities'}
                       </button>
-                    ))}
-                  </div>
+                    </div>
+                  ) : (
+                    <div className="grid grid-cols-2 gap-2.5">
+                      {enrolledActivities.slice(0, 4).map((act) => (
+                        <button
+                          key={act.id}
+                          type="button"
+                          onClick={() => onNavigate('activities')}
+                          className="rounded-xl overflow-hidden erth-glass-subtle text-start hover:border-[#f97316] dark:hover:border-[#fb923c] transition-colors cursor-pointer"
+                        >
+                          <SafeImage
+                            src={act.image}
+                            alt={isAr ? act.title.ar : act.title.en}
+                            className="w-full h-16 object-cover"
+                          />
+                          <div className="p-2">
+                            <div className="text-[11px] font-bold text-[#08203a] dark:text-white line-clamp-1">
+                              {isAr ? act.title.ar : act.title.en}
+                            </div>
+                            <div className="text-[10px] text-slate-500 dark:text-sky-100/60 tabular-nums mt-0.5">
+                              {act.dateRange.split(' - ')[0]}
+                            </div>
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </div>
               </div>
             </>
@@ -598,47 +675,47 @@ export const AccountPage: React.FC<AccountPageProps> = ({
           {sidebarTab === 'overview' && activeRole === 'supervisor' && (
             <>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div className="rounded-xl border border-slate-200/80 dark:border-cyan-400/35 bg-white/85 dark:bg-gradient-to-b dark:from-[#073058]/92 dark:to-[#031931]/96 backdrop-blur-xl shadow-[0_8px_24px_rgba(2,10,24,0.22)] dark:shadow-[0_12px_32px_rgba(2,10,24,0.48),inset_0_1px_0_rgba(56,189,248,0.2)] p-4 flex items-center justify-between">
+                <div className="rounded-xl erth-glass p-4 flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-orange-50 dark:bg-[#223042]/90 border border-orange-200 dark:border-sky-300/20 text-[#f97316] flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-lg bg-orange-500/12 dark:bg-white/10 border border-orange-500/30 dark:border-sky-300/25 text-[#f97316] dark:text-[#fb923c] flex items-center justify-center">
                       <Calendar className="w-5 h-5" />
                     </div>
-                    <span className="text-sm font-medium text-slate-600 dark:text-slate-300">
-                      {isAr ? 'الأنشطة المسندة إليك' : 'Assigned Activities'}
+                    <span className="text-sm font-medium text-slate-600 dark:text-sky-100/80">
+                      {isAr ? 'الأنشطة النشطة' : 'Active Activities'}
                     </span>
                   </div>
-                  <span className="font-display font-extrabold text-2xl text-slate-900 dark:text-white tabular-nums">
-                    3
+                  <span className="font-display font-extrabold text-2xl text-[#08203a] dark:text-white tabular-nums">
+                    {activeActivitiesCount}
                   </span>
                 </div>
 
-                <div className="rounded-xl border border-slate-200/80 dark:border-cyan-400/35 bg-white/85 dark:bg-gradient-to-b dark:from-[#073058]/92 dark:to-[#031931]/96 backdrop-blur-xl shadow-[0_8px_24px_rgba(2,10,24,0.22)] dark:shadow-[0_12px_32px_rgba(2,10,24,0.48),inset_0_1px_0_rgba(56,189,248,0.2)] p-4 flex items-center justify-between">
+                <div className="rounded-xl erth-glass p-4 flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-sky-500/15 text-sky-500 flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-lg bg-sky-500/15 text-[#0284c7] dark:text-[#38bdf8] flex items-center justify-center">
                       <Users className="w-5 h-5" />
                     </div>
-                    <span className="text-sm font-medium text-slate-600 dark:text-slate-300">
+                    <span className="text-sm font-medium text-slate-600 dark:text-sky-100/80">
                       {isAr ? 'المشاركون' : 'Participants'}
                     </span>
                   </div>
-                  <span className="font-display font-extrabold text-2xl text-slate-900 dark:text-white tabular-nums">
-                    87
+                  <span className="font-display font-extrabold text-2xl text-[#08203a] dark:text-white tabular-nums">
+                    {totalParticipants}
                   </span>
                 </div>
 
-                <div className="rounded-xl border border-slate-200/80 dark:border-cyan-400/35 bg-white/85 dark:bg-gradient-to-b dark:from-[#073058]/92 dark:to-[#031931]/96 backdrop-blur-xl shadow-[0_8px_24px_rgba(2,10,24,0.22)] dark:shadow-[0_12px_32px_rgba(2,10,24,0.48),inset_0_1px_0_rgba(56,189,248,0.2)] p-4 flex items-center justify-between">
+                <div className="rounded-xl erth-glass p-4 flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-orange-50 dark:bg-[#223042]/90 border border-orange-200 dark:border-sky-300/20 text-[#f97316] flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-lg bg-orange-500/12 dark:bg-white/10 border border-orange-500/30 dark:border-sky-300/25 text-[#f97316] dark:text-[#fb923c] flex items-center justify-center">
                       <FileText className="w-5 h-5" />
                     </div>
-                    <span className="text-sm font-medium text-slate-600 dark:text-slate-300">
+                    <span className="text-sm font-medium text-slate-600 dark:text-sky-100/80">
                       {isAr ? 'إدارة الأنشطة الجديدة' : 'New Activity Drafts'}
                     </span>
                   </div>
                   <button
                     type="button"
                     onClick={() => setModalMode('activity')}
-                    className="px-3 py-1.5 rounded-lg bg-[#f97316] hover:bg-[#ff7f24] text-white shadow-[0_6px_20px_rgba(249,115,22,0.45)] text-xs font-bold cursor-pointer"
+                    className="px-3 py-1.5 rounded-lg bg-gradient-to-l from-[#f97316] to-[#ea580c] hover:from-[#fb923c] hover:to-[#f97316] text-white shadow-[0_6px_18px_rgba(249,115,22,0.35)] text-xs font-bold cursor-pointer"
                   >
                     {isAr ? 'إضافة +' : 'Add +'}
                   </button>
@@ -647,89 +724,95 @@ export const AccountPage: React.FC<AccountPageProps> = ({
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
                 {/* Quick Stats Rings */}
-                <div className="lg:col-span-4 rounded-2xl border border-slate-200/80 dark:border-cyan-400/35 bg-white/85 dark:bg-gradient-to-b dark:from-[#073058]/92 dark:via-[#052342]/94 dark:to-[#031931]/96 backdrop-blur-2xl shadow-[0_12px_36px_rgba(2,10,24,0.28)] dark:shadow-[0_18px_48px_rgba(2,10,24,0.55),inset_0_1px_0_rgba(56,189,248,0.22)] p-5">
+                <div className="lg:col-span-4 rounded-2xl erth-glass p-5">
                   <div className="flex items-center justify-between mb-5">
-                    <h3 className="font-display font-bold text-sm text-slate-900 dark:text-white">
+                    <h3 className="font-display font-bold text-sm text-[#08203a] dark:text-white">
                       {isAr ? 'إحصائيات سريعة' : 'Quick Stats'}
                     </h3>
                     <button
                       type="button"
                       onClick={() => setSidebarTab('participants')}
-                      className="text-xs font-semibold text-[#f97316] hover:underline cursor-pointer"
+                      className="text-xs font-semibold text-[#0284c7] dark:text-[#38bdf8] hover:underline cursor-pointer"
                     >
                       {isAr ? 'عرض الكل +' : 'View All +'}
                     </button>
                   </div>
                   <div className="grid grid-cols-3 gap-2">
                     <CircularRing
-                      value={3}
-                      max={5}
-                      displayText="3"
+                      value={activeActivitiesCount}
+                      max={Math.max(activities.length, 1)}
+                      displayText={String(activeActivitiesCount)}
                       label={isAr ? 'أنشطة نشطة' : 'Active'}
                     />
                     <CircularRing
                       value={pendingCount}
-                      max={10}
+                      max={Math.max(requests.length, 1)}
                       displayText={String(pendingCount)}
                       label={isAr ? 'طلبات قيد المراجعة' : 'Pending'}
                     />
                     <CircularRing
-                      value={42}
-                      max={60}
-                      displayText="42"
-                      label={isAr ? 'مشاركون أنشطتك' : 'Attendees'}
+                      value={totalParticipants}
+                      max={Math.max(totalCapacity, 1)}
+                      displayText={String(totalParticipants)}
+                      label={isAr ? 'المشاركون' : 'Attendees'}
                     />
                   </div>
                 </div>
 
                 {/* Recent Submissions */}
-                <div className="lg:col-span-4 rounded-2xl border border-slate-200/80 dark:border-cyan-400/35 bg-white/85 dark:bg-gradient-to-b dark:from-[#073058]/92 dark:via-[#052342]/94 dark:to-[#031931]/96 backdrop-blur-2xl shadow-[0_12px_36px_rgba(2,10,24,0.28)] dark:shadow-[0_18px_48px_rgba(2,10,24,0.55),inset_0_1px_0_rgba(56,189,248,0.22)] p-5">
+                <div className="lg:col-span-4 rounded-2xl erth-glass p-5 flex flex-col">
                   <div className="flex items-center justify-between mb-4">
-                    <h3 className="font-display font-bold text-sm text-slate-900 dark:text-white">
-                      {isAr ? 'آخر المشاركات والأنشطة' : 'Recent Activity Reports'}
+                    <h3 className="font-display font-bold text-sm text-[#08203a] dark:text-white">
+                      {isAr ? 'آخر الإعلانات والتقارير' : 'Recent Activity Reports'}
                     </h3>
                     <button
                       type="button"
                       onClick={() => setSidebarTab('news')}
-                      className="text-xs font-semibold text-[#f97316] hover:underline cursor-pointer"
+                      className="text-xs font-semibold text-[#0284c7] dark:text-[#38bdf8] hover:underline cursor-pointer"
                     >
                       {isAr ? 'عرض الكل +' : 'View All +'}
                     </button>
                   </div>
-                  <div className="space-y-3">
-                    {news.slice(0, 3).map((item) => (
-                      <div
-                        key={item.id}
-                        className="flex items-center gap-3 p-2 rounded-xl border border-slate-200 dark:border-cyan-400/25 bg-slate-50/90 dark:bg-[#041d38]/85"
-                      >
-                        <SafeImage
-                          src={item.image}
-                          alt={isAr ? item.title.ar : item.title.en}
-                          className="w-12 h-12 rounded-lg object-cover shrink-0"
-                        />
-                        <div className="min-w-0">
-                          <div className="text-xs font-bold text-slate-900 dark:text-white line-clamp-1">
-                            {isAr ? item.title.ar : item.title.en}
-                          </div>
-                          <div className="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums mt-0.5">
-                            {isAr ? item.date.ar : item.date.en}
+                  {news.length === 0 ? (
+                    <div className="flex-1 py-8 rounded-xl border border-dashed border-sky-900/20 dark:border-sky-300/25 flex items-center justify-center text-center text-xs text-slate-500 dark:text-sky-100/70 px-3">
+                      {isAr ? 'لا توجد تقارير أو أخبار منشورة حالياً.' : 'No reports or news published yet.'}
+                    </div>
+                  ) : (
+                    <div className="space-y-3">
+                      {news.slice(0, 3).map((item) => (
+                        <div
+                          key={item.id}
+                          className="flex items-center gap-3 p-2 rounded-xl erth-glass-subtle"
+                        >
+                          <SafeImage
+                            src={item.image}
+                            alt={isAr ? item.title.ar : item.title.en}
+                            className="w-12 h-12 rounded-lg object-cover shrink-0"
+                          />
+                          <div className="min-w-0">
+                            <div className="text-xs font-bold text-[#08203a] dark:text-white line-clamp-1">
+                              {isAr ? item.title.ar : item.title.en}
+                            </div>
+                            <div className="text-[11px] text-slate-500 dark:text-sky-100/60 tabular-nums mt-0.5">
+                              {isAr ? item.date.ar : item.date.en}
+                            </div>
                           </div>
                         </div>
-                      </div>
-                    ))}
-                  </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
 
                 {/* Assigned Current Activities */}
-                <div className="lg:col-span-4 rounded-2xl border border-slate-200/80 dark:border-cyan-400/35 bg-white/85 dark:bg-gradient-to-b dark:from-[#073058]/92 dark:via-[#052342]/94 dark:to-[#031931]/96 backdrop-blur-2xl shadow-[0_12px_36px_rgba(2,10,24,0.28)] dark:shadow-[0_18px_48px_rgba(2,10,24,0.55),inset_0_1px_0_rgba(56,189,248,0.22)] p-5">
+                <div className="lg:col-span-4 rounded-2xl erth-glass p-5">
                   <div className="flex items-center justify-between mb-4">
-                    <h3 className="font-display font-bold text-sm text-slate-900 dark:text-white">
+                    <h3 className="font-display font-bold text-sm text-[#08203a] dark:text-white">
                       {isAr ? 'الأنشطة الحالية' : 'Current Activities'}
                     </h3>
                     <button
                       type="button"
                       onClick={() => setSidebarTab('activities')}
-                      className="text-xs font-semibold text-[#f97316] hover:underline cursor-pointer"
+                      className="text-xs font-semibold text-[#0284c7] dark:text-[#38bdf8] hover:underline cursor-pointer"
                     >
                       {isAr ? 'عرض الكل +' : 'View All +'}
                     </button>
@@ -738,20 +821,20 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                     {activities.slice(0, 3).map((act) => (
                       <div
                         key={act.id}
-                        className="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200 dark:border-cyan-400/25 bg-slate-50/90 dark:bg-[#041d38]/85"
+                        className="flex items-center justify-between gap-2 p-2.5 rounded-xl erth-glass-subtle"
                       >
                         <div className="min-w-0">
-                          <div className="text-xs font-bold text-slate-900 dark:text-white line-clamp-1">
+                          <div className="text-xs font-bold text-[#08203a] dark:text-white line-clamp-1">
                             {isAr ? act.title.ar : act.title.en}
                           </div>
-                          <div className="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums mt-0.5">
+                          <div className="text-[11px] text-slate-500 dark:text-sky-100/60 tabular-nums mt-0.5">
                             {act.dateRange}
                           </div>
                         </div>
                         <button
                           type="button"
                           onClick={() => setSidebarTab('activities')}
-                          className="px-3 py-1.5 rounded-lg border border-[#f97316] text-[#f97316] hover:bg-[#f97316] hover:text-white text-xs font-bold transition-colors cursor-pointer shrink-0"
+                          className="px-3 py-1.5 rounded-lg border border-[#0284c7] dark:border-[#38bdf8] text-[#0284c7] dark:text-[#38bdf8] hover:bg-[#0284c7] hover:text-white text-xs font-bold transition-colors cursor-pointer shrink-0"
                         >
                           {isAr ? 'إدارة' : 'Manage'}
                         </button>
@@ -767,164 +850,176 @@ export const AccountPage: React.FC<AccountPageProps> = ({
           {sidebarTab === 'overview' && activeRole === 'admin' && (
             <>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div className="rounded-xl border border-slate-200/80 dark:border-cyan-400/35 bg-white/85 dark:bg-gradient-to-b dark:from-[#073058]/92 dark:to-[#031931]/96 backdrop-blur-xl shadow-[0_8px_24px_rgba(2,10,24,0.22)] dark:shadow-[0_12px_32px_rgba(2,10,24,0.48),inset_0_1px_0_rgba(56,189,248,0.2)] p-4 flex items-center justify-between">
+                <div className="rounded-xl erth-glass p-4 flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-orange-50 dark:bg-[#223042]/90 border border-orange-200 dark:border-sky-300/20 text-[#f97316] flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-lg bg-orange-500/12 dark:bg-white/10 border border-orange-500/30 dark:border-sky-300/25 text-[#f97316] dark:text-[#fb923c] flex items-center justify-center">
                       <Users className="w-5 h-5" />
                     </div>
-                    <span className="text-sm font-medium text-slate-600 dark:text-slate-300">
+                    <span className="text-sm font-medium text-slate-600 dark:text-sky-100/80">
                       {isAr ? 'إجمالي الأعضاء' : 'Total Members'}
                     </span>
                   </div>
-                  <span className="font-display font-extrabold text-2xl text-slate-900 dark:text-white tabular-nums">
-                    {243 + members.length}
+                  <span className="font-display font-extrabold text-2xl text-[#08203a] dark:text-white tabular-nums">
+                    {members.length}
                   </span>
                 </div>
 
-                <div className="rounded-xl border border-slate-200/80 dark:border-cyan-400/35 bg-white/85 dark:bg-gradient-to-b dark:from-[#073058]/92 dark:to-[#031931]/96 backdrop-blur-xl shadow-[0_8px_24px_rgba(2,10,24,0.22)] dark:shadow-[0_12px_32px_rgba(2,10,24,0.48),inset_0_1px_0_rgba(56,189,248,0.2)] p-4 flex items-center justify-between">
+                <div className="rounded-xl erth-glass p-4 flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-sky-500/15 text-sky-500 flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-lg bg-sky-500/15 text-[#0284c7] dark:text-[#38bdf8] flex items-center justify-center">
                       <Calendar className="w-5 h-5" />
                     </div>
-                    <span className="text-sm font-medium text-slate-600 dark:text-slate-300">
+                    <span className="text-sm font-medium text-slate-600 dark:text-sky-100/80">
                       {isAr ? 'الأنشطة الكلية' : 'Total Activities'}
                     </span>
                   </div>
-                  <span className="font-display font-extrabold text-2xl text-slate-900 dark:text-white tabular-nums">
-                    {activities.length + 2}
+                  <span className="font-display font-extrabold text-2xl text-[#08203a] dark:text-white tabular-nums">
+                    {activities.length}
                   </span>
                 </div>
 
-                <div className="rounded-xl border border-slate-200/80 dark:border-cyan-400/35 bg-white/85 dark:bg-gradient-to-b dark:from-[#073058]/92 dark:to-[#031931]/96 backdrop-blur-xl shadow-[0_8px_24px_rgba(2,10,24,0.22)] dark:shadow-[0_12px_32px_rgba(2,10,24,0.48),inset_0_1px_0_rgba(56,189,248,0.2)] p-4 flex items-center justify-between">
+                <div className="rounded-xl erth-glass p-4 flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-orange-50 dark:bg-[#223042]/90 border border-orange-200 dark:border-sky-300/20 text-[#f97316] flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-lg bg-orange-500/12 dark:bg-white/10 border border-orange-500/30 dark:border-sky-300/25 text-[#f97316] dark:text-[#fb923c] flex items-center justify-center">
                       <Megaphone className="w-5 h-5" />
                     </div>
-                    <span className="text-sm font-medium text-slate-600 dark:text-slate-300">
+                    <span className="text-sm font-medium text-slate-600 dark:text-sky-100/80">
                       {isAr ? 'الأخبار والإعلانات' : 'News & Posts'}
                     </span>
                   </div>
-                  <span className="font-display font-extrabold text-2xl text-slate-900 dark:text-white tabular-nums">
-                    {news.length + 14}
+                  <span className="font-display font-extrabold text-2xl text-[#08203a] dark:text-white tabular-nums">
+                    {news.length}
                   </span>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
                 {/* Site Analytics */}
-                <div className="lg:col-span-4 rounded-2xl border border-slate-200/80 dark:border-cyan-400/35 bg-white/85 dark:bg-gradient-to-b dark:from-[#073058]/92 dark:via-[#052342]/94 dark:to-[#031931]/96 backdrop-blur-2xl shadow-[0_12px_36px_rgba(2,10,24,0.28)] dark:shadow-[0_18px_48px_rgba(2,10,24,0.55),inset_0_1px_0_rgba(56,189,248,0.22)] p-5">
-                  <h3 className="font-display font-bold text-sm text-slate-900 dark:text-white mb-5">
+                <div className="lg:col-span-4 rounded-2xl erth-glass p-5">
+                  <h3 className="font-display font-bold text-sm text-[#08203a] dark:text-white mb-5">
                     {isAr ? 'إحصائيات الموقع' : 'Site Analytics'}
                   </h3>
                   <div className="grid grid-cols-2 gap-4">
                     <CircularRing
-                      value={78}
+                      value={participationRate}
                       max={100}
-                      displayText="78%"
-                      label={isAr ? 'معدل المشاركة' : 'Participation Rate'}
+                      displayText={`${participationRate}%`}
+                      label={isAr ? 'نسبة الإشغال' : 'Participation Rate'}
                     />
                     <CircularRing
-                      value={8}
-                      max={12}
-                      displayText="8"
+                      value={activeActivitiesCount}
+                      max={Math.max(activities.length, 1)}
+                      displayText={String(activeActivitiesCount)}
                       label={isAr ? 'أنشطة نشطة' : 'Active Programs'}
                     />
                   </div>
                 </div>
 
                 {/* Recent News */}
-                <div className="lg:col-span-4 rounded-2xl border border-slate-200/80 dark:border-cyan-400/35 bg-white/85 dark:bg-gradient-to-b dark:from-[#073058]/92 dark:via-[#052342]/94 dark:to-[#031931]/96 backdrop-blur-2xl shadow-[0_12px_36px_rgba(2,10,24,0.28)] dark:shadow-[0_18px_48px_rgba(2,10,24,0.55),inset_0_1px_0_rgba(56,189,248,0.22)] p-5">
+                <div className="lg:col-span-4 rounded-2xl erth-glass p-5 flex flex-col">
                   <div className="flex items-center justify-between mb-4">
-                    <h3 className="font-display font-bold text-sm text-slate-900 dark:text-white">
+                    <h3 className="font-display font-bold text-sm text-[#08203a] dark:text-white">
                       {isAr ? 'أحدث الأخبار' : 'Latest News'}
                     </h3>
                     <button
                       type="button"
                       onClick={() => setSidebarTab('news')}
-                      className="text-xs font-semibold text-[#f97316] hover:underline cursor-pointer"
+                      className="text-xs font-semibold text-[#0284c7] dark:text-[#38bdf8] hover:underline cursor-pointer"
                     >
                       {isAr ? 'عرض الكل +' : 'View All +'}
                     </button>
                   </div>
-                  <div className="space-y-3">
-                    {news.slice(0, 3).map((item) => (
-                      <div
-                        key={item.id}
-                        className="flex items-center gap-3 p-2 rounded-xl border border-slate-200 dark:border-cyan-400/25 bg-slate-50/90 dark:bg-[#041d38]/85"
-                      >
-                        <SafeImage
-                          src={item.image}
-                          alt={isAr ? item.title.ar : item.title.en}
-                          className="w-11 h-11 rounded-lg object-cover shrink-0"
-                        />
-                        <div className="min-w-0">
-                          <div className="text-xs font-bold text-slate-900 dark:text-white line-clamp-1">
-                            {isAr ? item.title.ar : item.title.en}
-                          </div>
-                          <div className="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
-                            {isAr ? item.date.ar : item.date.en}
+                  {news.length === 0 ? (
+                    <div className="flex-1 py-8 rounded-xl border border-dashed border-sky-900/20 dark:border-sky-300/25 flex items-center justify-center text-center text-xs text-slate-500 dark:text-sky-100/70 px-3">
+                      {isAr ? 'لا توجد أخبار منشورة حالياً.' : 'No news articles published yet.'}
+                    </div>
+                  ) : (
+                    <div className="space-y-3">
+                      {news.slice(0, 3).map((item) => (
+                        <div
+                          key={item.id}
+                          className="flex items-center gap-3 p-2 rounded-xl erth-glass-subtle"
+                        >
+                          <SafeImage
+                            src={item.image}
+                            alt={isAr ? item.title.ar : item.title.en}
+                            className="w-11 h-11 rounded-lg object-cover shrink-0"
+                          />
+                          <div className="min-w-0">
+                            <div className="text-xs font-bold text-[#08203a] dark:text-white line-clamp-1">
+                              {isAr ? item.title.ar : item.title.en}
+                            </div>
+                            <div className="text-[11px] text-slate-500 dark:text-sky-100/60 tabular-nums">
+                              {isAr ? item.date.ar : item.date.en}
+                            </div>
                           </div>
                         </div>
-                      </div>
-                    ))}
-                  </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
 
-                {/* Recent Requests with Interactive Actions */}
-                <div className="lg:col-span-4 rounded-2xl border border-slate-200/80 dark:border-cyan-400/35 bg-white/85 dark:bg-gradient-to-b dark:from-[#073058]/92 dark:via-[#052342]/94 dark:to-[#031931]/96 backdrop-blur-2xl shadow-[0_12px_36px_rgba(2,10,24,0.28)] dark:shadow-[0_18px_48px_rgba(2,10,24,0.55),inset_0_1px_0_rgba(56,189,248,0.22)] p-5">
+                {/* Recent Requests */}
+                <div className="lg:col-span-4 rounded-2xl erth-glass p-5 flex flex-col">
                   <div className="flex items-center justify-between mb-4">
-                    <h3 className="font-display font-bold text-sm text-slate-900 dark:text-white">
+                    <h3 className="font-display font-bold text-sm text-[#08203a] dark:text-white">
                       {isAr ? 'الطلبات الأخيرة' : 'Recent Requests'}
                     </h3>
                     <button
                       type="button"
                       onClick={() => setSidebarTab('requests')}
-                      className="text-xs font-semibold text-[#f97316] hover:underline cursor-pointer"
+                      className="text-xs font-semibold text-[#0284c7] dark:text-[#38bdf8] hover:underline cursor-pointer"
                     >
                       {isAr ? 'عرض الكل +' : 'View All +'}
                     </button>
                   </div>
-                  <div className="space-y-2.5">
-                    {requests.slice(0, 3).map((req) => (
-                      <div
-                        key={req.id}
-                        className="rounded-xl border border-slate-200 dark:border-cyan-400/25 bg-slate-50/90 dark:bg-[#041d38]/85 px-3 py-2 flex items-center justify-between gap-2"
-                      >
-                        <div className="flex items-center gap-2.5 min-w-0">
-                          <AvatarIllustration
-                            name={isAr ? req.applicantName.ar : req.applicantName.en}
-                            gender={req.gender}
-                            size="sm"
-                          />
-                          <div className="min-w-0">
-                            <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
-                              {isAr ? req.applicantName.ar : req.applicantName.en}
-                            </div>
-                            <div className="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
-                              {req.date}
+                  {requests.length === 0 ? (
+                    <div className="flex-1 py-8 rounded-xl border border-dashed border-sky-900/20 dark:border-sky-300/25 flex items-center justify-center text-center text-xs text-slate-500 dark:text-sky-100/70 px-3">
+                      {isAr ? 'لا توجد طلبات تسجيل مسجلة حالياً.' : 'No requests submitted yet.'}
+                    </div>
+                  ) : (
+                    <div className="space-y-2.5">
+                      {requests.slice(0, 3).map((req) => (
+                        <div
+                          key={req.id}
+                          className="rounded-xl erth-glass-subtle px-3 py-2 flex items-center justify-between gap-2"
+                        >
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <AvatarIllustration
+                              name={isAr ? req.applicantName.ar : req.applicantName.en}
+                              gender={req.gender}
+                              size="sm"
+                            />
+                            <div className="min-w-0">
+                              <div className="text-xs font-bold text-[#08203a] dark:text-white truncate">
+                                {isAr ? req.applicantName.ar : req.applicantName.en}
+                              </div>
+                              <div className="text-[11px] text-slate-500 dark:text-sky-100/60 tabular-nums">
+                                {req.date}
+                              </div>
                             </div>
                           </div>
+                          {renderStatusBadge(req.status)}
                         </div>
-                        {renderStatusBadge(req.status)}
-                      </div>
-                    ))}
-                  </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
               </div>
 
-              {/* Admin Quick Actions Row (matching Screenshot 5 bottom left) */}
-              <div className="rounded-2xl border border-slate-200/80 dark:border-cyan-400/35 bg-white/85 dark:bg-gradient-to-b dark:from-[#073058]/92 dark:via-[#052342]/94 dark:to-[#031931]/96 backdrop-blur-2xl shadow-[0_12px_36px_rgba(2,10,24,0.28)] dark:shadow-[0_18px_48px_rgba(2,10,24,0.55),inset_0_1px_0_rgba(56,189,248,0.22)] p-5">
-                <h3 className="font-display font-bold text-sm text-slate-900 dark:text-white mb-4">
+              {/* Admin Quick Actions Row */}
+              <div className="rounded-2xl erth-glass p-5">
+                <h3 className="font-display font-bold text-sm text-[#08203a] dark:text-white mb-4">
                   {isAr ? 'إدارة سريعة' : 'Quick Management'}
                 </h3>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   <button
                     type="button"
                     onClick={() => setModalMode('news')}
-                    className="rounded-xl border border-slate-200 dark:border-cyan-400/25 bg-slate-50/90 dark:bg-[#041d38]/85 hover:border-[#f97316] p-4 flex flex-col items-center gap-2 text-center transition-colors cursor-pointer"
+                    className="rounded-xl erth-glass-subtle hover:border-[#f97316] dark:hover:border-[#fb923c] p-4 flex flex-col items-center gap-2 text-center transition-colors cursor-pointer"
                   >
-                    <Megaphone className="w-6 h-6 text-[#f97316]" />
-                    <span className="text-xs font-bold text-slate-900 dark:text-white">
+                    <Megaphone className="w-6 h-6 text-[#f97316] dark:text-[#fb923c]" />
+                    <span className="text-xs font-bold text-[#08203a] dark:text-white">
                       {isAr ? 'نشر خبر / إعلان' : 'Publish News'}
                     </span>
                   </button>
@@ -932,10 +1027,10 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                   <button
                     type="button"
                     onClick={() => setModalMode('activity')}
-                    className="rounded-xl border border-slate-200 dark:border-cyan-400/25 bg-slate-50/90 dark:bg-[#041d38]/85 hover:border-[#f97316] p-4 flex flex-col items-center gap-2 text-center transition-colors cursor-pointer"
+                    className="rounded-xl erth-glass-subtle hover:border-[#f97316] dark:hover:border-[#fb923c] p-4 flex flex-col items-center gap-2 text-center transition-colors cursor-pointer"
                   >
-                    <Calendar className="w-6 h-6 text-[#f97316]" />
-                    <span className="text-xs font-bold text-slate-900 dark:text-white">
+                    <Calendar className="w-6 h-6 text-[#f97316] dark:text-[#fb923c]" />
+                    <span className="text-xs font-bold text-[#08203a] dark:text-white">
                       {isAr ? 'إضافة نشاط جديد' : 'Add Activity'}
                     </span>
                   </button>
@@ -943,10 +1038,10 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                   <button
                     type="button"
                     onClick={() => setModalMode('member')}
-                    className="rounded-xl border border-slate-200 dark:border-cyan-400/25 bg-slate-50/90 dark:bg-[#041d38]/85 hover:border-[#f97316] p-4 flex flex-col items-center gap-2 text-center transition-colors cursor-pointer"
+                    className="rounded-xl erth-glass-subtle hover:border-[#f97316] dark:hover:border-[#fb923c] p-4 flex flex-col items-center gap-2 text-center transition-colors cursor-pointer"
                   >
-                    <UserPlus className="w-6 h-6 text-[#f97316]" />
-                    <span className="text-xs font-bold text-slate-900 dark:text-white">
+                    <UserPlus className="w-6 h-6 text-[#f97316] dark:text-[#fb923c]" />
+                    <span className="text-xs font-bold text-[#08203a] dark:text-white">
                       {isAr ? 'إضافة عضو جديد' : 'Add Member'}
                     </span>
                   </button>
@@ -954,10 +1049,10 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                   <button
                     type="button"
                     onClick={() => setSidebarTab('requests')}
-                    className="rounded-xl border border-slate-200 dark:border-cyan-400/25 bg-slate-50/90 dark:bg-[#041d38]/85 hover:border-[#f97316] p-4 flex flex-col items-center gap-2 text-center transition-colors cursor-pointer"
+                    className="rounded-xl erth-glass-subtle hover:border-[#f97316] dark:hover:border-[#fb923c] p-4 flex flex-col items-center gap-2 text-center transition-colors cursor-pointer"
                   >
-                    <ClipboardList className="w-6 h-6 text-[#f97316]" />
-                    <span className="text-xs font-bold text-slate-900 dark:text-white">
+                    <ClipboardList className="w-6 h-6 text-[#f97316] dark:text-[#fb923c]" />
+                    <span className="text-xs font-bold text-[#08203a] dark:text-white">
                       {isAr ? 'مراجعة الطلبات' : 'Review Requests'}
                     </span>
                   </button>
@@ -968,123 +1063,154 @@ export const AccountPage: React.FC<AccountPageProps> = ({
 
           {/* SUB-VIEWS FOR SIDEBAR NAVIGATION */}
           {sidebarTab === 'profile' && (
-            <div className="rounded-2xl border border-slate-200/80 dark:border-cyan-400/35 bg-white/85 dark:bg-gradient-to-b dark:from-[#073058]/92 dark:via-[#052342]/94 dark:to-[#031931]/96 backdrop-blur-2xl shadow-[0_12px_36px_rgba(2,10,24,0.28)] dark:shadow-[0_18px_48px_rgba(2,10,24,0.55),inset_0_1px_0_rgba(56,189,248,0.22)] p-6 space-y-5">
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pb-5 border-b border-slate-200 dark:border-sky-400/20">
-                <div className="flex items-center gap-4">
-                  <ErthLogo size="md" />
-                  <div>
-                    <h3 className="font-display font-bold text-lg text-slate-900 dark:text-white">
-                      {isAr ? 'بطاقة العضوية الرقمية — نادي إرث' : 'Erth Club Digital ID'}
-                    </h3>
-                    <p className="text-xs text-slate-500 dark:text-sky-200/70 tabular-nums">
-                      {isAr ? 'رقم العضوية: ERTH-2025-0148' : 'Member ID: ERTH-2025-0148'}
-                    </p>
+            <div className="rounded-2xl erth-glass p-6 space-y-5">
+              {matchedMember ? (
+                <>
+                  <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pb-5 border-b border-sky-900/10 dark:border-sky-300/18">
+                    <div className="flex items-center gap-4">
+                      <ErthLogo size="md" />
+                      <div>
+                        <h3 className="font-display font-bold text-lg text-[#08203a] dark:text-white">
+                          {isAr ? 'بطاقة العضوية الرقمية — نادي إرث' : 'Erth Club Digital ID'}
+                        </h3>
+                        <p className="text-xs text-slate-500 dark:text-sky-100/70 tabular-nums">
+                          {isAr ? `تاريخ الانضمام: ${matchedMember.joinedDate}` : `Joined: ${matchedMember.joinedDate}`}
+                        </p>
+                      </div>
+                    </div>
+                    <span className="px-3 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-bold">
+                      {isAr ? 'عضوية نشطة' : 'Active Membership'}
+                    </span>
                   </div>
-                </div>
-                <span className="px-3 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-bold">
-                  {isAr ? 'عضوية نشطة' : 'Active Membership'}
-                </span>
-              </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-                <div className="p-4 rounded-xl bg-slate-50/90 dark:bg-[#041d38]/85 border border-slate-200 dark:border-cyan-400/25">
-                  <div className="text-xs text-slate-500 dark:text-[#9cb8d4]">
-                    {isAr ? 'الاسم الكامل' : 'Full Name'}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                    <div className="p-4 rounded-xl erth-glass-subtle">
+                      <div className="text-xs text-slate-500 dark:text-sky-100/70">
+                        {isAr ? 'الاسم الكامل' : 'Full Name'}
+                      </div>
+                      <div className="font-bold mt-1 text-[#08203a] dark:text-white">
+                        {isAr ? matchedMember.name.ar : matchedMember.name.en}
+                      </div>
+                    </div>
+                    <div className="p-4 rounded-xl erth-glass-subtle">
+                      <div className="text-xs text-slate-500 dark:text-sky-100/70">
+                        {isAr ? 'اللجنة' : 'Committee'}
+                      </div>
+                      <div className="font-bold mt-1 text-[#0284c7] dark:text-[#38bdf8]">
+                        {isAr ? matchedMember.committee.ar : matchedMember.committee.en}
+                      </div>
+                    </div>
                   </div>
-                  <div className="font-bold mt-1 text-slate-900 dark:text-white">
-                    {isAr ? 'أحمد محمد العتيبي' : 'Ahmed Mohammed Al-Otaibi'}
-                  </div>
+                </>
+              ) : (
+                <div className="py-8 text-center flex flex-col items-center gap-3">
+                  <ErthLogo size="md" />
+                  <h3 className="font-display font-bold text-lg text-[#08203a] dark:text-white">
+                    {isAr ? 'لم تُصدر بطاقة عضوية بعد' : 'No Membership Profile Yet'}
+                  </h3>
+                  <p className="text-sm text-slate-600 dark:text-sky-100/80 max-w-md">
+                    {isAr
+                      ? 'قدّم طلب الانضمام عبر استمارة العضوية لإدراج بياناتك في سجل أعضاء نادي إرث.'
+                      : 'Submit the membership application form to create your profile and digital club card.'}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('membership')}
+                    className="mt-1 px-6 py-2.5 rounded-full bg-gradient-to-l from-[#f97316] to-[#ea580c] hover:from-[#fb923c] hover:to-[#f97316] text-white text-xs font-bold shadow-[0_6px_22px_rgba(249,115,22,0.4)] cursor-pointer"
+                  >
+                    {isAr ? 'تقديم طلب العضوية' : 'Apply for Membership'}
+                  </button>
                 </div>
-                <div className="p-4 rounded-xl bg-slate-50/90 dark:bg-[#041d38]/85 border border-slate-200 dark:border-cyan-400/25">
-                  <div className="text-xs text-slate-500 dark:text-[#9cb8d4]">
-                    {isAr ? 'اللجنة' : 'Committee'}
-                  </div>
-                  <div className="font-bold mt-1 text-[#f97316]">
-                    {isAr ? 'اللجنة الثقافية والتقنية' : 'Cultural & Tech Committee'}
-                  </div>
-                </div>
-              </div>
+              )}
             </div>
           )}
 
           {sidebarTab === 'requests' && (
-            <div className="rounded-2xl border border-slate-200/80 dark:border-cyan-400/35 bg-white/85 dark:bg-gradient-to-b dark:from-[#073058]/92 dark:via-[#052342]/94 dark:to-[#031931]/96 backdrop-blur-2xl shadow-[0_12px_36px_rgba(2,10,24,0.28)] dark:shadow-[0_18px_48px_rgba(2,10,24,0.55),inset_0_1px_0_rgba(56,189,248,0.22)] p-6">
+            <div className="rounded-2xl erth-glass p-6">
               <div className="flex items-center justify-between mb-4">
-                <h3 className="font-display font-bold text-lg text-slate-900 dark:text-white">
+                <h3 className="font-display font-bold text-lg text-[#08203a] dark:text-white">
                   {isAr ? 'إدارة طلبات التسجيل' : 'Enrollment Requests'}
                 </h3>
-                <span className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+                <span className="text-xs text-slate-500 dark:text-sky-100/70 tabular-nums">
                   {requests.length} {isAr ? 'طلبات' : 'requests'}
                 </span>
               </div>
-              <div className="space-y-3">
-                {requests.map((req) => (
-                  <div
-                    key={req.id}
-                    className="rounded-xl border border-slate-200 dark:border-cyan-400/25 bg-slate-50/90 dark:bg-[#041d38]/85 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-                  >
-                    <div className="flex items-center gap-3">
-                      <AvatarIllustration
-                        name={isAr ? req.applicantName.ar : req.applicantName.en}
-                        gender={req.gender}
-                        size="sm"
-                      />
-                      <div>
-                        <div className="font-bold text-sm text-slate-900 dark:text-white">
-                          {isAr ? req.applicantName.ar : req.applicantName.en}
-                        </div>
-                        <div className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
-                          {isAr ? req.activityTitle.ar : req.activityTitle.en} · {req.date}
+              {requests.length === 0 ? (
+                <div className="py-10 rounded-xl border border-dashed border-sky-900/20 dark:border-sky-300/25 text-center text-sm text-slate-500 dark:text-sky-100/75">
+                  {isAr
+                    ? 'لا توجد طلبات تسجيل حالياً. ستظهر الطلبات هنا فور التسجيل في أي نشاط.'
+                    : 'No enrollment requests yet. Submitted activity registrations will appear here.'}
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  {requests.map((req) => (
+                    <div
+                      key={req.id}
+                      className="rounded-xl erth-glass-subtle p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                    >
+                      <div className="flex items-center gap-3">
+                        <AvatarIllustration
+                          name={isAr ? req.applicantName.ar : req.applicantName.en}
+                          gender={req.gender}
+                          size="sm"
+                        />
+                        <div>
+                          <div className="font-bold text-sm text-[#08203a] dark:text-white">
+                            {isAr ? req.applicantName.ar : req.applicantName.en}
+                          </div>
+                          <div className="text-xs text-slate-500 dark:text-sky-100/65 tabular-nums">
+                            {isAr ? req.activityTitle.ar : req.activityTitle.en} · {req.date}
+                          </div>
                         </div>
                       </div>
-                    </div>
 
-                    <div className="flex items-center gap-2">
-                      {renderStatusBadge(req.status)}
-                      {activeRole !== 'member' && (
-                        <>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              onUpdateRequestStatus(req.id, 'approved');
-                              showFeedback(isAr ? 'تم قبول الطلب.' : 'Request approved.');
-                            }}
-                            title={isAr ? 'قبول' : 'Approve'}
-                            className="p-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer"
-                          >
-                            <Check className="w-4 h-4" />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              onUpdateRequestStatus(req.id, 'rejected');
-                              showFeedback(isAr ? 'تم رفض الطلب.' : 'Request declined.');
-                            }}
-                            title={isAr ? 'رفض' : 'Decline'}
-                            className="p-2 rounded-lg bg-slate-600 hover:bg-red-600 text-white cursor-pointer"
-                          >
-                            <X className="w-4 h-4" />
-                          </button>
-                        </>
-                      )}
+                      <div className="flex items-center gap-2">
+                        {renderStatusBadge(req.status)}
+                        {activeRole !== 'member' && (
+                          <>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                onUpdateRequestStatus(req.id, 'approved');
+                                showFeedback(isAr ? 'تم قبول الطلب.' : 'Request approved.');
+                              }}
+                              title={isAr ? 'قبول' : 'Approve'}
+                              className="p-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white cursor-pointer"
+                            >
+                              <Check className="w-4 h-4" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                onUpdateRequestStatus(req.id, 'rejected');
+                                showFeedback(isAr ? 'تم رفض الطلب.' : 'Request declined.');
+                              }}
+                              title={isAr ? 'رفض' : 'Decline'}
+                              className="p-2 rounded-lg bg-slate-600 hover:bg-red-600 text-white cursor-pointer"
+                            >
+                              <X className="w-4 h-4" />
+                            </button>
+                          </>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                ))}
-              </div>
+                  ))}
+                </div>
+              )}
             </div>
           )}
 
           {sidebarTab === 'activities' && (
-            <div className="rounded-2xl border border-slate-200/80 dark:border-cyan-400/35 bg-white/85 dark:bg-gradient-to-b dark:from-[#073058]/92 dark:via-[#052342]/94 dark:to-[#031931]/96 backdrop-blur-2xl shadow-[0_12px_36px_rgba(2,10,24,0.28)] dark:shadow-[0_18px_48px_rgba(2,10,24,0.55),inset_0_1px_0_rgba(56,189,248,0.22)] p-6">
+            <div className="rounded-2xl erth-glass p-6">
               <div className="flex items-center justify-between mb-4">
-                <h3 className="font-display font-bold text-lg text-slate-900 dark:text-white">
+                <h3 className="font-display font-bold text-lg text-[#08203a] dark:text-white">
                   {isAr ? 'الأنشطة الحالية والمسندة' : 'Club Activities'}
                 </h3>
                 {activeRole !== 'member' && (
                   <button
                     type="button"
                     onClick={() => setModalMode('activity')}
-                    className="px-4 py-2 rounded-lg bg-[#f97316] hover:bg-[#ff7f24] text-white shadow-[0_6px_20px_rgba(249,115,22,0.45)] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                    className="px-4 py-2 rounded-lg bg-gradient-to-l from-[#f97316] to-[#ea580c] hover:from-[#fb923c] hover:to-[#f97316] text-white shadow-[0_6px_20px_rgba(249,115,22,0.35)] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     <Plus className="w-4 h-4" />
                     <span>{isAr ? 'إضافة نشاط' : 'Add Activity'}</span>
@@ -1096,7 +1222,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                 {activities.map((act) => (
                   <div
                     key={act.id}
-                    className="rounded-xl border border-slate-200 dark:border-cyan-400/25 bg-slate-50/90 dark:bg-[#041d38]/85 p-4 flex items-center gap-4"
+                    className="rounded-xl erth-glass-subtle p-4 flex items-center gap-4"
                   >
                     <SafeImage
                       src={act.image}
@@ -1104,10 +1230,10 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                       className="w-20 h-16 rounded-lg object-cover shrink-0"
                     />
                     <div className="flex-1 min-w-0">
-                      <div className="font-bold text-sm text-slate-900 dark:text-white truncate">
+                      <div className="font-bold text-sm text-[#08203a] dark:text-white truncate">
                         {isAr ? act.title.ar : act.title.en}
                       </div>
-                      <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
+                      <div className="text-xs text-slate-500 dark:text-sky-100/65 mt-0.5 tabular-nums">
                         {act.dateRange} · {act.participantsCount}/{act.capacity}
                       </div>
                     </div>
@@ -1118,9 +1244,9 @@ export const AccountPage: React.FC<AccountPageProps> = ({
           )}
 
           {(sidebarTab === 'members' || sidebarTab === 'participants' || sidebarTab === 'permissions') && (
-            <div className="rounded-2xl border border-slate-200/80 dark:border-cyan-400/35 bg-white/85 dark:bg-gradient-to-b dark:from-[#073058]/92 dark:via-[#052342]/94 dark:to-[#031931]/96 backdrop-blur-2xl shadow-[0_12px_36px_rgba(2,10,24,0.28)] dark:shadow-[0_18px_48px_rgba(2,10,24,0.55),inset_0_1px_0_rgba(56,189,248,0.22)] p-6">
+            <div className="rounded-2xl erth-glass p-6">
               <div className="flex items-center justify-between mb-4">
-                <h3 className="font-display font-bold text-lg text-slate-900 dark:text-white">
+                <h3 className="font-display font-bold text-lg text-[#08203a] dark:text-white">
                   {sidebarTab === 'permissions'
                     ? isAr
                       ? 'صلاحيات الحسابات'
@@ -1133,7 +1259,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                   <button
                     type="button"
                     onClick={() => setModalMode('member')}
-                    className="px-4 py-2 rounded-lg bg-[#f97316] hover:bg-[#ff7f24] text-white shadow-[0_6px_20px_rgba(249,115,22,0.45)] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                    className="px-4 py-2 rounded-lg bg-gradient-to-l from-[#f97316] to-[#ea580c] hover:from-[#fb923c] hover:to-[#f97316] text-white shadow-[0_6px_20px_rgba(249,115,22,0.35)] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     <UserPlus className="w-4 h-4" />
                     <span>{isAr ? 'إضافة عضو' : 'Add Member'}</span>
@@ -1141,117 +1267,133 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                 )}
               </div>
 
-              <div className="overflow-x-auto">
-                <table className="w-full text-sm text-start">
-                  <thead>
-                    <tr className="border-b border-slate-200 dark:border-sky-400/20 text-xs text-slate-500 dark:text-sky-200/75">
-                      <th className="py-2.5 px-3 text-start">{isAr ? 'الاسم' : 'Name'}</th>
-                      <th className="py-2.5 px-3 text-start">{isAr ? 'اللجنة' : 'Committee'}</th>
-                      <th className="py-2.5 px-3 text-start">{isAr ? 'الدور' : 'Role'}</th>
-                      <th className="py-2.5 px-3 text-start">{isAr ? 'تاريخ الانضمام' : 'Joined'}</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-200 dark:divide-sky-400/15">
-                    {members.map((m, idx) => (
-                      <tr key={m.id}>
-                        <td className="py-3 px-3 flex items-center gap-2.5">
-                          <AvatarIllustration
-                            name={isAr ? m.name.ar : m.name.en}
-                            gender={m.gender}
-                            variant={idx}
-                            size="sm"
-                          />
-                          <div>
-                            <div className="font-bold text-slate-900 dark:text-white">
-                              {isAr ? m.name.ar : m.name.en}
-                            </div>
-                            <div className="text-xs text-slate-500 font-mono">{m.email}</div>
-                          </div>
-                        </td>
-                        <td className="py-3 px-3 text-slate-600 dark:text-slate-300">
-                          {isAr ? m.committee.ar : m.committee.en}
-                        </td>
-                        <td className="py-3 px-3 font-semibold text-[#f97316]">
-                          {m.role === 'admin'
-                            ? isAr
-                              ? 'مدير الموقع'
-                              : 'Admin'
-                            : m.role === 'supervisor'
-                              ? isAr
-                                ? 'مشرف نشاط'
-                                : 'Supervisor'
-                              : isAr
-                                ? 'عضو'
-                                : 'Member'}
-                        </td>
-                        <td className="py-3 px-3 text-xs text-slate-500 tabular-nums">
-                          {m.joinedDate}
-                        </td>
+              {members.length === 0 ? (
+                <div className="py-10 rounded-xl border border-dashed border-sky-900/20 dark:border-sky-300/25 text-center text-sm text-slate-500 dark:text-sky-100/75">
+                  {isAr
+                    ? 'لا يوجد أعضاء مسجلون حالياً.'
+                    : 'No registered members yet.'}
+                </div>
+              ) : (
+                <div className="overflow-x-auto">
+                  <table className="w-full text-sm text-start">
+                    <thead>
+                      <tr className="border-b border-sky-900/10 dark:border-sky-300/18 text-xs text-slate-500 dark:text-sky-200/75">
+                        <th className="py-2.5 px-3 text-start">{isAr ? 'الاسم' : 'Name'}</th>
+                        <th className="py-2.5 px-3 text-start">{isAr ? 'اللجنة' : 'Committee'}</th>
+                        <th className="py-2.5 px-3 text-start">{isAr ? 'الدور' : 'Role'}</th>
+                        <th className="py-2.5 px-3 text-start">{isAr ? 'تاريخ الانضمام' : 'Joined'}</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                    </thead>
+                    <tbody className="divide-y divide-sky-900/10 dark:divide-sky-300/18">
+                      {members.map((m, idx) => (
+                        <tr key={m.id}>
+                          <td className="py-3 px-3 flex items-center gap-2.5">
+                            <AvatarIllustration
+                              name={isAr ? m.name.ar : m.name.en}
+                              gender={m.gender}
+                              variant={idx}
+                              size="sm"
+                            />
+                            <div>
+                              <div className="font-bold text-[#08203a] dark:text-white">
+                                {isAr ? m.name.ar : m.name.en}
+                              </div>
+                              <div className="text-xs text-slate-500 dark:text-sky-100/65 font-mono">{m.email}</div>
+                            </div>
+                          </td>
+                          <td className="py-3 px-3 text-slate-600 dark:text-sky-50/85">
+                            {isAr ? m.committee.ar : m.committee.en}
+                          </td>
+                          <td className="py-3 px-3 font-semibold text-[#f97316] dark:text-[#fb923c]">
+                            {m.role === 'admin'
+                              ? isAr
+                                ? 'مدير الموقع'
+                                : 'Admin'
+                              : m.role === 'supervisor'
+                                ? isAr
+                                  ? 'مشرف نشاط'
+                                  : 'Supervisor'
+                                : isAr
+                                  ? 'عضو'
+                                  : 'Member'}
+                          </td>
+                          <td className="py-3 px-3 text-xs text-slate-500 dark:text-sky-100/65 tabular-nums">
+                            {m.joinedDate}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
             </div>
           )}
 
           {sidebarTab === 'news' && (
-            <div className="rounded-2xl border border-slate-200/80 dark:border-cyan-400/35 bg-white/85 dark:bg-gradient-to-b dark:from-[#073058]/92 dark:via-[#052342]/94 dark:to-[#031931]/96 backdrop-blur-2xl shadow-[0_12px_36px_rgba(2,10,24,0.28)] dark:shadow-[0_18px_48px_rgba(2,10,24,0.55),inset_0_1px_0_rgba(56,189,248,0.22)] p-6">
+            <div className="rounded-2xl erth-glass p-6">
               <div className="flex items-center justify-between mb-4">
-                <h3 className="font-display font-bold text-lg text-slate-900 dark:text-white">
+                <h3 className="font-display font-bold text-lg text-[#08203a] dark:text-white">
                   {isAr ? 'الإعلانات والأخبار' : 'News & Announcements'}
                 </h3>
                 {activeRole !== 'member' && (
                   <button
                     type="button"
                     onClick={() => setModalMode('news')}
-                    className="px-4 py-2 rounded-lg bg-[#f97316] hover:bg-[#ff7f24] text-white shadow-[0_6px_20px_rgba(249,115,22,0.45)] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                    className="px-4 py-2 rounded-lg bg-gradient-to-l from-[#f97316] to-[#ea580c] hover:from-[#fb923c] hover:to-[#f97316] text-white shadow-[0_6px_20px_rgba(249,115,22,0.35)] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     <Plus className="w-4 h-4" />
                     <span>{isAr ? 'نشر خبر جديد' : 'Publish News'}</span>
                   </button>
                 )}
               </div>
-              <div className="space-y-3">
-                {news.map((item) => (
-                  <div
-                    key={item.id}
-                    className="rounded-xl border border-slate-200 dark:border-cyan-400/25 bg-slate-50/90 dark:bg-[#041d38]/85 p-4 flex items-center justify-between gap-4"
-                  >
-                    <div className="flex items-center gap-3">
-                      <SafeImage
-                        src={item.image}
-                        alt={isAr ? item.title.ar : item.title.en}
-                        className="w-16 h-12 rounded-lg object-cover shrink-0"
-                      />
-                      <div>
-                        <div className="font-bold text-sm text-slate-900 dark:text-white">
-                          {isAr ? item.title.ar : item.title.en}
-                        </div>
-                        <div className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
-                          {isAr ? item.categoryLabel.ar : item.categoryLabel.en} · {isAr ? item.date.ar : item.date.en}
+              {news.length === 0 ? (
+                <div className="py-10 rounded-xl border border-dashed border-sky-900/20 dark:border-sky-300/25 text-center text-sm text-slate-500 dark:text-sky-100/75">
+                  {isAr
+                    ? 'لا توجد أخبار أو إعلانات منشورة حالياً.'
+                    : 'No news or announcements published yet.'}
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  {news.map((item) => (
+                    <div
+                      key={item.id}
+                      className="rounded-xl erth-glass-subtle p-4 flex items-center justify-between gap-4"
+                    >
+                      <div className="flex items-center gap-3">
+                        <SafeImage
+                          src={item.image}
+                          alt={isAr ? item.title.ar : item.title.en}
+                          className="w-16 h-12 rounded-lg object-cover shrink-0"
+                        />
+                        <div>
+                          <div className="font-bold text-sm text-[#08203a] dark:text-white">
+                            {isAr ? item.title.ar : item.title.en}
+                          </div>
+                          <div className="text-xs text-slate-500 dark:text-sky-100/65 tabular-nums">
+                            {isAr ? item.categoryLabel.ar : item.categoryLabel.en} · {isAr ? item.date.ar : item.date.en}
+                          </div>
                         </div>
                       </div>
+                      <button
+                        type="button"
+                        onClick={() => onNavigate('news')}
+                        className="text-xs font-bold text-[#0284c7] dark:text-[#38bdf8] hover:underline cursor-pointer shrink-0"
+                      >
+                        {isAr ? 'عرض' : 'Open'}
+                      </button>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => onNavigate('news')}
-                      className="text-xs font-bold text-[#f97316] hover:underline cursor-pointer shrink-0"
-                    >
-                      {isAr ? 'عرض' : 'Open'}
-                    </button>
-                  </div>
-                ))}
-              </div>
+                  ))}
+                </div>
+              )}
             </div>
           )}
 
           {sidebarTab === 'settings' && (
-            <div className="rounded-2xl border border-slate-200/80 dark:border-cyan-400/35 bg-white/85 dark:bg-gradient-to-b dark:from-[#073058]/92 dark:via-[#052342]/94 dark:to-[#031931]/96 backdrop-blur-2xl shadow-[0_12px_36px_rgba(2,10,24,0.28)] dark:shadow-[0_18px_48px_rgba(2,10,24,0.55),inset_0_1px_0_rgba(56,189,248,0.22)] p-6 space-y-4">
-              <h3 className="font-display font-bold text-lg text-slate-900 dark:text-white">
+            <div className="rounded-2xl erth-glass p-6 space-y-4">
+              <h3 className="font-display font-bold text-lg text-[#08203a] dark:text-white">
                 {isAr ? 'إعدادات الحساب والموقع' : 'Account & Portal Settings'}
               </h3>
-              <p className="text-sm text-slate-600 dark:text-slate-300">
+              <p className="text-sm text-slate-600 dark:text-sky-100/80">
                 {isAr
                   ? 'يتم حفظ تفضيلات اللغة والمظهر وتعديلات الأنشطة والطلبات تلقائياً في متصفحك.'
                   : 'Language preferences, theme mode, and club updates are saved automatically.'}
@@ -1259,7 +1401,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               <button
                 type="button"
                 onClick={() => showFeedback(isAr ? 'تم حفظ الإعدادات بنجاح.' : 'Settings saved.')}
-                className="px-6 py-2.5 rounded-xl bg-[#f97316] hover:bg-[#ff7f24] text-white shadow-[0_6px_20px_rgba(249,115,22,0.45)] text-xs font-bold cursor-pointer"
+                className="px-6 py-2.5 rounded-xl bg-gradient-to-l from-[#f97316] to-[#ea580c] hover:from-[#fb923c] hover:to-[#f97316] text-white shadow-[0_6px_20px_rgba(249,115,22,0.35)] text-xs font-bold cursor-pointer"
               >
                 {isAr ? 'حفظ التغييرات' : 'Save Preferences'}
               </button>
@@ -1270,10 +1412,10 @@ export const AccountPage: React.FC<AccountPageProps> = ({
 
       {/* Quick Action Modal (Publish News / Add Activity / Add Member) */}
       {modalMode && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#020c1b]/75 backdrop-blur-md">
-          <div className="w-full max-w-md rounded-2xl border border-slate-200/80 dark:border-cyan-400/35 bg-white/95 dark:bg-gradient-to-b dark:from-[#073058]/95 dark:via-[#052342]/96 dark:to-[#031931]/98 backdrop-blur-2xl p-6 shadow-[0_20px_50px_rgba(2,10,24,0.65),inset_0_1px_0_rgba(56,189,248,0.22)]">
-            <div className="flex items-center justify-between border-b border-slate-200 dark:border-cyan-400/20 pb-3 mb-4">
-              <h3 className="font-display font-bold text-base text-slate-900 dark:text-white">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#021226]/75 backdrop-blur-md">
+          <div className="w-full max-w-md rounded-2xl erth-glass p-6">
+            <div className="flex items-center justify-between border-b border-sky-900/10 dark:border-sky-300/18 pb-3 mb-4">
+              <h3 className="font-display font-bold text-base text-[#08203a] dark:text-white">
                 {modalMode === 'news'
                   ? isAr
                     ? 'نشر خبر / إعلان جديد'
@@ -1289,7 +1431,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               <button
                 type="button"
                 onClick={() => setModalMode(null)}
-                className="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-[#082d52] cursor-pointer"
+                className="p-1 rounded-lg hover:bg-sky-950/5 dark:hover:bg-white/10 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1297,7 +1439,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
 
             <form onSubmit={handleQuickSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
+                <label className="block text-xs font-bold text-slate-700 dark:text-sky-50 mb-1.5">
                   {modalMode === 'member'
                     ? isAr
                       ? 'اسم العضو'
@@ -1311,19 +1453,19 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                   required
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
-                  className="w-full h-10 px-3.5 rounded-xl border border-slate-300 dark:border-cyan-400/30 bg-slate-50 dark:bg-[#03172e]/90 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#f97316]"
+                  className="w-full h-10 px-3.5 rounded-xl border border-sky-900/15 dark:border-sky-300/25 bg-white/75 dark:bg-[#021327]/55 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#0284c7] dark:focus:border-[#38bdf8]"
                 />
               </div>
 
               {modalMode === 'activity' && (
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-sky-50 mb-1.5">
                     {isAr ? 'المجال' : 'Category'}
                   </label>
                   <select
                     value={newCategory}
                     onChange={(e) => setNewCategory(e.target.value as ActivityCategoryId)}
-                    className="w-full h-10 px-3.5 rounded-xl border border-slate-300 dark:border-cyan-400/30 bg-slate-50 dark:bg-[#03172e]/90 dark:[&>option]:bg-[#052342] dark:[&>option]:text-white text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#f97316]"
+                    className="w-full h-10 px-3.5 rounded-xl border border-sky-900/15 dark:border-sky-300/25 bg-white/75 dark:bg-[#021327]/55 dark:[&>option]:bg-[#041d38] dark:[&>option]:text-white text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#0284c7] dark:focus:border-[#38bdf8]"
                   >
                     {ACTIVITY_CATEGORIES.map((c) => (
                       <option key={c.id} value={c.id}>
@@ -1337,25 +1479,26 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               {modalMode === 'member' ? (
                 <>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
+                    <label className="block text-xs font-bold text-slate-700 dark:text-sky-50 mb-1.5">
                       {isAr ? 'البريد الإلكتروني' : 'Email'}
                     </label>
                     <input
                       type="email"
+                      required
                       value={newMemberEmail}
                       onChange={(e) => setNewMemberEmail(e.target.value)}
-                      placeholder="user@erth-club.org"
-                      className="w-full h-10 px-3.5 rounded-xl border border-slate-300 dark:border-cyan-400/30 bg-slate-50 dark:bg-[#03172e]/90 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-200/50 focus:outline-none focus:border-[#f97316]"
+                      placeholder="name@example.com"
+                      className="w-full h-10 px-3.5 rounded-xl border border-sky-900/15 dark:border-sky-300/25 bg-white/75 dark:bg-[#021327]/55 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-100/45 focus:outline-none focus:border-[#0284c7] dark:focus:border-[#38bdf8]"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
+                    <label className="block text-xs font-bold text-slate-700 dark:text-sky-50 mb-1.5">
                       {isAr ? 'الصلاحية' : 'Role'}
                     </label>
                     <select
                       value={newMemberRole}
                       onChange={(e) => setNewMemberRole(e.target.value as AccountRole)}
-                      className="w-full h-10 px-3.5 rounded-xl border border-slate-300 dark:border-cyan-400/30 bg-slate-50 dark:bg-[#03172e]/90 dark:[&>option]:bg-[#052342] dark:[&>option]:text-white text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#f97316]"
+                      className="w-full h-10 px-3.5 rounded-xl border border-sky-900/15 dark:border-sky-300/25 bg-white/75 dark:bg-[#021327]/55 dark:[&>option]:bg-[#041d38] dark:[&>option]:text-white text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#0284c7] dark:focus:border-[#38bdf8]"
                     >
                       <option value="member">{isAr ? 'عضو' : 'Member'}</option>
                       <option value="supervisor">{isAr ? 'مشرف نشاط' : 'Supervisor'}</option>
@@ -1365,14 +1508,14 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                 </>
               ) : (
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-sky-50 mb-1.5">
                     {isAr ? 'التفاصيل' : 'Description'}
                   </label>
                   <textarea
                     rows={3}
                     value={newDesc}
                     onChange={(e) => setNewDesc(e.target.value)}
-                    className="w-full p-3 rounded-xl border border-slate-300 dark:border-cyan-400/30 bg-slate-50 dark:bg-[#03172e]/90 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#f97316]"
+                    className="w-full p-3 rounded-xl border border-sky-900/15 dark:border-sky-300/25 bg-white/75 dark:bg-[#021327]/55 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#0284c7] dark:focus:border-[#38bdf8]"
                   />
                 </div>
               )}
@@ -1381,13 +1524,13 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                 <button
                   type="button"
                   onClick={() => setModalMode(null)}
-                  className="px-4 py-2 rounded-xl border border-slate-300 dark:border-cyan-400/30 text-xs font-semibold cursor-pointer"
+                  className="px-4 py-2 rounded-xl border border-sky-900/15 dark:border-sky-300/25 text-xs font-semibold cursor-pointer"
                 >
                   {isAr ? 'إلغاء' : 'Cancel'}
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-[#f97316] hover:bg-[#ff7f24] text-white text-xs font-bold shadow-[0_6px_22px_rgba(249,115,22,0.45)] cursor-pointer"
+                  className="px-5 py-2 rounded-xl bg-gradient-to-l from-[#f97316] to-[#ea580c] hover:from-[#fb923c] hover:to-[#f97316] text-white text-xs font-bold shadow-[0_6px_20px_rgba(249,115,22,0.4)] cursor-pointer"
                 >
                   {isAr ? 'حفظ' : 'Save'}
                 </button>

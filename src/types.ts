@@ -69,7 +69,36 @@ export interface ClubActivity {
   capacity: number;
   image: string;
   gallery?: string[];
-  iconName?: 'book' | 'users' | 'message' | 'brain' | 'heart' | 'leaf' | 'camera' | 'compass' | 'palette' | 'trophy' | 'laptop';
+  iconName?:
+    | 'book'
+    | 'users'
+    | 'message'
+    | 'brain'
+    | 'heart'
+    | 'leaf'
+    | 'camera'
+    | 'compass'
+    | 'palette'
+    | 'trophy'
+    | 'laptop'
+    | 'handshake'
+    | 'shield'
+    | 'brush'
+    | 'sparkles'
+    | 'feather'
+    | 'activity'
+    | 'bike'
+    | 'award'
+    | 'code'
+    | 'cpu'
+    | 'recycle'
+    | 'sprout'
+    | 'globe'
+    | 'mic'
+    | 'video'
+    | 'megaphone'
+    | 'tent'
+    | 'flag';
   location: BilingualText;
   status: 'active' | 'upcoming' | 'closed';
 }

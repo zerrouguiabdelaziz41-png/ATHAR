@@ -17,7 +17,7 @@ export const ErthLogo: React.FC<ErthLogoProps> = ({ size = 'md', className = '' 
   if (size === 'xl') {
     return (
       <div
-        className={`relative overflow-hidden ${sizeClasses} rounded-2xl bg-gradient-to-b from-[#073058]/95 via-[#052342]/96 to-[#031931]/98 p-4 border border-cyan-400/35 shadow-[0_18px_48px_rgba(2,10,24,0.55),inset_0_1px_0_rgba(56,189,248,0.22)] flex items-center justify-center ${className}`}
+        className={`relative overflow-hidden ${sizeClasses} rounded-2xl erth-glass p-4 flex items-center justify-center ${className}`}
       >
         <img
           src={ERTH_LOGO_PATH}
@@ -63,18 +63,18 @@ export const AvatarIllustration: React.FC<AvatarIllustrationProps> = ({
   }[size];
 
   const bgGradients = [
-    'from-[#11335a] to-[#081b33]',
-    'from-[#173b66] to-[#0b203a]',
-    'from-[#133854] to-[#07192b]',
-    'from-[#1a3a5c] to-[#0a1d34]',
-    'from-[#143351] to-[#081a2e]',
+    'from-[#0d3b66] to-[#041932]',
+    'from-[#114275] to-[#051c38]',
+    'from-[#0b355e] to-[#04182e]',
+    'from-[#134a80] to-[#051e3b]',
+    'from-[#0c3963] to-[#04172b]',
   ];
   const bg = bgGradients[variant % bgGradients.length];
 
   return (
     <div
       aria-label={name}
-      className={`relative shrink-0 ${dims} rounded-full overflow-hidden bg-gradient-to-b ${bg} border-2 border-[#f97316]/70 flex items-center justify-center shadow-inner ${className}`}
+      className={`relative shrink-0 ${dims} rounded-full overflow-hidden bg-gradient-to-b ${bg} border-2 border-[#fb923c]/85 shadow-[0_0_18px_rgba(249,115,22,0.34),inset_0_1px_4px_rgba(0,0,0,0.45)] flex items-center justify-center ${className}`}
     >
       <svg viewBox="0 0 80 80" className="w-full h-full" aria-hidden="true">
         <defs>
@@ -99,7 +99,7 @@ export const AvatarIllustration: React.FC<AvatarIllustrationProps> = ({
               <path
                 d="M22 34 Q40 28 58 34"
                 fill="none"
-                stroke="#dc2626"
+                stroke="#f97316"
                 strokeWidth="1.2"
                 strokeDasharray="2 2"
                 opacity="0.65"
@@ -132,7 +132,7 @@ export const AvatarIllustration: React.FC<AvatarIllustrationProps> = ({
             <path
               d="M22 45 C22 24 30 18 40 18 C50 18 58 24 58 45"
               fill="none"
-              stroke="#f97316"
+              stroke="#38bdf8"
               strokeWidth="1.2"
               opacity="0.55"
             />

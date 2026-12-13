@@ -69,7 +69,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
   return (
     <div className="pb-10">
       {/* Subpage Banner */}
-      <section className="relative h-56 sm:h-64 flex items-center overflow-hidden bg-[#021428] border-b border-cyan-400/25">
+      <section className="relative h-64 sm:h-72 pt-16 flex items-center overflow-hidden bg-[#03172e] border-b border-sky-400/25">
         <SafeImage
           src={IMAGES.clubBuilding}
           alt={isAr ? 'تواصل مع نادي إرث' : 'Contact Erth Club'}
@@ -78,34 +78,34 @@ export const ContactPage: React.FC<ContactPageProps> = ({
         <div
           className={`absolute inset-0 ${
             isAr
-              ? 'bg-gradient-to-l from-[#021428]/95 via-[#041d38]/75 to-[#041d38]/45'
-              : 'bg-gradient-to-r from-[#021428]/95 via-[#041d38]/75 to-[#041d38]/45'
+              ? 'bg-gradient-to-l from-[#021327]/96 via-[#052344]/80 to-[#083562]/40'
+              : 'bg-gradient-to-r from-[#021327]/96 via-[#052344]/80 to-[#083562]/40'
           }`}
         />
 
         <div className="relative z-10 max-w-[1400px] mx-auto w-full px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2 text-xs text-slate-300 mb-3">
+          <div className="flex items-center gap-2 text-xs text-sky-100/80 mb-3">
             <button
               type="button"
               onClick={() => onNavigate('home')}
-              className="hover:text-[#f97316] inline-flex items-center gap-1 cursor-pointer"
+              className="hover:text-[#38bdf8] inline-flex items-center gap-1 cursor-pointer"
             >
               <Home className="w-3.5 h-3.5" />
               <span>{isAr ? 'الرئيسية' : 'Home'}</span>
             </button>
             <span aria-hidden="true">/</span>
-            <span className="text-white font-semibold">{isAr ? 'تواصل معنا' : 'Contact Us'}</span>
+            <span className="text-[#38bdf8] font-semibold">{isAr ? 'تواصل معنا' : 'Contact Us'}</span>
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-xl bg-[#223042]/90 border border-sky-300/25 text-[#f97316] flex items-center justify-center">
+            <div className="w-11 h-11 rounded-xl bg-white/10 backdrop-blur-xl border border-sky-300/25 text-[#fb923c] flex items-center justify-center shadow-[0_6px_18px_rgba(2,19,39,0.5)]">
               <MessageSquare className="w-6 h-6" />
             </div>
             <div>
               <h1 className="font-display font-extrabold text-2xl sm:text-3xl text-white">
                 {isAr ? 'تواصل معنا' : 'Contact Us'}
               </h1>
-              <p className="text-sm text-slate-200 mt-0.5">
+              <p className="text-sm text-sky-100/90 mt-0.5">
                 {isAr
                   ? 'يسعد فريق نادي إرث باستقبال استفساراتكم ومقترحاتكم وشراكاتكم'
                   : 'Erth Club welcomes your questions, ideas, and community partnerships'}
@@ -118,101 +118,101 @@ export const ContactPage: React.FC<ContactPageProps> = ({
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 mt-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* Club Identity Card + Erth Crest + Contact Info */}
-          <div className="lg:col-span-5 rounded-2xl border border-slate-200/80 dark:border-cyan-400/35 bg-white/85 dark:bg-gradient-to-b dark:from-[#073058]/92 dark:via-[#052342]/94 dark:to-[#031931]/96 backdrop-blur-2xl shadow-[0_12px_36px_rgba(2,10,24,0.28)] dark:shadow-[0_18px_48px_rgba(2,10,24,0.55),inset_0_1px_0_rgba(56,189,248,0.22)] p-6 flex flex-col justify-between space-y-6">
-            <div className="flex flex-col sm:flex-row items-center gap-5 pb-6 border-b border-slate-200 dark:border-cyan-400/20">
+          <div className="lg:col-span-5 rounded-2xl erth-glass p-6 flex flex-col justify-between space-y-6">
+            <div className="flex flex-col sm:flex-row items-center gap-5 pb-6 border-b border-sky-900/10 dark:border-sky-300/18">
               <ErthLogo size="xl" />
               <div className="text-center sm:text-start">
-                <h2 className="font-display font-extrabold text-2xl text-slate-900 dark:text-white">
+                <h2 className="font-display font-extrabold text-2xl text-[#08203a] dark:text-white">
                   {isAr ? 'نادي إرث' : 'Erth Club'}
                 </h2>
-                <p className="text-sm font-semibold text-[#f97316] mt-1">
+                <p className="text-sm font-semibold text-[#f97316] dark:text-[#fb923c] mt-1">
                   {isAr ? 'نصنع الحاضر... ونترك إرث المستقبل' : 'Shaping the Present... Leaving Future Legacy'}
                 </p>
-                <p className="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                <p className="text-xs text-slate-600 dark:text-sky-50/80 mt-2 leading-relaxed">
                   {isAr
-                    ? 'نسعد بزيارتكم في مقر النادي بالمدينة المنورة أو تواصلكم المباشر عبر قنوات الاتصال الرسمية.'
-                    : 'Visit our headquarters in Al-Madinah or reach out directly through our official channels.'}
+                    ? 'نسعد بزيارتكم في مقر النادي بدار الشباب مراكب قدور أو تواصلكم المباشر عبر قنوات الاتصال الرسمية.'
+                    : 'Visit our headquarters at Dar El Chebab Marakeb Kaddour or reach out directly through our official channels.'}
                 </p>
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-              <div className="rounded-xl border border-slate-200 dark:border-cyan-400/25 bg-slate-50/90 dark:bg-[#041d38]/85 p-4 flex items-start gap-3">
-                <MapPin className="w-5 h-5 text-[#f97316] shrink-0 mt-0.5" />
+              <div className="rounded-xl erth-glass-subtle p-4 flex items-start gap-3">
+                <MapPin className="w-5 h-5 text-[#f97316] dark:text-[#fb923c] shrink-0 mt-0.5" />
                 <div>
-                  <div className="font-display font-bold text-slate-900 dark:text-white">
+                  <div className="font-display font-bold text-[#08203a] dark:text-white">
                     {isAr ? 'الموقع' : 'Location'}
                   </div>
-                  <div className="text-xs text-slate-600 dark:text-slate-300 mt-1">
+                  <div className="text-xs text-slate-600 dark:text-sky-50/80 mt-1">
                     {isAr ? CLUB_CONTACT_INFO.location.ar : CLUB_CONTACT_INFO.location.en}
                   </div>
                 </div>
               </div>
 
-              <div className="rounded-xl border border-slate-200 dark:border-cyan-400/25 bg-slate-50/90 dark:bg-[#041d38]/85 p-4 flex items-start gap-3">
-                <Clock className="w-5 h-5 text-[#f97316] shrink-0 mt-0.5" />
+              <div className="rounded-xl erth-glass-subtle p-4 flex items-start gap-3">
+                <Clock className="w-5 h-5 text-[#f97316] dark:text-[#fb923c] shrink-0 mt-0.5" />
                 <div>
-                  <div className="font-display font-bold text-slate-900 dark:text-white">
+                  <div className="font-display font-bold text-[#08203a] dark:text-white">
                     {isAr ? 'ساعات العمل' : 'Working Hours'}
                   </div>
-                  <div className="text-xs text-slate-600 dark:text-slate-300 mt-1 tabular-nums">
+                  <div className="text-xs text-slate-600 dark:text-sky-50/80 mt-1 tabular-nums">
                     {isAr ? CLUB_CONTACT_INFO.hours.ar : CLUB_CONTACT_INFO.hours.en}
                   </div>
                 </div>
               </div>
 
-              <div className="rounded-xl border border-slate-200 dark:border-cyan-400/25 bg-slate-50/90 dark:bg-[#041d38]/85 p-4 flex items-start gap-3">
-                <Phone className="w-5 h-5 text-[#f97316] shrink-0 mt-0.5" />
+              <div className="rounded-xl erth-glass-subtle p-4 flex items-start gap-3">
+                <Phone className="w-5 h-5 text-[#f97316] dark:text-[#fb923c] shrink-0 mt-0.5" />
                 <div>
-                  <div className="font-display font-bold text-slate-900 dark:text-white">
+                  <div className="font-display font-bold text-[#08203a] dark:text-white">
                     {isAr ? 'الهاتف' : 'Phone'}
                   </div>
-                  <div className="text-xs text-slate-600 dark:text-slate-300 mt-1 font-mono tabular-nums" dir="ltr">
+                  <div className="text-xs text-slate-600 dark:text-sky-50/80 mt-1 font-mono tabular-nums" dir="ltr">
                     {CLUB_CONTACT_INFO.phone}
                   </div>
                 </div>
               </div>
 
-              <div className="rounded-xl border border-slate-200 dark:border-cyan-400/25 bg-slate-50/90 dark:bg-[#041d38]/85 p-4 flex items-start gap-3">
-                <Mail className="w-5 h-5 text-[#f97316] shrink-0 mt-0.5" />
+              <div className="rounded-xl erth-glass-subtle p-4 flex items-start gap-3">
+                <Mail className="w-5 h-5 text-[#f97316] dark:text-[#fb923c] shrink-0 mt-0.5" />
                 <div>
-                  <div className="font-display font-bold text-slate-900 dark:text-white">
+                  <div className="font-display font-bold text-[#08203a] dark:text-white">
                     {isAr ? 'البريد الإلكتروني' : 'Email'}
                   </div>
-                  <div className="text-xs text-slate-600 dark:text-slate-300 mt-1 font-mono">
+                  <div className="text-xs text-slate-600 dark:text-sky-50/80 mt-1 font-mono">
                     {CLUB_CONTACT_INFO.email}
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-cyan-400/25 h-44 relative">
+            <div className="rounded-xl overflow-hidden border border-sky-900/15 dark:border-sky-300/20 h-44 relative">
               <SafeImage
                 src={IMAGES.clubBuilding}
                 alt={isAr ? 'مقر نادي إرث' : 'Erth Club Headquarters'}
                 className="w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent flex items-end p-4">
+              <div className="absolute inset-0 bg-gradient-to-t from-[#021327]/85 via-transparent to-transparent flex items-end p-4">
                 <span className="text-xs font-semibold text-white">
-                  {isAr ? 'مقر نادي إرث — المدينة المنورة' : 'Erth Club HQ — Al-Madinah'}
+                  {isAr ? 'دار الشباب مراكب قدور — سوق أهراس' : 'Dar El Chebab Marakeb Kaddour — Souk Ahras'}
                 </span>
               </div>
             </div>
           </div>
 
           {/* Interactive Contact Form */}
-          <div className="lg:col-span-7 rounded-2xl border border-slate-200/80 dark:border-cyan-400/35 bg-white/85 dark:bg-gradient-to-b dark:from-[#073058]/92 dark:via-[#052342]/94 dark:to-[#031931]/96 backdrop-blur-2xl shadow-[0_12px_36px_rgba(2,10,24,0.28)] dark:shadow-[0_18px_48px_rgba(2,10,24,0.55),inset_0_1px_0_rgba(56,189,248,0.22)] p-6 sm:p-8">
-            <h2 className="font-display font-bold text-xl text-slate-900 dark:text-white mb-1">
+          <div className="lg:col-span-7 rounded-2xl erth-glass p-6 sm:p-8">
+            <h2 className="font-display font-bold text-xl text-[#08203a] dark:text-white mb-1">
               {isAr ? 'أرسل لنا رسالة' : 'Send Us a Message'}
             </h2>
-            <p className="text-sm text-slate-600 dark:text-slate-300 mb-6">
+            <p className="text-sm text-slate-600 dark:text-sky-100/75 mb-6">
               {isAr
                 ? 'سيقوم فريق العلاقات العامة بالرد عليك خلال 24 ساعة عمل.'
                 : 'Our communications team will respond within 24 business hours.'}
             </p>
 
             {submitted && (
-              <div className="mb-6 rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-4 flex items-center gap-3 text-emerald-700 dark:text-emerald-300 text-sm">
+              <div className="mb-6 rounded-xl border border-emerald-500/40 bg-emerald-500/15 backdrop-blur-md p-4 flex items-center gap-3 text-emerald-800 dark:text-emerald-200 text-sm">
                 <CheckCircle2 className="w-5 h-5 shrink-0" />
                 <span>
                   {isAr
@@ -223,7 +223,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
             )}
 
             {error && (
-              <div className="mb-5 rounded-xl border border-red-500/40 bg-red-500/10 p-3.5 text-sm text-red-600 dark:text-red-300">
+              <div className="mb-5 rounded-xl border border-red-500/40 bg-red-500/15 backdrop-blur-md p-3.5 text-sm text-red-700 dark:text-red-200">
                 {error}
               </div>
             )}
@@ -231,7 +231,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-sky-50 mb-1.5">
                     {isAr ? 'الاسم الكامل' : 'Full Name'}
                   </label>
                   <input
@@ -239,11 +239,11 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder={isAr ? 'أدخل اسمك الكامل' : 'Enter your full name'}
-                    className="w-full h-11 px-4 rounded-xl border border-slate-300 dark:border-cyan-400/30 bg-slate-50 dark:bg-[#03172e]/90 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-200/50 focus:outline-none focus:border-[#f97316]"
+                    className="w-full h-11 px-4 rounded-xl border border-sky-900/15 dark:border-sky-300/25 bg-white/75 dark:bg-[#021327]/55 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-100/45 focus:outline-none focus:border-[#0284c7] dark:focus:border-[#38bdf8]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-sky-50 mb-1.5">
                     {isAr ? 'البريد الإلكتروني' : 'Email Address'}
                   </label>
                   <input
@@ -251,13 +251,13 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="name@example.com"
-                    className="w-full h-11 px-4 rounded-xl border border-slate-300 dark:border-cyan-400/30 bg-slate-50 dark:bg-[#03172e]/90 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-200/50 focus:outline-none focus:border-[#f97316]"
+                    className="w-full h-11 px-4 rounded-xl border border-sky-900/15 dark:border-sky-300/25 bg-white/75 dark:bg-[#021327]/55 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-100/45 focus:outline-none focus:border-[#0284c7] dark:focus:border-[#38bdf8]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
+                <label className="block text-xs font-bold text-slate-700 dark:text-sky-50 mb-1.5">
                   {isAr ? 'الموضوع' : 'Subject'}
                 </label>
                 <input
@@ -265,12 +265,12 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
                   placeholder={isAr ? 'استفسار عن العضوية / شراكة / اقتراح' : 'Membership inquiry / Partnership / Suggestion'}
-                  className="w-full h-11 px-4 rounded-xl border border-slate-300 dark:border-cyan-400/30 bg-slate-50 dark:bg-[#03172e]/90 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-200/50 focus:outline-none focus:border-[#f97316]"
+                  className="w-full h-11 px-4 rounded-xl border border-sky-900/15 dark:border-sky-300/25 bg-white/75 dark:bg-[#021327]/55 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-100/45 focus:outline-none focus:border-[#0284c7] dark:focus:border-[#38bdf8]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
+                <label className="block text-xs font-bold text-slate-700 dark:text-sky-50 mb-1.5">
                   {isAr ? 'نص الرسالة' : 'Message'}
                 </label>
                 <textarea
@@ -278,13 +278,13 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder={isAr ? 'اكتب رسالتك هنا...' : 'Write your message here...'}
-                  className="w-full p-4 rounded-xl border border-slate-300 dark:border-cyan-400/30 bg-slate-50 dark:bg-[#03172e]/90 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-200/50 focus:outline-none focus:border-[#f97316]"
+                  className="w-full p-4 rounded-xl border border-sky-900/15 dark:border-sky-300/25 bg-white/75 dark:bg-[#021327]/55 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-100/45 focus:outline-none focus:border-[#0284c7] dark:focus:border-[#38bdf8]"
                 />
               </div>
 
               <button
                 type="submit"
-                className="px-7 py-3 rounded-xl bg-[#f97316] hover:bg-[#ff7f24] text-white font-bold text-sm inline-flex items-center gap-2 shadow-[0_6px_24px_rgba(249,115,22,0.48)] hover:shadow-[0_8px_28px_rgba(249,115,22,0.6)] transition-all cursor-pointer"
+                className="px-7 py-3 rounded-xl bg-gradient-to-l from-[#f97316] to-[#ea580c] hover:from-[#fb923c] hover:to-[#f97316] text-white font-bold text-sm inline-flex items-center gap-2 shadow-[0_8px_24px_rgba(249,115,22,0.4)] transition-all cursor-pointer"
               >
                 <Send className="w-4 h-4" />
                 <span>{isAr ? 'إرسال الرسالة' : 'Send Message'}</span>
