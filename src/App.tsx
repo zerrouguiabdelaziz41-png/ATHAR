@@ -34,6 +34,7 @@ import { EventsPage } from './pages/EventsPage';
 import { MembershipPage } from './pages/MembershipPage';
 import { ContactPage } from './pages/ContactPage';
 import { AccountPage } from './pages/AccountPage';
+import { scrollToTopSmooth } from './utils/motion';
 
 function loadStored<T>(key: string, fallback: T): T {
   try {
@@ -137,14 +138,14 @@ export default function App() {
       setActivityNavVersion((prev) => prev + 1);
     }
     setCurrentPage(page);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    scrollToTopSmooth();
   };
 
   const handleSelectCategoryFromHome = (category: ActivityCategoryId) => {
     setSelectedActivityCategory(category);
     setActivityNavVersion((prev) => prev + 1);
     setCurrentPage('activities');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    scrollToTopSmooth();
   };
 
   const handleOpenNewsArticle = (articleId: string) => {
@@ -243,6 +244,58 @@ export default function App() {
     setMembers((prev) => [created, ...prev]);
   };
 
+  const handleUpdateMemberProfile = (
+    memberId: string | null,
+    updates: {
+      fullName: string;
+      age?: string;
+      phone?: string;
+      email: string;
+      city?: string;
+      bio?: string;
+      avatarDataUrl?: string;
+    }
+  ) => {
+    const cleanEmail = updates.email.trim();
+    if (cleanEmail) setUserEmail(cleanEmail);
+
+    if (memberId) {
+      setMembers((prev) =>
+        prev.map((m) =>
+          m.id === memberId
+            ? {
+                ...m,
+                name: { ar: updates.fullName.trim(), en: updates.fullName.trim() },
+                email: cleanEmail || m.email,
+                age: updates.age ?? m.age,
+                phone: updates.phone ?? m.phone,
+                city: updates.city ?? m.city,
+                bio: updates.bio ?? m.bio,
+                avatarDataUrl: updates.avatarDataUrl ?? m.avatarDataUrl,
+              }
+            : m
+        )
+      );
+    } else {
+      handleAddMember({
+        name: { ar: updates.fullName.trim(), en: updates.fullName.trim() },
+        email: cleanEmail || 'member@erth-club.org',
+        role: 'member',
+        committee: { ar: 'اللجنة الثقافية', en: 'Cultural Committee' },
+        gender: 'male',
+        age: updates.age,
+        phone: updates.phone,
+        city: updates.city,
+        bio: updates.bio,
+        avatarDataUrl: updates.avatarDataUrl,
+      });
+    }
+  };
+
+  const handleWithdrawRequest = (requestId: string) => {
+    setRequests((prev) => prev.filter((r) => r.id !== requestId));
+  };
+
   const handleSubmitContact = (
     submission: Omit<ContactSubmission, 'id' | 'submittedAt'>
   ) => {
@@ -255,34 +308,34 @@ export default function App() {
   };
 
   return (
-    <div className="relative min-h-screen flex flex-col bg-[#f4f8fc] bg-gradient-to-b from-[#f4f8fc] via-[#eaf2fb] to-[#dfeaf8] text-[#073568] dark:bg-[#03172e] dark:bg-gradient-to-br dark:from-[#021226] dark:via-[#073568]/55 dark:to-[#021226] dark:text-slate-100 transition-colors overflow-x-clip">
-      {/* Generative & vibrant atmospheric backdrop (#073568 deep blue + #F28C28 radiant orange) behind frosted glass panels */}
+    <div className="relative min-h-screen flex flex-col bg-[#F4F7FB] bg-gradient-to-b from-[#F4F7FB] via-[#EAF1F9] to-[#E1ECF8] text-[#012041] dark:bg-[#012041] dark:bg-gradient-to-br dark:from-[#012041] dark:via-[#012B54] dark:to-[#012041] dark:text-[#F4F7FB] transition-colors overflow-x-clip">
+      {/* Generative atmospheric backdrop (#012041 & #012B54 deep blue + #0877C9 luminous blue + #FF8A00 orange) */}
       <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
-        <div className="erth-generative-orb absolute -top-44 right-[2%] w-[720px] h-[720px] rounded-full bg-[#073568]/16 dark:bg-[#0d56a5]/32 blur-[155px]" />
-        <div className="erth-generative-orb absolute top-[18%] left-[4%] w-[600px] h-[600px] rounded-full bg-[#38bdf8]/16 dark:bg-[#073568]/45 blur-[160px]" style={{ animationDelay: '-6s' }} />
-        <div className="erth-generative-orb absolute top-[38%] -left-24 w-[500px] h-[500px] rounded-full bg-[#F28C28]/16 dark:bg-[#F28C28]/16 blur-[150px]" style={{ animationDelay: '-11s' }} />
-        <div className="erth-generative-orb absolute -bottom-44 right-[12%] w-[640px] h-[640px] rounded-full bg-[#073568]/14 dark:bg-[#0d4b8e]/28 blur-[155px]" style={{ animationDelay: '-3s' }} />
+        <div className="erth-generative-orb absolute -top-44 right-[2%] w-[720px] h-[720px] rounded-full bg-[#0877C9]/14 dark:bg-[#0877C9]/22 blur-[155px]" />
+        <div className="erth-generative-orb absolute top-[18%] left-[4%] w-[600px] h-[600px] rounded-full bg-[#0877C9]/12 dark:bg-[#012B54]/75 blur-[160px]" style={{ animationDelay: '-6s' }} />
+        <div className="erth-generative-orb absolute top-[38%] -left-24 w-[500px] h-[500px] rounded-full bg-[#FF8A00]/12 dark:bg-[#FF8A00]/12 blur-[150px]" style={{ animationDelay: '-11s' }} />
+        <div className="erth-generative-orb absolute -bottom-44 right-[12%] w-[640px] h-[640px] rounded-full bg-[#0877C9]/12 dark:bg-[#0877C9]/18 blur-[155px]" style={{ animationDelay: '-3s' }} />
 
         {/* Generative algorithmic architectural grid & concentric wave contours */}
         <svg
-          className="absolute inset-0 w-full h-full opacity-[0.065] dark:opacity-[0.095]"
+          className="absolute inset-0 w-full h-full opacity-[0.06] dark:opacity-[0.095]"
           xmlns="http://www.w3.org/2000/svg"
         >
           <defs>
             <pattern id="erth-glass-grid" width="72" height="72" patternUnits="userSpaceOnUse">
               <path d="M 72 0 L 0 0 0 72" fill="none" stroke="currentColor" strokeWidth="0.65" />
-              <circle cx="0" cy="0" r="1.5" fill="#F28C28" opacity="0.65" />
+              <circle cx="0" cy="0" r="1.5" fill="#FF8A00" opacity="0.65" />
               <path d="M 36 0 L 72 36 L 36 72 L 0 36 Z" fill="none" stroke="currentColor" strokeWidth="0.35" opacity="0.45" />
             </pattern>
             <radialGradient id="erth-gen-glow" cx="80%" cy="18%" r="55%">
-              <stop offset="0%" stopColor="#F28C28" stopOpacity="0.42" />
-              <stop offset="45%" stopColor="#073568" stopOpacity="0.18" />
-              <stop offset="100%" stopColor="#073568" stopOpacity="0" />
+              <stop offset="0%" stopColor="#FF8A00" stopOpacity="0.35" />
+              <stop offset="45%" stopColor="#0877C9" stopOpacity="0.2" />
+              <stop offset="100%" stopColor="#012041" stopOpacity="0" />
             </radialGradient>
           </defs>
-          <rect width="100%" height="100%" fill="url(#erth-glass-grid)" className="text-[#073568] dark:text-sky-200" />
+          <rect width="100%" height="100%" fill="url(#erth-glass-grid)" className="text-[#012B54] dark:text-[#0877C9]" />
           <rect width="100%" height="100%" fill="url(#erth-gen-glow)" />
-          <g fill="none" stroke="currentColor" className="text-[#073568] dark:text-sky-300" opacity="0.35">
+          <g fill="none" stroke="currentColor" className="text-[#0877C9] dark:text-[#0877C9]" opacity="0.45">
             <circle cx="86%" cy="14%" r="190" strokeWidth="0.9" strokeDasharray="6 6" />
             <circle cx="86%" cy="14%" r="290" strokeWidth="0.7" />
             <circle cx="86%" cy="14%" r="410" strokeWidth="0.5" strokeDasharray="2 8" />
@@ -291,6 +344,13 @@ export default function App() {
           </g>
         </svg>
       </div>
+
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-[60] focus:px-4 focus:py-2.5 focus:rounded-xl erth-btn-vibrant focus:font-bold focus:text-sm"
+      >
+        {language === 'ar' ? 'تخطي إلى المحتوى الرئيسي' : 'Skip to main content'}
+      </a>
 
       <Header
         currentPage={currentPage}
@@ -313,100 +373,105 @@ export default function App() {
         }}
       />
 
-      <main className="relative z-10 flex-1">
-        {currentPage === 'home' && (
-          <HomePage
-            language={language}
-            news={news}
-            events={CLUB_EVENTS}
-            onNavigate={navigateTo}
-            onSelectCategory={handleSelectCategoryFromHome}
-            onOpenNewsArticle={handleOpenNewsArticle}
-            onRegisterEvent={handleRegisterEvent}
-          />
-        )}
+      <main id="main-content" tabIndex={-1} className="relative z-10 flex-1 outline-none">
+        <div key={currentPage} className="t-view-enter">
+          {currentPage === 'home' && (
+            <HomePage
+              language={language}
+              news={news}
+              events={CLUB_EVENTS}
+              onNavigate={navigateTo}
+              onSelectCategory={handleSelectCategoryFromHome}
+              onOpenNewsArticle={handleOpenNewsArticle}
+              onRegisterEvent={handleRegisterEvent}
+            />
+          )}
 
-        {currentPage === 'about' && (
-          <AboutPage
-            language={language}
-            members={members}
-            activitiesCount={activities.length}
-            onNavigate={navigateTo}
-          />
-        )}
+          {currentPage === 'about' && (
+            <AboutPage
+              language={language}
+              members={members}
+              activitiesCount={activities.length}
+              onNavigate={navigateTo}
+            />
+          )}
 
-        {currentPage === 'activities' && (
-          <ActivitiesPage
-            key={activityNavVersion}
-            language={language}
-            activities={activities}
-            selectedCategory={selectedActivityCategory}
-            onSelectCategory={setSelectedActivityCategory}
-            enrolledActivityIds={enrolledActivityIds}
-            onEnrollActivity={handleEnrollActivity}
-            onNavigate={navigateTo}
-          />
-        )}
+          {currentPage === 'activities' && (
+            <ActivitiesPage
+              key={activityNavVersion}
+              language={language}
+              activities={activities}
+              selectedCategory={selectedActivityCategory}
+              onSelectCategory={setSelectedActivityCategory}
+              enrolledActivityIds={enrolledActivityIds}
+              onEnrollActivity={handleEnrollActivity}
+              onNavigate={navigateTo}
+            />
+          )}
 
-        {currentPage === 'news' && (
-          <NewsPage
-            language={language}
-            news={news}
-            selectedArticleId={selectedNewsId}
-            onSelectArticle={setSelectedNewsId}
-            onNavigate={navigateTo}
-          />
-        )}
+          {currentPage === 'news' && (
+            <NewsPage
+              language={language}
+              news={news}
+              selectedArticleId={selectedNewsId}
+              onSelectArticle={setSelectedNewsId}
+              onNavigate={navigateTo}
+            />
+          )}
 
-        {currentPage === 'events' && (
-          <EventsPage
-            language={language}
-            events={CLUB_EVENTS}
-            registeredEventIds={registeredEventIds}
-            onRegisterEvent={handleRegisterEvent}
-            onNavigate={navigateTo}
-          />
-        )}
+          {currentPage === 'events' && (
+            <EventsPage
+              language={language}
+              events={CLUB_EVENTS}
+              registeredEventIds={registeredEventIds}
+              onRegisterEvent={handleRegisterEvent}
+              onNavigate={navigateTo}
+            />
+          )}
 
-        {currentPage === 'membership' && (
-          <MembershipPage
-            language={language}
-            onNavigate={navigateTo}
-            onJoinClub={handleAddMember}
-          />
-        )}
+          {currentPage === 'membership' && (
+            <MembershipPage
+              language={language}
+              onNavigate={navigateTo}
+              onJoinClub={handleAddMember}
+            />
+          )}
 
-        {currentPage === 'contact' && (
-          <ContactPage
-            language={language}
-            onNavigate={navigateTo}
-            onSubmitContact={handleSubmitContact}
-          />
-        )}
+          {currentPage === 'contact' && (
+            <ContactPage
+              language={language}
+              onNavigate={navigateTo}
+              onSubmitContact={handleSubmitContact}
+            />
+          )}
 
-        {currentPage === 'account' && (
-          <AccountPage
-            language={language}
-            activeRole={activeRole}
-            onSelectRole={setActiveRole}
-            activities={activities}
-            enrolledActivityIds={enrolledActivityIds}
-            news={news}
-            requests={requests}
-            members={members}
-            userEmail={userEmail}
-            onUpdateRequestStatus={handleUpdateRequestStatus}
-            onAddActivity={handleAddActivity}
-            onPublishNews={handlePublishNews}
-            onAddMember={handleAddMember}
-            onSignOut={() => {
-              setIsAuthenticated(false);
-              setUserEmail('');
-              navigateTo('home');
-            }}
-            onNavigate={navigateTo}
-          />
-        )}
+          {currentPage === 'account' && (
+            <AccountPage
+              language={language}
+              activeRole={activeRole}
+              onSelectRole={setActiveRole}
+              activities={activities}
+              enrolledActivityIds={enrolledActivityIds}
+              registeredEventIds={registeredEventIds}
+              news={news}
+              requests={requests}
+              members={members}
+              userEmail={userEmail}
+              onUpdateRequestStatus={handleUpdateRequestStatus}
+              onWithdrawRequest={handleWithdrawRequest}
+              onAddActivity={handleAddActivity}
+              onPublishNews={handlePublishNews}
+              onAddMember={handleAddMember}
+              onUpdateMemberProfile={handleUpdateMemberProfile}
+              onSignOut={() => {
+                setIsAuthenticated(false);
+                setUserEmail('');
+                navigateTo('home');
+              }}
+              onNavigate={navigateTo}
+            />
+          )}
+        </div>
       </main>
 
       <Footer language={language} onNavigate={navigateTo} />

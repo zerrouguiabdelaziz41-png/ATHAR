@@ -6,23 +6,130 @@
     --font-display: 'Cairo', 'Tajawal', sans-serif;
     --font-body: 'Tajawal', 'Cairo', sans-serif;
     --font-mono: 'IBM Plex Mono', monospace;
-    --erth-blue: #073568;
-    --erth-blue-mid: #0d4b8e;
-    --erth-blue-deep: #031934;
-    --erth-orange: #F28C28;
-    --erth-orange-bright: #FFA64D;
-    --erth-orange-deep: #D97214;
-    --erth-white: #FFFFFF;
+    --erth-bg-primary: #012041;
+    --erth-bg-secondary: #012B54;
+    --erth-accent-blue: #0877C9;
+    --erth-accent-orange: #FF8A00;
+    --erth-text-primary: #F4F7FB;
+    --erth-text-secondary: #AFC4D8;
+
+    /* ========================================================================
+       TRANSITIONS.DEV — Motion Tokens Scale (_root.css)
+       ======================================================================== */
+    /* Durations */
+    --duration-stagger: 40ms;
+    --duration-micro: 80ms;
+    --duration-quick: 150ms;
+    --duration-fast: 250ms;
+    --duration-medium: 350ms;
+    --duration-slow: 400ms;
+    --duration-very-slow: 500ms;
+    /* Easings */
+    --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-in-out: ease-in-out;
+    --ease-out: ease-out;
+    --ease-linear: linear;
+    --ease-bounce: cubic-bezier(0.34, 1.36, 0.64, 1);
+    --ease-bounce-strong: cubic-bezier(0.34, 3.85, 0.64, 1);
+    /* Distances */
+    --distance-micro: 4px;
+    --distance-small: 6px;
+    --distance-base: 8px;
+    --distance-medium: 12px;
+    --distance-large: 30px;
+    /* Scales */
+    --scale-large: 0.96;
+    --scale-medium: 0.97;
+    --scale-small: 0.98;
+    --scale-tiny: 0.99;
+    /* Blur */
+    --blur-small: 2px;
+    --blur-medium: 3px;
+    --blur-large: 8px;
+
+    /* Menu dropdown */
+    --dropdown-open-dur: 250ms;
+    --dropdown-close-dur: 150ms;
+    --dropdown-pre-scale: 0.97;
+    --dropdown-closing-scale: 0.99;
+    --dropdown-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    /* Modal open / close */
+    --modal-open-dur: 250ms;
+    --modal-close-dur: 150ms;
+    --modal-scale: 0.96;
+    --modal-scale-close: 0.96;
+    --modal-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    /* Panel reveal */
+    --panel-open-dur: 320ms;
+    --panel-close-dur: 220ms;
+    --panel-translate-y: 12px;
+    --panel-blur: 2px;
+    --panel-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    /* Page / view transition */
+    --page-slide-dur: 250ms;
+    --page-fade-dur: 250ms;
+    --page-slide-distance: 8px;
+    --page-blur: 3px;
+    --page-slide-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    /* Icon swap */
+    --icon-swap-dur: 250ms;
+    --icon-swap-blur: 2px;
+    --icon-swap-start-scale: 0.25;
+    --icon-swap-ease: ease-in-out;
+    /* Error state shake */
+    --shake-distance: 6px;
+    --shake-overshoot: 4px;
+    --shake-dur-a: 80ms;
+    --shake-dur-b: 60ms;
+    --shake-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --revert-dur: 280ms;
+    /* Toast open / close */
+    --toast-open: 350ms;
+    --toast-close: 250ms;
+    --toast-distance: 16px;
+    --toast-blur: 2px;
+    --toast-scale: 0.97;
+    --toast-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    /* Learn more directional hover */
+    --learn-shift: 3px;
+    --learn-in: 220ms;
+    --learn-out: 160ms;
+    --learn-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    /* Stagger reveal */
+    --stagger-dur: 380ms;
+    --stagger-distance: 10px;
+    --stagger-stagger: 40ms;
+    --stagger-blur: 2px;
+    --stagger-ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   html {
     font-family: var(--font-body);
     scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    line-height: 1.65;
   }
 
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
     text-wrap: balance;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  :where(button, a, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid #FF8A00;
+    outline-offset: 2px;
   }
 
   .tabular-nums {
@@ -31,160 +138,203 @@
 }
 
 /* ============================================================================
-   1. GLASSMORPHISM — Multi-layered frosted glass with specular rim lighting
+   1. GLASSMORPHISM — Deep Blue Surfaces (#012041 / #012B54) & Luminous #0877C9 Borders
    ============================================================================ */
 .erth-glass {
   background: linear-gradient(
     145deg,
-    rgba(255, 255, 255, 0.88) 0%,
-    rgba(244, 248, 254, 0.78) 55%,
-    rgba(232, 241, 252, 0.74) 100%
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(244, 247, 251, 0.86) 55%,
+    rgba(232, 241, 250, 0.82) 100%
   );
-  backdrop-filter: blur(24px) saturate(165%);
-  -webkit-backdrop-filter: blur(24px) saturate(165%);
-  border: 1px solid rgba(7, 53, 104, 0.14);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(8, 119, 201, 0.24);
   box-shadow:
-    0 22px 54px -12px rgba(7, 53, 104, 0.14),
-    0 8px 20px -6px rgba(7, 53, 104, 0.08),
+    0 22px 54px -12px rgba(1, 32, 65, 0.14),
+    0 8px 20px -6px rgba(8, 119, 201, 0.1),
     inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    inset 0 -1px 0 rgba(7, 53, 104, 0.05);
+    inset 0 -1px 0 rgba(8, 119, 201, 0.08);
 }
 
 .dark .erth-glass {
   background: linear-gradient(
     145deg,
-    rgba(255, 255, 255, 0.11) 0%,
-    rgba(7, 53, 104, 0.44) 48%,
-    rgba(3, 23, 46, 0.68) 100%
+    rgba(8, 119, 201, 0.16) 0%,
+    rgba(1, 43, 84, 0.82) 52%,
+    rgba(1, 32, 65, 0.92) 100%
   );
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(8, 119, 201, 0.42);
   box-shadow:
-    0 28px 68px -14px rgba(1, 10, 24, 0.72),
-    0 10px 26px -6px rgba(7, 53, 104, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    inset 0 -1px 0 rgba(242, 140, 40, 0.12);
+    0 28px 68px -14px rgba(1, 16, 36, 0.78),
+    0 10px 26px -6px rgba(8, 119, 201, 0.22),
+    inset 0 1px 0 rgba(244, 247, 251, 0.14),
+    inset 0 -1px 0 rgba(8, 119, 201, 0.18);
 }
 
 .erth-glass-subtle {
   background: linear-gradient(
     155deg,
-    rgba(255, 255, 255, 0.82) 0%,
-    rgba(240, 246, 253, 0.68) 100%
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(244, 247, 251, 0.78) 100%
   );
   backdrop-filter: blur(16px) saturate(145%);
   -webkit-backdrop-filter: blur(16px) saturate(145%);
-  border: 1px solid rgba(7, 53, 104, 0.12);
+  border: 1px solid rgba(8, 119, 201, 0.2);
   box-shadow:
-    0 10px 26px -8px rgba(7, 53, 104, 0.1),
-    0 2px 6px rgba(7, 53, 104, 0.05),
+    0 10px 26px -8px rgba(1, 32, 65, 0.1),
+    0 2px 6px rgba(8, 119, 201, 0.06),
     inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 .dark .erth-glass-subtle {
   background: linear-gradient(
     160deg,
-    rgba(7, 53, 104, 0.48) 0%,
-    rgba(4, 28, 56, 0.62) 100%
+    rgba(1, 43, 84, 0.76) 0%,
+    rgba(1, 32, 65, 0.88) 100%
   );
-  border: 1px solid rgba(147, 197, 253, 0.18);
+  border: 1px solid rgba(8, 119, 201, 0.35);
   box-shadow:
-    0 14px 32px -10px rgba(1, 10, 24, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    inset 0 -1px 0 rgba(2, 16, 36, 0.45);
+    0 14px 32px -10px rgba(1, 16, 36, 0.62),
+    inset 0 1px 0 rgba(244, 247, 251, 0.1),
+    inset 0 -1px 0 rgba(8, 119, 201, 0.14);
 }
 
 /* ============================================================================
-   2. REAL 3D — Tactile perspective depth, layered shadows & bevel highlights
+   2. REAL 3D — Tactile perspective depth tokenized with transitions.dev
    ============================================================================ */
 .erth-3d-card {
   transform: perspective(1200px) translate3d(0, 0, 0);
   transition:
-    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    transform var(--duration-fast) var(--ease-smooth-out),
+    box-shadow var(--duration-fast) var(--ease-smooth-out),
+    border-color var(--duration-quick) var(--ease-smooth-out);
   will-change: transform;
 }
 
 .erth-3d-card:hover {
   transform: perspective(1200px) translate3d(0, -4px, 0) rotateX(1.2deg);
   box-shadow:
-    0 24px 48px -12px rgba(7, 53, 104, 0.22),
-    0 10px 22px -8px rgba(242, 140, 40, 0.2),
+    0 24px 48px -12px rgba(1, 32, 65, 0.22),
+    0 10px 22px -8px rgba(8, 119, 201, 0.24),
     inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
 .dark .erth-3d-card:hover {
   box-shadow:
-    0 26px 54px -12px rgba(1, 10, 24, 0.8),
-    0 10px 28px -8px rgba(242, 140, 40, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    0 26px 54px -12px rgba(1, 16, 36, 0.85),
+    0 10px 28px -8px rgba(8, 119, 201, 0.35),
+    inset 0 1px 0 rgba(244, 247, 251, 0.18);
 }
 
 .erth-3d-frame {
   box-shadow:
-    0 18px 38px -10px rgba(3, 23, 46, 0.35),
-    0 6px 14px -4px rgba(7, 53, 104, 0.22),
-    inset 0 1px 0 rgba(255, 255, 255, 0.25);
-  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+    0 18px 38px -10px rgba(1, 32, 65, 0.42),
+    0 6px 14px -4px rgba(8, 119, 201, 0.24),
+    inset 0 1px 0 rgba(244, 247, 251, 0.22);
+  transition: transform var(--duration-fast) var(--ease-smooth-out);
 }
 
 .erth-3d-icon {
   box-shadow:
-    0 10px 22px -6px rgba(7, 53, 104, 0.22),
-    0 4px 10px -2px rgba(242, 140, 40, 0.22),
+    0 10px 22px -6px rgba(1, 32, 65, 0.22),
+    0 4px 10px -2px rgba(255, 138, 0, 0.24),
     inset 0 1px 0 rgba(255, 255, 255, 0.65),
-    inset 0 -2px 4px rgba(7, 53, 104, 0.08);
-  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    inset 0 -2px 4px rgba(1, 43, 84, 0.1);
+  transition: transform var(--duration-fast) var(--ease-smooth-out);
 }
 
 .dark .erth-3d-icon {
   box-shadow:
-    0 12px 24px -6px rgba(1, 10, 24, 0.6),
-    0 4px 14px -2px rgba(242, 140, 40, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.24),
-    inset 0 -2px 5px rgba(2, 16, 36, 0.5);
+    0 12px 24px -6px rgba(1, 16, 36, 0.65),
+    0 4px 14px -2px rgba(255, 138, 0, 0.28),
+    inset 0 1px 0 rgba(244, 247, 251, 0.18),
+    inset 0 -2px 5px rgba(1, 32, 65, 0.55);
 }
 
 /* ============================================================================
-   3. VIBRANT COLORS — Brand #073568 + #F28C28 + #FFFFFF luminous gradients
+   3. VIBRANT BRAND ACCENTS — Golden Orange #FF8A00 + Luminous Blue #0877C9
    ============================================================================ */
 .erth-btn-vibrant {
-  background: linear-gradient(135deg, #FFA64D 0%, #F28C28 52%, #D97214 100%);
-  color: #FFFFFF;
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: linear-gradient(135deg, #FF9E2C 0%, #FF8A00 55%, #E07600 100%);
+  color: #F4F7FB;
+  border: 1px solid rgba(255, 138, 0, 0.55);
   box-shadow:
-    0 12px 28px -6px rgba(242, 140, 40, 0.52),
-    0 4px 10px -2px rgba(7, 53, 104, 0.22),
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    inset 0 -2px 0 rgba(154, 52, 18, 0.25);
+    0 12px 28px -6px rgba(255, 138, 0, 0.45),
+    0 4px 10px -2px rgba(1, 32, 65, 0.28),
+    inset 0 1px 0 rgba(244, 247, 251, 0.4),
+    inset 0 -2px 0 rgba(1, 32, 65, 0.2);
   transition:
-    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1),
-    filter 160ms ease;
+    transform var(--duration-quick) var(--ease-smooth-out),
+    box-shadow var(--duration-quick) var(--ease-smooth-out),
+    filter var(--duration-quick) var(--ease-out);
 }
 
 .erth-btn-vibrant:hover {
   transform: translateY(-2px);
   filter: brightness(1.06);
   box-shadow:
-    0 16px 34px -6px rgba(242, 140, 40, 0.64),
-    0 6px 14px -2px rgba(7, 53, 104, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    0 16px 34px -6px rgba(255, 138, 0, 0.58),
+    0 6px 14px -2px rgba(1, 32, 65, 0.32),
+    inset 0 1px 0 rgba(244, 247, 251, 0.5);
 }
 
 .erth-btn-vibrant:active {
-  transform: translateY(0);
+  transform: translateY(0) scale(var(--scale-small));
 }
 
 .erth-text-gradient {
-  background: linear-gradient(135deg, #FFFFFF 0%, #FFD6AD 45%, #F28C28 100%);
+  background: linear-gradient(135deg, #F4F7FB 0%, #AFC4D8 45%, #FF8A00 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
+.erth-text-gradient-brand {
+  background: linear-gradient(135deg, #012041 0%, #0877C9 52%, #FF8A00 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .erth-text-gradient-brand {
+  background: linear-gradient(135deg, #F4F7FB 0%, #FFB14D 45%, #FF8A00 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.erth-icon-tile {
+  background-color: rgba(255, 138, 0, 0.12);
+  border: 1px solid rgba(8, 119, 201, 0.28);
+  transition:
+    transform var(--duration-fast) var(--ease-smooth-out),
+    background var(--duration-fast) var(--ease-smooth-out),
+    color var(--duration-quick) var(--ease-smooth-out),
+    border-color var(--duration-quick) var(--ease-smooth-out),
+    box-shadow var(--duration-fast) var(--ease-smooth-out);
+}
+
+.dark .erth-icon-tile {
+  background-color: rgba(1, 32, 65, 0.65);
+  border-color: rgba(8, 119, 201, 0.38);
+}
+
+.group:hover .erth-icon-tile {
+  background: linear-gradient(135deg, #FF9E2C 0%, #FF8A00 55%, #E07600 100%);
+  border-color: rgba(255, 138, 0, 0.65);
+  color: #F4F7FB !important;
+  box-shadow:
+    0 12px 28px -6px rgba(255, 138, 0, 0.5),
+    inset 0 1px 0 rgba(244, 247, 251, 0.45);
+}
+
+.group:hover .erth-icon-tile svg {
+  color: #F4F7FB !important;
+}
+
 /* ============================================================================
-   4. GENERATIVE DESIGN — Algorithmic orbital contours & ambient flow
+   4. GENERATIVE DESIGN — Orbital contours & subtle blue-orange ambient glow
    ============================================================================ */
 @keyframes erth-drift {
   0%, 100% {
@@ -201,29 +351,280 @@
 
 .erth-generative-surface {
   background-image:
-    radial-gradient(circle at 88% 14%, rgba(242, 140, 40, 0.16), transparent 46%),
-    radial-gradient(circle at 12% 86%, rgba(7, 53, 104, 0.22), transparent 52%);
+    radial-gradient(circle at 88% 14%, rgba(255, 138, 0, 0.11), transparent 46%),
+    radial-gradient(circle at 12% 86%, rgba(8, 119, 201, 0.15), transparent 52%);
 }
 
 .dark .erth-generative-surface {
   background-image:
-    radial-gradient(circle at 88% 14%, rgba(242, 140, 40, 0.2), transparent 46%),
-    radial-gradient(circle at 12% 86%, rgba(56, 189, 248, 0.14), transparent 52%);
+    radial-gradient(circle at 88% 14%, rgba(255, 138, 0, 0.14), transparent 46%),
+    radial-gradient(circle at 12% 86%, rgba(8, 119, 201, 0.22), transparent 52%);
+}
+
+/* ============================================================================
+   5. TRANSITIONS.DEV — Production t-* Choreography (Scoped + Reduced Motion)
+   ============================================================================ */
+
+/* 06-modal: Backdrop + Dialog scale & opacity (exit faster than enter) */
+.t-backdrop {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--modal-open-dur) var(--modal-ease);
+  will-change: opacity;
+}
+.t-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.t-backdrop.is-closing {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--modal-close-dur) var(--modal-ease);
+}
+
+.t-modal {
+  transform-origin: center;
+  transform: scale(var(--modal-scale));
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform var(--modal-open-dur) var(--modal-ease),
+    opacity var(--modal-open-dur) var(--modal-ease);
+  will-change: transform, opacity;
+}
+.t-modal.is-open {
+  transform: scale(1);
+  opacity: 1;
+  pointer-events: auto;
+}
+.t-modal.is-closing {
+  transform: scale(var(--modal-scale-close));
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform var(--modal-close-dur) var(--modal-ease),
+    opacity var(--modal-close-dur) var(--modal-ease);
+}
+
+/* 05-menu-dropdown: Origin-aware dropdown popover */
+.t-dropdown {
+  transform-origin: top left;
+  transform: scale(var(--dropdown-pre-scale));
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform var(--dropdown-open-dur) var(--dropdown-ease),
+    opacity var(--dropdown-open-dur) var(--dropdown-ease);
+  will-change: transform, opacity;
+}
+.t-dropdown[data-origin="top-right"] { transform-origin: top right; }
+.t-dropdown[data-origin="top-center"] { transform-origin: top center; }
+.t-dropdown[data-origin="bottom-left"] { transform-origin: bottom left; }
+.t-dropdown[data-origin="bottom-center"] { transform-origin: bottom center; }
+.t-dropdown[data-origin="bottom-right"] { transform-origin: bottom right; }
+.t-dropdown.is-open {
+  transform: scale(1);
+  opacity: 1;
+  pointer-events: auto;
+}
+.t-dropdown.is-closing {
+  transform: scale(var(--dropdown-closing-scale));
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform var(--dropdown-close-dur) var(--dropdown-ease),
+    opacity var(--dropdown-close-dur) var(--dropdown-ease);
+}
+
+/* 07-panel-reveal: Slide + cross-blur panel (mobile drawer / expandable surfaces) */
+.t-panel-slide {
+  transform: translateY(calc(var(--panel-translate-y) * -1));
+  opacity: 0;
+  filter: blur(var(--panel-blur));
+  pointer-events: none;
+  transition:
+    transform var(--panel-close-dur) var(--panel-ease),
+    opacity var(--panel-close-dur) var(--panel-ease),
+    filter var(--panel-close-dur) var(--panel-ease);
+  will-change: transform, opacity, filter;
+}
+.t-panel-slide[data-open="true"] {
+  transform: translateY(0);
+  opacity: 1;
+  filter: blur(0);
+  pointer-events: auto;
+  transition:
+    transform var(--panel-open-dur) var(--panel-ease),
+    opacity var(--panel-open-dur) var(--panel-ease),
+    filter var(--panel-open-dur) var(--panel-ease);
+}
+
+/* 09-icon-swap: Cross-fade icons in the same grid slot */
+.t-icon-swap {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+}
+.t-icon-swap .t-icon {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    opacity var(--icon-swap-dur) var(--icon-swap-ease),
+    filter var(--icon-swap-dur) var(--icon-swap-ease),
+    transform var(--icon-swap-dur) var(--icon-swap-ease);
+}
+.t-icon-swap[data-state="a"] .t-icon[data-icon="a"],
+.t-icon-swap[data-state="b"] .t-icon[data-icon="b"] {
+  opacity: 1;
+  filter: blur(0);
+  transform: scale(1);
+}
+.t-icon-swap[data-state="a"] .t-icon[data-icon="b"],
+.t-icon-swap[data-state="b"] .t-icon[data-icon="a"] {
+  opacity: 0;
+  filter: blur(var(--icon-swap-blur));
+  transform: scale(var(--icon-swap-start-scale));
+  pointer-events: none;
+}
+
+/* 08-page-side-by-side / view & tab entrance */
+@keyframes t-view-enter-anim {
+  from {
+    opacity: 0;
+    transform: translateY(var(--page-slide-distance));
+    filter: blur(var(--page-blur));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.t-view-enter {
+  animation: t-view-enter-anim var(--page-slide-dur) var(--page-slide-ease) both;
+}
+
+/* 18-texts-reveal: Staggered item entrance using --duration-stagger */
+@keyframes t-stagger-enter-anim {
+  from {
+    opacity: 0;
+    transform: translateY(var(--stagger-distance));
+    filter: blur(var(--stagger-blur));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.t-stagger-item {
+  animation: t-stagger-enter-anim var(--stagger-dur) var(--stagger-ease) both;
+  animation-delay: calc(var(--stagger-stagger) * var(--stagger-index, 0));
+}
+
+/* 22-toast: Subtle status & toast entrance */
+@keyframes t-toast-enter-anim {
+  from {
+    opacity: 0;
+    transform: translateY(var(--toast-distance)) scale(var(--toast-scale));
+    filter: blur(var(--toast-blur));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.t-toast-enter {
+  animation: t-toast-enter-anim var(--toast-open) var(--toast-ease) both;
+}
+
+/* 12-error-state-shake: Form validation error attention cue */
+@keyframes t-input-shake {
+  0%      { transform: translateX(0); animation-timing-function: var(--shake-ease); }
+  28.57%  { transform: translateX(var(--shake-distance)); animation-timing-function: var(--shake-ease); }
+  57.14%  { transform: translateX(calc(var(--shake-distance) * -1)); animation-timing-function: var(--shake-ease); }
+  78.57%  { transform: translateX(var(--shake-overshoot)); animation-timing-function: var(--shake-ease); }
+  100%    { transform: translateX(0); }
+}
+
+.t-input {
+  transition:
+    border-color var(--duration-quick) var(--ease-out),
+    box-shadow var(--duration-quick) var(--ease-out);
+}
+.t-input.is-shaking {
+  animation: t-input-shake calc(var(--shake-dur-a) * 2 + var(--shake-dur-b) * 2) linear;
+}
+
+/* 24-learn-more-hover: RTL-aware directional arrow nudge */
+.t-learn-arrow {
+  transition: transform var(--learn-out) var(--learn-ease);
+}
+[dir="ltr"] .t-learn:hover .t-learn-arrow,
+[dir="ltr"] .group:hover .t-learn-arrow {
+  transform: translateX(var(--learn-shift));
+  transition-duration: var(--learn-in);
+}
+[dir="rtl"] .t-learn:hover .t-learn-arrow,
+[dir="rtl"] .group:hover .t-learn-arrow {
+  transform: translateX(calc(var(--learn-shift) * -1));
+  transition-duration: var(--learn-in);
+}
+
+/* Tactile press feedback & SVG ring stroke progress */
+.t-press {
+  transition:
+    transform var(--duration-micro) var(--ease-smooth-out),
+    background-color var(--duration-quick) var(--ease-smooth-out),
+    border-color var(--duration-quick) var(--ease-smooth-out),
+    color var(--duration-quick) var(--ease-smooth-out),
+    box-shadow var(--duration-quick) var(--ease-smooth-out);
+}
+.t-press:active:not(:disabled) {
+  transform: scale(var(--scale-small));
+}
+
+.t-ring-progress {
+  transition: stroke-dashoffset var(--duration-slow) var(--ease-smooth-out);
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .erth-3d-card,
   .erth-3d-frame,
   .erth-3d-icon,
   .erth-btn-vibrant,
-  .erth-generative-orb {
+  .erth-icon-tile,
+  .erth-generative-orb,
+  .t-backdrop,
+  .t-modal,
+  .t-dropdown,
+  .t-panel-slide,
+  .t-icon-swap .t-icon,
+  .t-view-enter,
+  .t-stagger-item,
+  .t-toast-enter,
+  .t-input,
+  .t-learn-arrow,
+  .t-press,
+  .t-ring-progress {
     animation: none !important;
     transition: none !important;
     transform: none !important;
+    filter: none !important;
   }
 }
 
-/* Custom subtle scrollbars matching the #073568 & #F28C28 glass theme */
+/* Custom subtle scrollbars matching #012041, #0877C9 & #FF8A00 */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -234,14 +635,14 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(7, 53, 104, 0.35);
+  background: rgba(8, 119, 201, 0.35);
   border-radius: 9999px;
 }
 
 .dark ::-webkit-scrollbar-thumb {
-  background: rgba(56, 189, 248, 0.28);
+  background: rgba(8, 119, 201, 0.45);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(242, 140, 40, 0.85);
+  background: rgba(255, 138, 0, 0.85);
 }

@@ -24,6 +24,7 @@ import {
 import { ACTIVITY_CATEGORIES, IMAGES } from '../data/clubData';
 import { ClubMemberRecord, Language, PageId } from '../types';
 import { ErthLogo } from '../components/ErthLogo';
+import { MotionModal } from '../components/MotionModal';
 import { SafeImage } from '../components/SafeImage';
 
 interface MembershipPageProps {
@@ -51,10 +52,19 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
   const [acceptedTerms, setAcceptedTerms] = useState(true);
   const [termsModalOpen, setTermsModalOpen] = useState(false);
   const [error, setError] = useState('');
+  const [shakeValidation, setShakeValidation] = useState(false);
   const [joined, setJoined] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const isAr = language === 'ar';
+
+  const triggerShake = () => {
+    setShakeValidation(false);
+    window.requestAnimationFrame(() => {
+      setShakeValidation(true);
+      window.setTimeout(() => setShakeValidation(false), 320);
+    });
+  };
 
   const handleFileSelected = (file: File | undefined | null) => {
     if (!file) return;
@@ -93,6 +103,7 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
           ? 'يرجى تعبئة الحقول المطلوبة: الاسم الكامل، العمر، رقم الهاتف، والبريد الإلكتروني.'
           : 'Please fill in all required fields: full name, age, phone, and email.'
       );
+      triggerShake();
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
@@ -101,6 +112,7 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
           ? 'يرجى إدخال بريد إلكتروني صحيح.'
           : 'Please enter a valid email address.'
       );
+      triggerShake();
       return;
     }
     if (!acceptedTerms) {
@@ -109,6 +121,7 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
           ? 'يرجى الموافقة على الشروط والأحكام وسياسة الخصوصية لإرسال الطلب.'
           : 'Please agree to the terms, conditions, and privacy policy to continue.'
       );
+      triggerShake();
       return;
     }
 
@@ -197,7 +210,7 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
   return (
     <div className="pb-12">
       {/* Subpage Hero Banner */}
-      <section className="relative h-64 sm:h-72 pt-16 flex items-center overflow-hidden bg-[#031934] border-b border-sky-300/20">
+      <section className="relative h-64 sm:h-72 pt-16 flex items-center overflow-hidden bg-[#012041] border-b border-[#0877C9]/35">
         <SafeImage
           src={IMAGES.heroSunset}
           alt={isAr ? 'العضوية والانضمام — نادي إرث' : 'Erth Club Membership'}
@@ -206,49 +219,50 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
         <div
           className={`absolute inset-0 ${
             isAr
-              ? 'bg-gradient-to-l from-[#031934]/95 via-[#073568]/82 to-[#073568]/45'
-              : 'bg-gradient-to-r from-[#031934]/95 via-[#073568]/82 to-[#073568]/45'
+              ? 'bg-gradient-to-l from-[#012041]/96 via-[#012B54]/82 to-[#012B54]/42'
+              : 'bg-gradient-to-r from-[#012041]/96 via-[#012B54]/82 to-[#012B54]/42'
           }`}
         />
         <div
           className="pointer-events-none absolute -top-20 end-10 w-72 h-72 rounded-full opacity-35 blur-3xl"
-          style={{ background: 'radial-gradient(circle, rgba(242,140,40,0.45), transparent 70%)' }}
+          style={{ background: 'radial-gradient(circle, rgba(255,138,0,0.22), transparent 70%)' }}
         />
         <svg
-          className="pointer-events-none absolute -bottom-16 end-8 w-56 h-56 text-white/10"
+          className="pointer-events-none absolute -bottom-16 end-8 w-56 h-56 text-[#0877C9]/20"
           viewBox="0 0 200 200"
           fill="none"
           aria-hidden="true"
         >
           <circle cx="100" cy="100" r="82" stroke="currentColor" strokeWidth="1" strokeDasharray="5 6" />
-          <circle cx="100" cy="100" r="52" stroke="#F28C28" strokeOpacity="0.4" strokeWidth="1" />
+          <circle cx="100" cy="100" r="52" stroke="#FF8A00" strokeOpacity="0.45" strokeWidth="1" />
         </svg>
 
         <div className="relative z-10 max-w-[1400px] mx-auto w-full px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2 text-xs text-sky-100/80 mb-3">
+          <div className="flex items-center gap-2 text-xs text-[#AFC4D8] mb-3">
             <button
               type="button"
               onClick={() => onNavigate('home')}
-              className="hover:text-[#FFA64D] inline-flex items-center gap-1 cursor-pointer transition-colors"
+              className="hover:text-[#FF8A00] inline-flex items-center gap-1 cursor-pointer transition-colors"
             >
               <Home className="w-3.5 h-3.5" />
               <span>{isAr ? 'الرئيسية' : 'Home'}</span>
             </button>
             <span aria-hidden="true">/</span>
-            <span className="text-[#FFA64D] font-semibold">
+            <span className="text-[#FF8A00] font-semibold">
               {isAr ? 'العضوية والانضمام' : 'Membership & Joining'}
             </span>
           </div>
 
-          <div className="flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-xl bg-white/12 backdrop-blur-xl border border-white/25 text-[#FFA64D] flex items-center justify-center shrink-0 erth-3d-icon">
+          <div className="flex items-start gap-3.5">
+            <div className="w-12 h-12 rounded-xl bg-[#012B54]/75 backdrop-blur-xl border border-[#0877C9]/45 text-[#FF8A00] flex items-center justify-center shrink-0 erth-3d-icon mt-1">
               <Users className="w-7 h-7" />
             </div>
             <div>
-              <h1 className="font-display font-extrabold text-2xl sm:text-4xl text-white drop-shadow-sm">
+              <h1 className="font-display font-extrabold text-2xl sm:text-4xl text-[#F4F7FB] drop-shadow-sm">
                 {isAr ? 'العضوية والانضمام' : 'Membership & Joining'}
               </h1>
-              <p className="text-sm text-sky-100/90 mt-1">
+              <div className="mt-2 w-14 h-1 rounded-full bg-[#FF8A00]" />
+              <p className="text-sm text-[#AFC4D8] mt-1.5">
                 {isAr
                   ? 'كن جزءاً من مجتمعنا الإبداعي .. وانضم إلى نادي إرث'
                   : 'Become part of our creative community .. and join Erth Club'}
@@ -264,15 +278,15 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
           {/* Right Column (RTL Start): Registration Form */}
           <div className="lg:col-span-6 rounded-3xl erth-glass erth-generative-surface p-6 sm:p-8 flex flex-col justify-between">
             <div>
-              <div className="flex items-start gap-3 pb-4 border-b border-[#073568]/12 dark:border-sky-300/18 mb-5">
-                <div className="w-10 h-10 rounded-xl bg-[#F28C28]/15 dark:bg-white/10 border border-[#F28C28]/35 dark:border-sky-300/25 text-[#F28C28] dark:text-[#FFA64D] flex items-center justify-center shrink-0 mt-0.5 erth-3d-icon">
+              <div className="flex items-start gap-3 pb-4 border-b border-[#0877C9]/25 mb-5">
+                <div className="w-10 h-10 rounded-xl bg-[#FF8A00]/15 dark:bg-[#012041]/60 border border-[#FF8A00]/40 dark:border-[#0877C9]/40 text-[#FF8A00] flex items-center justify-center shrink-0 mt-0.5 erth-3d-icon">
                   <UserPlus className="w-5 h-5" />
                 </div>
                 <div>
-                  <h2 className="font-display font-extrabold text-xl text-[#073568] dark:text-white">
+                  <h2 className="font-display font-extrabold text-xl text-[#012041] dark:text-[#F4F7FB]">
                     {isAr ? 'استمارة التسجيل' : 'Registration Form'}
                   </h2>
-                  <p className="text-xs sm:text-sm text-slate-600 dark:text-sky-100/75 mt-1">
+                  <p className="text-xs sm:text-sm text-[#3E5C7A] dark:text-[#AFC4D8] mt-1">
                     {isAr
                       ? 'يرجى تعبئة البيانات التالية بدقة، وسيتم إرسال طلبك إلى إدارة النادي لمراجعته والموافقة عليه.'
                       : 'Please fill out your details accurately; your request will be reviewed by club management.'}
@@ -281,7 +295,11 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
               </div>
 
               {joined && (
-                <div className="mb-5 rounded-xl border border-emerald-500/40 bg-emerald-500/15 backdrop-blur-md p-4 flex flex-wrap items-center justify-between gap-3 text-sm text-emerald-800 dark:text-emerald-200">
+                <div
+                  role="status"
+                  aria-live="polite"
+                  className="t-toast-enter mb-5 rounded-xl border border-emerald-500/40 bg-emerald-500/15 backdrop-blur-md p-4 flex flex-wrap items-center justify-between gap-3 text-sm text-emerald-800 dark:text-emerald-200"
+                >
                   <div className="flex items-center gap-2.5">
                     <CheckCircle2 className="w-5 h-5 shrink-0" />
                     <span>
@@ -293,7 +311,7 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
                   <button
                     type="button"
                     onClick={() => onNavigate('account')}
-                    className="text-xs font-bold underline cursor-pointer whitespace-nowrap"
+                    className="t-press text-xs font-bold underline cursor-pointer whitespace-nowrap"
                   >
                     {isAr ? 'الانتقال إلى بوابة العضو' : 'Go to Member Portal'}
                   </button>
@@ -301,52 +319,82 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
               )}
 
               {error && (
-                <div className="mb-5 rounded-xl border border-red-500/40 bg-red-500/15 backdrop-blur-md p-3.5 text-sm text-red-700 dark:text-red-200">
+                <div
+                  id="mem-form-error"
+                  role="alert"
+                  aria-live="polite"
+                  className="t-toast-enter mb-5 rounded-xl border border-red-500/40 bg-red-500/15 backdrop-blur-md p-3.5 text-sm text-red-700 dark:text-red-200"
+                >
                   {error}
                 </div>
               )}
 
-              <form onSubmit={handleSubmit} className="space-y-4">
+              <form onSubmit={handleSubmit} noValidate className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
                   {/* Right sub-column (RTL): Full Name, Phone, Interests */}
                   <div className="space-y-4">
                     <div>
-                      <label className="flex items-center gap-1.5 text-xs font-bold text-[#073568] dark:text-sky-50 mb-1.5">
-                        <User className="w-3.5 h-3.5 text-[#F28C28] dark:text-[#FFA64D]" />
+                      <label htmlFor="mem-fullname" className="flex items-center gap-1.5 text-xs font-bold text-[#012041] dark:text-[#F4F7FB] mb-1.5">
+                        <User className="w-3.5 h-3.5 text-[#FF8A00]" aria-hidden="true" />
                         <span>{isAr ? 'الاسم الكامل *' : 'Full Name *'}</span>
                       </label>
                       <input
+                        id="mem-fullname"
                         type="text"
+                        autoComplete="name"
+                        required
+                        aria-invalid={Boolean(error) && !fullName.trim()}
+                        aria-describedby={error ? 'mem-form-error' : undefined}
                         value={fullName}
-                        onChange={(e) => setFullName(e.target.value)}
+                        onChange={(e) => {
+                          setFullName(e.target.value);
+                          if (error) setError('');
+                        }}
                         placeholder={isAr ? 'أدخل اسمك الكامل' : 'Enter your full name'}
-                        className="w-full h-11 px-4 rounded-xl border border-[#073568]/15 dark:border-sky-300/25 bg-white/80 dark:bg-[#031934]/60 text-sm text-[#073568] dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-100/45 focus:outline-none focus:border-[#F28C28] dark:focus:border-[#F28C28] transition-colors"
+                        className={`t-input w-full h-11 px-4 rounded-xl border bg-[#FFFFFF]/88 dark:bg-[#012041]/85 text-sm text-[#012041] dark:text-[#F4F7FB] placeholder:text-[#3E5C7A]/60 dark:placeholder:text-[#AFC4D8]/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF8A00]/75 focus:border-[#FF8A00] ${
+                          shakeValidation && !fullName.trim()
+                            ? 'is-shaking border-red-500/70'
+                            : 'border-[#0877C9]/30 dark:border-[#0877C9]/45'
+                        }`}
                       />
                     </div>
 
                     <div>
-                      <label className="flex items-center gap-1.5 text-xs font-bold text-[#073568] dark:text-sky-50 mb-1.5">
-                        <Phone className="w-3.5 h-3.5 text-[#F28C28] dark:text-[#FFA64D]" />
+                      <label htmlFor="mem-phone" className="flex items-center gap-1.5 text-xs font-bold text-[#012041] dark:text-[#F4F7FB] mb-1.5">
+                        <Phone className="w-3.5 h-3.5 text-[#FF8A00]" aria-hidden="true" />
                         <span>{isAr ? 'رقم الهاتف *' : 'Phone Number *'}</span>
                       </label>
                       <input
+                        id="mem-phone"
                         type="tel"
+                        autoComplete="tel"
+                        required
+                        aria-invalid={Boolean(error) && !phone.trim()}
+                        aria-describedby={error ? 'mem-form-error' : undefined}
                         value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
+                        onChange={(e) => {
+                          setPhone(e.target.value);
+                          if (error) setError('');
+                        }}
                         placeholder={isAr ? 'أدخل رقم هاتفك' : 'Enter your phone number'}
-                        className="w-full h-11 px-4 rounded-xl border border-[#073568]/15 dark:border-sky-300/25 bg-white/80 dark:bg-[#031934]/60 text-sm text-[#073568] dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-100/45 focus:outline-none focus:border-[#F28C28] dark:focus:border-[#F28C28] transition-colors"
+                        className={`t-input w-full h-11 px-4 rounded-xl border bg-[#FFFFFF]/88 dark:bg-[#012041]/85 text-sm text-[#012041] dark:text-[#F4F7FB] placeholder:text-[#3E5C7A]/60 dark:placeholder:text-[#AFC4D8]/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF8A00]/75 focus:border-[#FF8A00] ${
+                          shakeValidation && !phone.trim()
+                            ? 'is-shaking border-red-500/70'
+                            : 'border-[#0877C9]/30 dark:border-[#0877C9]/45'
+                        }`}
                       />
                     </div>
 
                     <div>
-                      <label className="flex items-center gap-1.5 text-xs font-bold text-[#073568] dark:text-sky-50 mb-1.5">
-                        <Star className="w-3.5 h-3.5 text-[#F28C28] dark:text-[#FFA64D]" />
+                      <label htmlFor="mem-committee" className="flex items-center gap-1.5 text-xs font-bold text-[#012041] dark:text-[#F4F7FB] mb-1.5">
+                        <Star className="w-3.5 h-3.5 text-[#FF8A00]" aria-hidden="true" />
                         <span>{isAr ? 'التخصصات / الاهتمامات' : 'Specialties / Interests'}</span>
                       </label>
                       <select
+                        id="mem-committee"
                         value={committee}
                         onChange={(e) => setCommittee(e.target.value)}
-                        className="w-full h-11 px-4 rounded-xl border border-[#073568]/15 dark:border-sky-300/25 bg-white/80 dark:bg-[#031934]/60 dark:[&>option]:bg-[#041d38] dark:[&>option]:text-white text-sm text-[#073568] dark:text-white focus:outline-none focus:border-[#F28C28] dark:focus:border-[#F28C28] transition-colors"
+                        className="w-full h-11 px-4 rounded-xl border border-[#0877C9]/30 dark:border-[#0877C9]/45 bg-[#FFFFFF]/88 dark:bg-[#012041]/85 dark:[&>option]:bg-[#012B54] dark:[&>option]:text-[#F4F7FB] text-sm text-[#012041] dark:text-[#F4F7FB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF8A00]/75 focus:border-[#FF8A00] transition-colors"
                       >
                         <option value="">{isAr ? 'اختر اهتماماتك' : 'Select your interests'}</option>
                         {ACTIVITY_CATEGORIES.map((cat) => (
@@ -361,14 +409,25 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
                   {/* Left sub-column (RTL): Age, Email, Personal Photo Upload */}
                   <div className="space-y-4">
                     <div>
-                      <label className="flex items-center gap-1.5 text-xs font-bold text-[#073568] dark:text-sky-50 mb-1.5">
-                        <Calendar className="w-3.5 h-3.5 text-[#F28C28] dark:text-[#FFA64D]" />
+                      <label htmlFor="mem-age" className="flex items-center gap-1.5 text-xs font-bold text-[#012041] dark:text-[#F4F7FB] mb-1.5">
+                        <Calendar className="w-3.5 h-3.5 text-[#FF8A00]" aria-hidden="true" />
                         <span>{isAr ? 'العمر *' : 'Age *'}</span>
                       </label>
                       <select
+                        id="mem-age"
+                        required
+                        aria-invalid={Boolean(error) && !age}
+                        aria-describedby={error ? 'mem-form-error' : undefined}
                         value={age}
-                        onChange={(e) => setAge(e.target.value)}
-                        className="w-full h-11 px-4 rounded-xl border border-[#073568]/15 dark:border-sky-300/25 bg-white/80 dark:bg-[#031934]/60 dark:[&>option]:bg-[#041d38] dark:[&>option]:text-white text-sm text-[#073568] dark:text-white focus:outline-none focus:border-[#F28C28] dark:focus:border-[#F28C28] transition-colors"
+                        onChange={(e) => {
+                          setAge(e.target.value);
+                          if (error) setError('');
+                        }}
+                        className={`t-input w-full h-11 px-4 rounded-xl border bg-[#FFFFFF]/88 dark:bg-[#012041]/85 dark:[&>option]:bg-[#012B54] dark:[&>option]:text-[#F4F7FB] text-sm text-[#012041] dark:text-[#F4F7FB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF8A00]/75 focus:border-[#FF8A00] ${
+                          shakeValidation && !age
+                            ? 'is-shaking border-red-500/70'
+                            : 'border-[#0877C9]/30 dark:border-[#0877C9]/45'
+                        }`}
                       >
                         <option value="">{isAr ? 'اختر عمرك' : 'Select your age'}</option>
                         {AGE_OPTIONS.map((yr) => (
@@ -380,25 +439,38 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
                     </div>
 
                     <div>
-                      <label className="flex items-center gap-1.5 text-xs font-bold text-[#073568] dark:text-sky-50 mb-1.5">
-                        <Mail className="w-3.5 h-3.5 text-[#F28C28] dark:text-[#FFA64D]" />
+                      <label htmlFor="mem-email" className="flex items-center gap-1.5 text-xs font-bold text-[#012041] dark:text-[#F4F7FB] mb-1.5">
+                        <Mail className="w-3.5 h-3.5 text-[#FF8A00]" aria-hidden="true" />
                         <span>{isAr ? 'البريد الإلكتروني *' : 'Email Address *'}</span>
                       </label>
                       <input
+                        id="mem-email"
                         type="email"
+                        autoComplete="email"
+                        required
+                        aria-invalid={Boolean(error) && (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()))}
+                        aria-describedby={error ? 'mem-form-error' : undefined}
                         value={email}
-                        onChange={(e) => setEmail(e.target.value)}
+                        onChange={(e) => {
+                          setEmail(e.target.value);
+                          if (error) setError('');
+                        }}
                         placeholder={isAr ? 'أدخل بريدك الإلكتروني' : 'Enter your email address'}
-                        className="w-full h-11 px-4 rounded-xl border border-[#073568]/15 dark:border-sky-300/25 bg-white/80 dark:bg-[#031934]/60 text-sm text-[#073568] dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-100/45 focus:outline-none focus:border-[#F28C28] dark:focus:border-[#F28C28] transition-colors"
+                        className={`t-input w-full h-11 px-4 rounded-xl border bg-[#FFFFFF]/88 dark:bg-[#012041]/85 text-sm text-[#012041] dark:text-[#F4F7FB] placeholder:text-[#3E5C7A]/60 dark:placeholder:text-[#AFC4D8]/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF8A00]/75 focus:border-[#FF8A00] ${
+                          shakeValidation && (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()))
+                            ? 'is-shaking border-red-500/70'
+                            : 'border-[#0877C9]/30 dark:border-[#0877C9]/45'
+                        }`}
                       />
                     </div>
 
                     <div>
-                      <label className="flex items-center gap-1.5 text-xs font-bold text-[#073568] dark:text-sky-50 mb-1.5">
-                        <Camera className="w-3.5 h-3.5 text-[#F28C28] dark:text-[#FFA64D]" />
+                      <label htmlFor="mem-avatar-upload" className="flex items-center gap-1.5 text-xs font-bold text-[#012041] dark:text-[#F4F7FB] mb-1.5">
+                        <Camera className="w-3.5 h-3.5 text-[#FF8A00]" aria-hidden="true" />
                         <span>{isAr ? 'الصورة الشخصية *' : 'Personal Photo *'}</span>
                       </label>
                       <input
+                        id="mem-avatar-upload"
                         ref={fileInputRef}
                         type="file"
                         accept="image/png,image/jpeg"
@@ -425,10 +497,10 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
                           setDragOver(false);
                           handleFileSelected(e.dataTransfer.files?.[0]);
                         }}
-                        className={`rounded-xl border border-dashed px-3 py-3 text-center transition-colors cursor-pointer ${
+                        className={`rounded-xl border border-dashed px-3 py-3 text-center transition-all duration-[var(--duration-quick)] cursor-pointer ${
                           dragOver
-                            ? 'border-[#F28C28] bg-[#F28C28]/15'
-                            : 'border-[#073568]/20 dark:border-sky-300/25 bg-white/65 dark:bg-[#031934]/45 hover:border-[#F28C28] dark:hover:border-[#FFA64D]'
+                            ? 'border-[#FF8A00] bg-[#FF8A00]/15 scale-[1.01]'
+                            : 'border-[#0877C9]/35 bg-[#FFFFFF]/70 dark:bg-[#012041]/60 hover:border-[#FF8A00]'
                         }`}
                       >
                         {avatarDataUrl ? (
@@ -436,10 +508,10 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
                             <img
                               src={avatarDataUrl}
                               alt={avatarFileName || 'Preview'}
-                              className="w-11 h-11 rounded-full object-cover border border-[#F28C28]"
+                              className="w-11 h-11 rounded-full object-cover border border-[#FF8A00]"
                             />
                             <div className="text-start min-w-0">
-                              <div className="text-xs font-semibold text-[#073568] dark:text-white truncate max-w-[140px]">
+                              <div className="text-xs font-semibold text-[#012041] dark:text-[#F4F7FB] truncate max-w-[140px]">
                                 {avatarFileName}
                               </div>
                               <button
@@ -449,7 +521,7 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
                                   setAvatarDataUrl(null);
                                   setAvatarFileName('');
                                 }}
-                                className="text-[11px] text-[#073568] dark:text-[#38bdf8] hover:underline cursor-pointer"
+                                className="text-[11px] text-[#0877C9] dark:text-[#FF8A00] hover:underline cursor-pointer"
                               >
                                 {isAr ? 'تغيير الصورة' : 'Change photo'}
                               </button>
@@ -457,13 +529,13 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
                           </div>
                         ) : (
                           <div className="flex flex-col items-center gap-1">
-                            <div className="w-9 h-9 rounded-full bg-[#073568]/10 dark:bg-white/10 border border-[#073568]/20 dark:border-sky-300/25 flex items-center justify-center text-[#073568] dark:text-[#38bdf8] erth-3d-icon">
+                            <div className="w-9 h-9 rounded-full bg-[#0877C9]/12 dark:bg-[#012B54]/75 border border-[#0877C9]/35 flex items-center justify-center text-[#0877C9] dark:text-[#FF8A00] erth-3d-icon">
                               <User className="w-4 h-4" />
                             </div>
-                            <span className="text-xs font-semibold text-[#073568] dark:text-sky-50">
+                            <span className="text-xs font-semibold text-[#012041] dark:text-[#F4F7FB]">
                               {isAr ? 'اضغط لرفع الصورة أو اسحبها هنا' : 'Click to upload or drag & drop'}
                             </span>
-                            <span className="text-[10px] text-slate-500 dark:text-sky-100/60">
+                            <span className="text-[10px] text-[#3E5C7A] dark:text-[#AFC4D8]">
                               {isAr
                                 ? 'الصيغ المقبولة: PNG, JPG | الحد الأقصى للحجم: 2MB'
                                 : 'Accepted: PNG, JPG | Max size: 2MB'}
@@ -477,11 +549,12 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
 
                 {/* Short Bio (Optional) */}
                 <div>
-                  <label className="flex items-center gap-1.5 text-xs font-bold text-[#073568] dark:text-sky-50 mb-1.5">
-                    <MessageSquare className="w-3.5 h-3.5 text-[#F28C28] dark:text-[#FFA64D]" />
+                  <label htmlFor="mem-bio" className="flex items-center gap-1.5 text-xs font-bold text-[#012041] dark:text-[#F4F7FB] mb-1.5">
+                    <MessageSquare className="w-3.5 h-3.5 text-[#FF8A00]" aria-hidden="true" />
                     <span>{isAr ? 'نبذة مختصرة عنك (اختياري)' : 'Short Bio (Optional)'}</span>
                   </label>
                   <textarea
+                    id="mem-bio"
                     rows={3}
                     value={bio}
                     onChange={(e) => setBio(e.target.value)}
@@ -490,25 +563,28 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
                         ? 'اكتب نبذة قصيرة عن نفسك، مهاراتك أو أي معلومات إضافية ترغب بمشاركتها.'
                         : 'Write a brief note about yourself, your skills, or interests.'
                     }
-                    className="w-full p-3.5 rounded-xl border border-[#073568]/15 dark:border-sky-300/25 bg-white/80 dark:bg-[#031934]/60 text-sm text-[#073568] dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-100/45 focus:outline-none focus:border-[#F28C28] dark:focus:border-[#F28C28] transition-colors"
+                    className="w-full p-3.5 rounded-xl border border-[#0877C9]/30 dark:border-[#0877C9]/45 bg-[#FFFFFF]/88 dark:bg-[#012041]/85 text-sm text-[#012041] dark:text-[#F4F7FB] placeholder:text-[#3E5C7A]/60 dark:placeholder:text-[#AFC4D8]/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF8A00]/75 focus:border-[#FF8A00] transition-colors"
                   />
                 </div>
 
                 {/* Terms Agreement */}
-                <div className="flex items-center justify-end gap-2 text-xs text-slate-600 dark:text-sky-100/75">
+                <div className="flex items-center justify-start gap-2 text-xs text-[#3E5C7A] dark:text-[#AFC4D8]">
                   <input
                     id="membership-terms"
                     type="checkbox"
                     checked={acceptedTerms}
-                    onChange={(e) => setAcceptedTerms(e.target.checked)}
-                    className="w-4 h-4 rounded accent-[#F28C28] cursor-pointer"
+                    onChange={(e) => {
+                      setAcceptedTerms(e.target.checked);
+                      if (error) setError('');
+                    }}
+                    className="w-4 h-4 rounded accent-[#FF8A00] cursor-pointer"
                   />
                   <label htmlFor="membership-terms" className="cursor-pointer">
                     {isAr ? 'أوافق على ' : 'I agree to the '}
                     <button
                       type="button"
                       onClick={() => setTermsModalOpen(true)}
-                      className="text-[#073568] dark:text-[#38bdf8] underline hover:opacity-80 cursor-pointer"
+                      className="text-[#0877C9] dark:text-[#FF8A00] underline hover:opacity-80 cursor-pointer"
                     >
                       {isAr ? 'الشروط والأحكام' : 'Terms & Conditions'}
                     </button>
@@ -516,7 +592,7 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
                     <button
                       type="button"
                       onClick={() => setTermsModalOpen(true)}
-                      className="text-[#073568] dark:text-[#38bdf8] underline hover:opacity-80 cursor-pointer"
+                      className="text-[#0877C9] dark:text-[#FF8A00] underline hover:opacity-80 cursor-pointer"
                     >
                       {isAr ? 'الخصوصية' : 'Privacy Policy'}
                     </button>
@@ -526,7 +602,7 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
 
                 <button
                   type="submit"
-                  className="w-full py-3.5 rounded-xl erth-btn-vibrant font-bold text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
+                  className="t-press w-full py-3.5 rounded-xl erth-btn-vibrant font-bold text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Send className="w-4 h-4" />
                   <span>{isAr ? 'إرسال الطلب' : 'Submit Application'}</span>
@@ -540,14 +616,14 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
             {/* Membership Conditions Card */}
             <div className="rounded-3xl erth-glass erth-generative-surface p-6">
               <div className="flex items-start gap-3 mb-4">
-                <div className="w-10 h-10 rounded-xl bg-[#F28C28]/15 dark:bg-white/10 border border-[#F28C28]/35 dark:border-sky-300/25 text-[#F28C28] dark:text-[#FFA64D] flex items-center justify-center shrink-0 erth-3d-icon">
+                <div className="w-10 h-10 rounded-xl bg-[#FF8A00]/15 dark:bg-[#012041]/60 border border-[#FF8A00]/40 dark:border-[#0877C9]/40 text-[#FF8A00] flex items-center justify-center shrink-0 erth-3d-icon">
                   <ClipboardCheck className="w-5 h-5" />
                 </div>
                 <div>
-                  <h2 className="font-display font-extrabold text-xl text-[#073568] dark:text-white">
+                  <h2 className="font-display font-extrabold text-xl text-[#012041] dark:text-[#F4F7FB]">
                     {isAr ? 'شروط الانضمام' : 'Membership Conditions'}
                   </h2>
-                  <p className="text-xs sm:text-sm text-slate-600 dark:text-sky-100/75 mt-0.5">
+                  <p className="text-xs sm:text-sm text-[#3E5C7A] dark:text-[#AFC4D8] mt-0.5">
                     {isAr
                       ? 'للانضمام إلى نادي إرث، يرجى استيفاء الشروط التالية:'
                       : 'To join Erth Club, please meet the following requirements:'}
@@ -561,10 +637,11 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
                   return (
                     <div
                       key={idx}
-                      className="rounded-2xl erth-glass-subtle erth-3d-card px-3 py-4 flex flex-col items-center justify-center text-center gap-2.5"
+                      style={{ '--stagger-index': idx } as React.CSSProperties}
+                      className="t-stagger-item rounded-2xl erth-glass-subtle erth-3d-card px-3 py-4 flex flex-col items-center justify-center text-center gap-2.5"
                     >
-                      <Icon className="w-6 h-6 text-[#F28C28] dark:text-[#FFA64D]" />
-                      <p className="text-xs font-semibold text-[#073568] dark:text-sky-50 leading-relaxed">
+                      <Icon className="w-6 h-6 text-[#FF8A00]" />
+                      <p className="text-xs font-semibold text-[#012041] dark:text-[#F4F7FB] leading-relaxed">
                         {isAr ? cond.ar : cond.en}
                       </p>
                     </div>
@@ -577,14 +654,14 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
             <div className="rounded-3xl erth-glass erth-generative-surface p-6 flex-1 flex flex-col justify-between gap-5">
               <div>
                 <div className="flex items-start gap-3 mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-[#F28C28]/15 dark:bg-white/10 border border-[#F28C28]/35 dark:border-sky-300/25 text-[#F28C28] dark:text-[#FFA64D] flex items-center justify-center shrink-0 erth-3d-icon">
+                  <div className="w-10 h-10 rounded-xl bg-[#FF8A00]/15 dark:bg-[#012041]/60 border border-[#FF8A00]/40 dark:border-[#0877C9]/40 text-[#FF8A00] flex items-center justify-center shrink-0 erth-3d-icon">
                     <Star className="w-5 h-5" />
                   </div>
                   <div>
-                    <h2 className="font-display font-extrabold text-xl text-[#073568] dark:text-white">
+                    <h2 className="font-display font-extrabold text-xl text-[#012041] dark:text-[#F4F7FB]">
                       {isAr ? 'مميزات العضوية' : 'Membership Benefits'}
                     </h2>
-                    <p className="text-xs sm:text-sm text-slate-600 dark:text-sky-100/75 mt-0.5">
+                    <p className="text-xs sm:text-sm text-[#3E5C7A] dark:text-[#AFC4D8] mt-0.5">
                       {isAr
                         ? 'بعد انضمامك إلى النادي ستحصل على العديد من المميزات:'
                         : 'Once you join Erth Club, you gain access to key benefits:'}
@@ -598,12 +675,13 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
                     return (
                       <div
                         key={idx}
-                        className="rounded-2xl erth-glass-subtle erth-3d-card px-2.5 py-4 flex flex-col items-center justify-center text-center gap-2.5"
+                        style={{ '--stagger-index': idx + 4 } as React.CSSProperties}
+                        className="t-stagger-item group rounded-2xl erth-glass-subtle erth-3d-card px-2.5 py-4 flex flex-col items-center justify-center text-center gap-2.5"
                       >
-                        <div className="w-10 h-10 rounded-full border border-[#F28C28]/45 bg-[#F28C28]/12 dark:bg-white/10 text-[#F28C28] dark:text-[#FFA64D] flex items-center justify-center erth-3d-icon">
+                        <div className="w-10 h-10 rounded-full erth-icon-tile text-[#FF8A00] flex items-center justify-center erth-3d-icon group-hover:-translate-y-0.5">
                           <Icon className="w-5 h-5" />
                         </div>
-                        <p className="text-[11px] sm:text-xs font-semibold text-[#073568] dark:text-sky-50 leading-snug">
+                        <p className="text-[11px] sm:text-xs font-semibold text-[#012041] dark:text-[#F4F7FB] leading-snug">
                           {isAr ? benefit.ar : benefit.en}
                         </p>
                       </div>
@@ -613,7 +691,7 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
               </div>
 
               {/* Bottom Promotional Banner */}
-              <div className="relative rounded-2xl overflow-hidden border border-[#073568]/15 dark:border-sky-300/25 h-36 sm:h-40 flex items-center px-6 bg-[#031934] erth-3d-frame erth-generative-surface">
+              <div className="relative rounded-2xl overflow-hidden border border-[#0877C9]/35 h-36 sm:h-40 flex items-center px-6 bg-[#012041] erth-3d-frame erth-generative-surface">
                 <SafeImage
                   src={IMAGES.outdoorTeam}
                   alt={isAr ? 'معاً .. نصنع فرقاً' : 'Together .. Making a Difference'}
@@ -622,24 +700,24 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
                 <div
                   className={`absolute inset-0 ${
                     isAr
-                      ? 'bg-gradient-to-l from-[#031934]/95 via-[#073568]/82 to-[#073568]/35'
-                      : 'bg-gradient-to-r from-[#031934]/95 via-[#073568]/82 to-[#073568]/35'
+                      ? 'bg-gradient-to-l from-[#012041]/96 via-[#012B54]/82 to-[#012B54]/42'
+                      : 'bg-gradient-to-r from-[#012041]/96 via-[#012B54]/82 to-[#012B54]/42'
                   }`}
                 />
                 <div
                   className="pointer-events-none absolute -top-10 end-4 w-44 h-44 rounded-full opacity-40 blur-2xl"
-                  style={{ background: 'radial-gradient(circle, rgba(242,140,40,0.45), transparent 70%)' }}
+                  style={{ background: 'radial-gradient(circle, rgba(255,138,0,0.22), transparent 70%)' }}
                 />
                 <div className="relative z-10 flex items-center gap-4">
                   <ErthLogo size="md" className="shrink-0" />
                   <div>
-                    <h3 className="font-display font-extrabold text-xl sm:text-2xl text-white drop-shadow-sm">
+                    <h3 className="font-display font-extrabold text-xl sm:text-2xl text-[#F4F7FB] drop-shadow-sm">
                       {isAr ? 'معاً .. ' : 'Together .. '}
-                      <span className="text-[#F28C28]">
+                      <span className="text-[#FF8A00]">
                         {isAr ? 'نصنع فرقاً' : 'We Make a Difference'}
                       </span>
                     </h3>
-                    <p className="text-xs sm:text-sm text-sky-100/90 mt-1">
+                    <p className="text-xs sm:text-sm text-[#AFC4D8] mt-1">
                       {isAr
                         ? 'انضم إلينا وكن جزءاً من رحلة الإبداع والتغيير'
                         : 'Join us and be part of a journey of creativity and positive change'}
@@ -653,38 +731,41 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
       </div>
 
       {/* Terms & Privacy Modal */}
-      {termsModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#031934]/78 backdrop-blur-md">
-          <div className="w-full max-w-lg rounded-2xl erth-glass erth-generative-surface p-6">
-            <div className="flex items-center justify-between border-b border-[#073568]/12 dark:border-sky-300/18 pb-3 mb-4">
-              <h3 className="font-display font-bold text-lg text-[#073568] dark:text-white">
-                {isAr ? 'الشروط والأحكام وسياسة الخصوصية' : 'Terms & Privacy Policy'}
-              </h3>
-              <button
-                type="button"
-                onClick={() => setTermsModalOpen(false)}
-                className="p-1.5 rounded-lg hover:bg-[#073568]/8 dark:hover:bg-white/10 cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-            <p className="text-sm text-slate-600 dark:text-sky-50/85 leading-relaxed">
-              {isAr
-                ? 'يلتزم نادي إرث بحماية بيانات الأعضاء واستخدامها حصراً لأغراض التسجيل، التنسيق الإداري، وإصدار شهادات المشاركة المعتمدة. يشترط الالتزام بمدونة السلوك الشبابي واحترام قيم العمل التطوعي والتعاون داخل جميع أنشطة النادي.'
-                : 'Erth Club safeguards member data strictly for registration, administrative coordination, and certified participation records. Members agree to uphold the youth code of conduct and collaborative values across all activities.'}
-            </p>
-            <div className="mt-5 flex justify-end">
-              <button
-                type="button"
-                onClick={() => setTermsModalOpen(false)}
-                className="px-5 py-2 rounded-xl erth-btn-vibrant text-xs font-bold cursor-pointer"
-              >
-                {isAr ? 'موافق' : 'Understood'}
-              </button>
-            </div>
-          </div>
+      <MotionModal
+        isOpen={termsModalOpen}
+        onClose={() => setTermsModalOpen(false)}
+        ariaLabelledBy="mem-terms-title"
+        maxWidthClass="max-w-lg"
+        panelClassName="p-6"
+      >
+        <div className="flex items-center justify-between border-b border-[#0877C9]/25 pb-3 mb-4">
+          <h3 id="mem-terms-title" className="font-display font-bold text-lg text-[#012041] dark:text-[#F4F7FB]">
+            {isAr ? 'الشروط والأحكام وسياسة الخصوصية' : 'Terms & Privacy Policy'}
+          </h3>
+          <button
+            type="button"
+            onClick={() => setTermsModalOpen(false)}
+            aria-label={isAr ? 'إغلاق' : 'Close'}
+            className="t-press w-10 h-10 rounded-xl text-[#012041] dark:text-[#F4F7FB] hover:bg-[#0877C9]/15 flex items-center justify-center cursor-pointer"
+          >
+            <X className="w-5 h-5" />
+          </button>
         </div>
-      )}
+        <p className="text-sm text-[#3E5C7A] dark:text-[#AFC4D8] leading-relaxed">
+          {isAr
+            ? 'يلتزم نادي إرث بحماية بيانات الأعضاء واستخدامها حصراً لأغراض التسجيل، التنسيق الإداري، وإصدار شهادات المشاركة المعتمدة. يشترط الالتزام بمدونة السلوك الشبابي واحترام قيم العمل التطوعي والتعاون داخل جميع أنشطة النادي.'
+            : 'Erth Club safeguards member data strictly for registration, administrative coordination, and certified participation records. Members agree to uphold the youth code of conduct and collaborative values across all activities.'}
+        </p>
+        <div className="mt-5 flex justify-end">
+          <button
+            type="button"
+            onClick={() => setTermsModalOpen(false)}
+            className="t-press px-5 py-2 rounded-xl erth-btn-vibrant text-xs font-bold cursor-pointer"
+          >
+            {isAr ? 'موافق' : 'Understood'}
+          </button>
+        </div>
+      </MotionModal>
     </div>
   );
 };

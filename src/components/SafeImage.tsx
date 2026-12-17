@@ -19,9 +19,9 @@ export const SafeImage: React.FC<SafeImageProps> = ({
       <div
         role="img"
         aria-label={alt || fallbackTitle || 'Erth Club image'}
-        className={`flex flex-col items-center justify-center gap-2 bg-gradient-to-b from-[#083562] to-[#03172e] text-sky-100/80 p-4 text-center ${className}`}
+        className={`flex flex-col items-center justify-center gap-2 bg-gradient-to-b from-[#012B54] to-[#012041] text-[#AFC4D8] p-4 text-center ${className}`}
       >
-        <ImageOff className="w-6 h-6 text-[#38bdf8]/80" />
+        <ImageOff className="w-6 h-6 text-[#0877C9]" />
         {(fallbackTitle || alt) && (
           <span className="text-xs font-medium line-clamp-2">{fallbackTitle || alt}</span>
         )}

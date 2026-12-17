@@ -67,7 +67,7 @@ export const ACTIVITY_CATEGORIES: ActivityCategory[] = [
       ar: 'مبادرات ميدانية لخدمة المجتمع وتعزيز التكافل الاجتماعي.',
       en: 'Field initiatives serving the community and fostering civic solidarity.',
     },
-    accentColor: '#fb7185',
+    accentColor: '#FF8A00',
   },
   {
     id: 'art',
@@ -76,7 +76,7 @@ export const ACTIVITY_CATEGORIES: ActivityCategory[] = [
       ar: 'ورش الرسم والخط العربي والتصميم الجرافيكي والمسرح الشبابي.',
       en: 'Workshops in fine arts, Arabic calligraphy, design, and youth theater.',
     },
-    accentColor: '#f472b6',
+    accentColor: '#FF8A00',
   },
   {
     id: 'cultural',
@@ -85,7 +85,7 @@ export const ACTIVITY_CATEGORIES: ActivityCategory[] = [
       ar: 'من خلال الثقافة نصنع جيلاً أكثر وعياً وإبداعاً.',
       en: 'Through culture, we cultivate a more conscious and creative generation.',
     },
-    accentColor: '#f97316',
+    accentColor: '#FF8A00',
   },
   {
     id: 'sports',
@@ -94,7 +94,7 @@ export const ACTIVITY_CATEGORIES: ActivityCategory[] = [
       ar: 'بطولات جماعية ومسارات اللياقة والرحلات الجبلية والأنشطة البدنية.',
       en: 'Team tournaments, fitness tracks, mountain hikes, and athletic leagues.',
     },
-    accentColor: '#38bdf8',
+    accentColor: '#FF8A00',
   },
   {
     id: 'tech',
@@ -103,7 +103,7 @@ export const ACTIVITY_CATEGORIES: ActivityCategory[] = [
       ar: 'معسكرات البرمجة والذكاء الاصطناعي والابتكار التقني والهاكاثونات.',
       en: 'Coding bootcamps, AI labs, digital innovation, and youth hackathons.',
     },
-    accentColor: '#60a5fa',
+    accentColor: '#FF8A00',
   },
   {
     id: 'environmental',
@@ -112,7 +112,7 @@ export const ACTIVITY_CATEGORIES: ActivityCategory[] = [
       ar: 'حملات التشجير والاستدامة وإعادة التدوير وحماية الطبيعة.',
       en: 'Reforestation drives, sustainability campaigns, and conservation projects.',
     },
-    accentColor: '#4ade80',
+    accentColor: '#FF8A00',
   },
   {
     id: 'media',
@@ -121,7 +121,7 @@ export const ACTIVITY_CATEGORIES: ActivityCategory[] = [
       ar: 'التصوير الفوتوغرافي وصناعة المحتوى والبودكاست والإخراج الرقمي.',
       en: 'Photography, digital storytelling, podcasting, and video production.',
     },
-    accentColor: '#fb923c',
+    accentColor: '#FF8A00',
   },
   {
     id: 'social',
@@ -130,7 +130,7 @@ export const ACTIVITY_CATEGORIES: ActivityCategory[] = [
       ar: 'لقاءات التعارف وبناء العلاقات المجتمعية وتنمية المهارات الحياتية.',
       en: 'Community gatherings, networking forums, and interpersonal skill-building.',
     },
-    accentColor: '#c084fc',
+    accentColor: '#FF8A00',
   },
   {
     id: 'scouting',
@@ -139,7 +139,7 @@ export const ACTIVITY_CATEGORIES: ActivityCategory[] = [
       ar: 'المخيمات الكشفية والاعتماد على النفس والمغامرات المنظمة.',
       en: 'Outdoor scouting camps, self-reliance expeditions, and team navigation.',
     },
-    accentColor: '#38bdf8',
+    accentColor: '#FF8A00',
   },
 ];
 

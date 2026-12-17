@@ -167,6 +167,7 @@ export interface ClubMemberRecord {
   gender: 'male' | 'female';
   age?: string;
   phone?: string;
+  city?: string;
   bio?: string;
   avatarDataUrl?: string;
 }

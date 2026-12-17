@@ -83,7 +83,7 @@ export const NewsPage: React.FC<NewsPageProps> = ({
   return (
     <div className="pb-10">
       {/* Banner */}
-      <section className="relative h-64 sm:h-72 pt-16 flex items-center overflow-hidden bg-[#031934] border-b border-sky-300/20">
+      <section className="relative h-64 sm:h-72 pt-16 flex items-center overflow-hidden bg-[#012041] border-b border-[#0877C9]/35">
         <SafeImage
           src={IMAGES.heroSunset}
           alt={isAr ? 'أخبار نادي إرث' : 'Erth Club News'}
@@ -92,47 +92,48 @@ export const NewsPage: React.FC<NewsPageProps> = ({
         <div
           className={`absolute inset-0 ${
             isAr
-              ? 'bg-gradient-to-l from-[#031934]/95 via-[#073568]/82 to-[#073568]/45'
-              : 'bg-gradient-to-r from-[#031934]/95 via-[#073568]/82 to-[#073568]/45'
+              ? 'bg-gradient-to-l from-[#012041]/96 via-[#012B54]/82 to-[#012B54]/42'
+              : 'bg-gradient-to-r from-[#012041]/96 via-[#012B54]/82 to-[#012B54]/42'
           }`}
         />
         <div
           className="pointer-events-none absolute -top-20 end-10 w-72 h-72 rounded-full opacity-35 blur-3xl"
-          style={{ background: 'radial-gradient(circle, rgba(242,140,40,0.45), transparent 70%)' }}
+          style={{ background: 'radial-gradient(circle, rgba(255,138,0,0.22), transparent 70%)' }}
         />
         <svg
-          className="pointer-events-none absolute -bottom-16 end-8 w-56 h-56 text-white/10"
+          className="pointer-events-none absolute -bottom-16 end-8 w-56 h-56 text-[#0877C9]/20"
           viewBox="0 0 200 200"
           fill="none"
           aria-hidden="true"
         >
           <circle cx="100" cy="100" r="82" stroke="currentColor" strokeWidth="1" strokeDasharray="5 6" />
-          <circle cx="100" cy="100" r="52" stroke="#F28C28" strokeOpacity="0.4" strokeWidth="1" />
+          <circle cx="100" cy="100" r="52" stroke="#FF8A00" strokeOpacity="0.45" strokeWidth="1" />
         </svg>
 
         <div className="relative z-10 max-w-[1400px] mx-auto w-full px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2 text-xs text-sky-100/80 mb-3">
+          <div className="flex items-center gap-2 text-xs text-[#AFC4D8] mb-3">
             <button
               type="button"
               onClick={() => onNavigate('home')}
-              className="hover:text-[#FFA64D] inline-flex items-center gap-1 cursor-pointer transition-colors"
+              className="hover:text-[#FF8A00] inline-flex items-center gap-1 cursor-pointer transition-colors"
             >
               <Home className="w-3.5 h-3.5" />
               <span>{isAr ? 'الرئيسية' : 'Home'}</span>
             </button>
             <span aria-hidden="true">/</span>
-            <span className="text-[#FFA64D] font-semibold">{isAr ? 'الأخبار' : 'News'}</span>
+            <span className="text-[#FF8A00] font-semibold">{isAr ? 'الأخبار' : 'News'}</span>
           </div>
 
-          <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-xl bg-white/12 backdrop-blur-xl border border-white/25 text-[#FFA64D] flex items-center justify-center erth-3d-icon">
+          <div className="flex items-start gap-3">
+            <div className="w-11 h-11 rounded-xl bg-[#012B54]/75 backdrop-blur-xl border border-[#0877C9]/45 text-[#FF8A00] flex items-center justify-center erth-3d-icon shrink-0 mt-1">
               <Newspaper className="w-6 h-6" />
             </div>
             <div>
-              <h1 className="font-display font-extrabold text-2xl sm:text-3xl text-white drop-shadow-sm">
+              <h1 className="font-display font-extrabold text-2xl sm:text-3xl text-[#F4F7FB] drop-shadow-sm">
                 {isAr ? 'الأخبار' : 'News & Updates'}
               </h1>
-              <p className="text-sm text-sky-100/90 mt-0.5">
+              <div className="mt-2 w-14 h-1 rounded-full bg-[#FF8A00]" />
+              <p className="text-sm text-[#AFC4D8] mt-1.5">
                 {isAr
                   ? 'كل ما هو جديد عن النادي من إنجازات، فعاليات، وتغطيات مميزة'
                   : 'All the latest club achievements, events, and photo coverage'}
@@ -149,8 +150,8 @@ export const NewsPage: React.FC<NewsPageProps> = ({
           <div className="lg:col-span-6 rounded-2xl erth-glass erth-generative-surface p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
-                <Newspaper className="w-5 h-5 text-[#F28C28] dark:text-[#FFA64D]" />
-                <h2 className="font-display font-bold text-lg text-[#073568] dark:text-white">
+                <Newspaper className="w-5 h-5 text-[#FF8A00]" />
+                <h2 className="font-display font-bold text-lg text-[#012041] dark:text-[#F4F7FB]">
                   {isAr ? 'أحدث الأخبار' : 'Latest News'}
                 </h2>
               </div>
@@ -160,7 +161,7 @@ export const NewsPage: React.FC<NewsPageProps> = ({
                   value={categoryFilter}
                   onChange={(e) => setCategoryFilter(e.target.value as NewsCategoryId)}
                   aria-label={isAr ? 'تصفية حسب القسم' : 'Filter by category'}
-                  className="h-9 px-3 rounded-xl border border-[#073568]/15 dark:border-sky-300/25 bg-white/80 dark:bg-[#031934]/60 dark:[&>option]:bg-[#041d38] dark:[&>option]:text-white text-xs font-medium text-[#073568] dark:text-sky-50 focus:outline-none focus:border-[#F28C28] dark:focus:border-[#F28C28] transition-colors"
+                  className="h-10 px-3 rounded-xl border border-[#0877C9]/30 dark:border-[#0877C9]/45 bg-[#FFFFFF]/88 dark:bg-[#012041]/85 dark:[&>option]:bg-[#012B54] dark:[&>option]:text-[#F4F7FB] text-xs font-medium text-[#012041] dark:text-[#F4F7FB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF8A00]/75 focus:border-[#FF8A00] transition-colors"
                 >
                   <option value="all">{isAr ? 'جميع الأقسام' : 'All Sections'}</option>
                   {NEWS_CATEGORIES.slice(1).map((cat) => (
@@ -171,14 +172,15 @@ export const NewsPage: React.FC<NewsPageProps> = ({
                 </select>
 
                 <div className="relative flex-1 sm:w-44">
-                  <Search className={`w-4 h-4 text-slate-400 dark:text-sky-200/60 absolute top-2.5 ${isAr ? 'left-3' : 'right-3'}`} />
+                  <Search aria-hidden="true" className={`w-4 h-4 text-[#3E5C7A] dark:text-[#AFC4D8] absolute top-3 ${isAr ? 'left-3' : 'right-3'}`} />
                   <input
-                    type="text"
+                    type="search"
+                    aria-label={isAr ? 'ابحث في الأخبار' : 'Search news'}
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder={isAr ? 'ابحث في الأخبار...' : 'Search news...'}
-                    className={`w-full h-9 rounded-xl border border-[#073568]/15 dark:border-sky-300/25 bg-white/80 dark:bg-[#031934]/60 text-xs text-[#073568] dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-100/45 focus:outline-none focus:border-[#F28C28] dark:focus:border-[#F28C28] transition-colors ${
-                      isAr ? 'pr-3 pl-8' : 'pl-3 pr-8'
+                    className={`w-full h-10 rounded-xl border border-[#0877C9]/30 dark:border-[#0877C9]/45 bg-[#FFFFFF]/88 dark:bg-[#012041]/85 text-xs text-[#012041] dark:text-[#F4F7FB] placeholder:text-[#3E5C7A]/60 dark:placeholder:text-[#AFC4D8]/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF8A00]/75 focus:border-[#FF8A00] transition-colors ${
+                      isAr ? 'pr-3 pl-9' : 'pl-3 pr-9'
                     }`}
                   />
                 </div>
@@ -193,11 +195,12 @@ export const NewsPage: React.FC<NewsPageProps> = ({
                   <button
                     key={cat.id}
                     type="button"
+                    aria-pressed={active}
                     onClick={() => setCategoryFilter(cat.id)}
-                    className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                    className={`t-press min-h-[40px] px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                       active
                         ? 'erth-btn-vibrant'
-                        : 'erth-glass-subtle text-[#073568] dark:text-sky-50 hover:border-[#F28C28] dark:hover:border-[#FFA64D]'
+                        : 'erth-glass-subtle text-[#012041] dark:text-[#F4F7FB] hover:border-[#FF8A00]'
                     }`}
                   >
                     {isAr ? cat.ar : cat.en}
@@ -208,7 +211,7 @@ export const NewsPage: React.FC<NewsPageProps> = ({
 
             {/* News Cards List */}
             {filteredNews.length === 0 ? (
-              <div className="py-12 rounded-xl border border-dashed border-sky-900/20 dark:border-sky-300/25 bg-white/45 dark:bg-[#041d38]/40 text-center text-sm text-slate-600 dark:text-sky-100/80">
+              <div className="py-12 rounded-xl border border-dashed border-[#0877C9]/35 bg-[#FFFFFF]/60 dark:bg-[#012041]/55 text-center text-sm text-[#3E5C7A] dark:text-[#AFC4D8]">
                 {news.length === 0
                   ? isAr
                     ? 'لا توجد أخبار منشورة حالياً.'
@@ -219,21 +222,23 @@ export const NewsPage: React.FC<NewsPageProps> = ({
               </div>
             ) : (
               <div className="space-y-3">
-                {filteredNews.map((article) => {
+                {filteredNews.map((article, idx) => {
                   const isSelected = activeArticle?.id === article.id;
                   const CatIcon = getCategoryIcon(article.category);
                   return (
                     <button
                       key={article.id}
                       type="button"
+                      aria-pressed={isSelected}
                       onClick={() => {
                         onSelectArticle(article.id);
                         setActiveGalleryImage(null);
                       }}
-                      className={`w-full text-start rounded-xl border p-3.5 erth-3d-card flex flex-col sm:flex-row gap-3.5 cursor-pointer ${
+                      style={{ '--stagger-index': Math.min(idx, 7) } as React.CSSProperties}
+                      className={`t-stagger-item t-learn t-press w-full text-start rounded-xl border p-3.5 erth-3d-card flex flex-col sm:flex-row gap-3.5 cursor-pointer ${
                         isSelected
-                          ? 'border-[#F28C28] dark:border-[#FFA64D] bg-[#F28C28]/10 dark:bg-[#073568]/80 shadow-[0_12px_28px_-8px_rgba(242,140,40,0.3)]'
-                          : 'erth-glass-subtle hover:border-[#F28C28]/60 dark:hover:border-[#FFA64D]/60'
+                          ? 'border-[#FF8A00] bg-[#FF8A00]/12 dark:bg-[#012B54]/90 shadow-[0_12px_28px_-8px_rgba(255,138,0,0.3)]'
+                          : 'erth-glass-subtle hover:border-[#FF8A00]/70'
                       }`}
                     >
                       <SafeImage
@@ -243,28 +248,28 @@ export const NewsPage: React.FC<NewsPageProps> = ({
                       />
                       <div className="flex-1 min-w-0 flex flex-col justify-between">
                         <div>
-                          <div className="flex items-center gap-1.5 text-xs font-semibold text-[#F28C28] dark:text-[#FFA64D] mb-1">
-                            <CatIcon className="w-3.5 h-3.5" />
+                          <div className="flex items-center gap-1.5 text-xs font-semibold text-[#D97400] dark:text-[#FF8A00] mb-1">
+                            <CatIcon className="w-3.5 h-3.5 text-[#FF8A00]" aria-hidden="true" />
                             <span>
                               {isAr ? article.categoryLabel.ar : article.categoryLabel.en}
                             </span>
                           </div>
-                          <h3 className="font-display font-bold text-sm sm:text-base text-[#073568] dark:text-white line-clamp-2">
+                          <h3 className="font-display font-bold text-sm sm:text-base text-[#012041] dark:text-[#F4F7FB] line-clamp-2">
                             {isAr ? article.title.ar : article.title.en}
                           </h3>
-                          <p className="text-xs text-slate-600 dark:text-sky-50/75 mt-1 line-clamp-2">
+                          <p className="text-xs text-[#3E5C7A] dark:text-[#AFC4D8] mt-1 line-clamp-2">
                             {isAr ? article.summary.ar : article.summary.en}
                           </p>
                         </div>
 
-                        <div className="mt-2.5 flex items-center justify-between text-xs text-slate-500 dark:text-sky-100/60">
+                        <div className="mt-2.5 flex items-center justify-between text-xs text-[#3E5C7A] dark:text-[#AFC4D8]">
                           <span className="inline-flex items-center gap-1 tabular-nums">
-                            <Calendar className="w-3.5 h-3.5" />
+                            <Calendar className="w-3.5 h-3.5 text-[#FF8A00]" aria-hidden="true" />
                             {isAr ? article.date.ar : article.date.en}
                           </span>
-                          <span className="inline-flex items-center gap-1 text-[#073568] dark:text-[#38bdf8] font-semibold">
+                          <span className="inline-flex items-center gap-1 text-[#0877C9] dark:text-[#FF8A00] font-semibold">
                             <span>{isAr ? 'اقرأ المزيد' : 'Read More'}</span>
-                            <ArrowIcon className="w-3.5 h-3.5" />
+                            <ArrowIcon className="w-3.5 h-3.5 t-learn-arrow" aria-hidden="true" />
                           </span>
                         </div>
                       </div>
@@ -277,14 +282,14 @@ export const NewsPage: React.FC<NewsPageProps> = ({
 
           {/* Left (RTL End): Selected Article Detail */}
           {activeArticle ? (
-            <article className="lg:col-span-6 rounded-2xl erth-glass erth-generative-surface p-6 space-y-5">
-              <div className="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-sky-100/70">
+            <article key={activeArticle.id} className="lg:col-span-6 rounded-2xl erth-glass erth-generative-surface p-6 space-y-5 t-view-enter">
+              <div className="flex items-center justify-between gap-2 text-xs text-[#3E5C7A] dark:text-[#AFC4D8]">
                 <div className="flex items-center gap-1.5 flex-wrap">
                   <span>{isAr ? 'الرئيسية' : 'Home'}</span>
                   <span>/</span>
                   <span>{isAr ? 'الأخبار' : 'News'}</span>
                   <span>/</span>
-                  <span className="text-[#073568] dark:text-white font-medium">
+                  <span className="text-[#012041] dark:text-[#F4F7FB] font-medium">
                     {isAr ? activeArticle.categoryLabel.ar : activeArticle.categoryLabel.en}
                   </span>
                 </div>
@@ -294,54 +299,55 @@ export const NewsPage: React.FC<NewsPageProps> = ({
                     setCategoryFilter('all');
                     setSearchQuery('');
                   }}
-                  className="inline-flex items-center gap-1 text-slate-600 dark:text-sky-100/80 hover:text-[#F28C28] dark:hover:text-[#FFA64D] cursor-pointer whitespace-nowrap transition-colors"
+                  className="t-learn t-press inline-flex items-center gap-1 text-[#3E5C7A] dark:text-[#AFC4D8] hover:text-[#D97400] dark:hover:text-[#FF8A00] cursor-pointer whitespace-nowrap transition-colors"
                 >
                   <span>{isAr ? 'العودة إلى الأخبار' : 'Back to News'}</span>
-                  <ArrowIcon className="w-3.5 h-3.5" />
+                  <ArrowIcon className="w-3.5 h-3.5 t-learn-arrow" aria-hidden="true" />
                 </button>
               </div>
 
               <div>
-                <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#F28C28] dark:text-[#FFA64D] mb-1.5">
-                  <Trophy className="w-3.5 h-3.5" />
+                <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#D97400] dark:text-[#FF8A00] mb-1.5">
+                  <Trophy className="w-3.5 h-3.5 text-[#FF8A00]" aria-hidden="true" />
                   <span>
                     {isAr ? activeArticle.categoryLabel.ar : activeArticle.categoryLabel.en}
                   </span>
                 </div>
-                <h2 className="font-display font-extrabold text-xl sm:text-2xl text-[#073568] dark:text-white leading-snug">
+                <h2 className="font-display font-extrabold text-xl sm:text-2xl text-[#012041] dark:text-[#F4F7FB] leading-snug">
                   {isAr ? activeArticle.title.ar : activeArticle.title.en}
                 </h2>
-                <div className="mt-2 flex items-center gap-4 text-xs text-slate-500 dark:text-sky-100/65 tabular-nums">
+                <div className="mt-2 flex items-center gap-4 text-xs text-[#3E5C7A] dark:text-[#AFC4D8] tabular-nums">
                   <span className="inline-flex items-center gap-1">
-                    <Calendar className="w-3.5 h-3.5 text-[#F28C28] dark:text-[#FFA64D]" />
+                    <Calendar className="w-3.5 h-3.5 text-[#FF8A00]" aria-hidden="true" />
                     {isAr ? activeArticle.date.ar : activeArticle.date.en}
                   </span>
                   <span aria-hidden="true">·</span>
                   <span className="inline-flex items-center gap-1">
-                    <User className="w-3.5 h-3.5 text-[#073568] dark:text-[#38bdf8]" />
+                    <User className="w-3.5 h-3.5 text-[#0877C9]" aria-hidden="true" />
                     {isAr ? activeArticle.author.ar : activeArticle.author.en}
                   </span>
                 </div>
               </div>
 
               {/* Hero Article Photo */}
-              <div className="rounded-xl overflow-hidden border border-[#073568]/15 dark:border-sky-300/20 aspect-video bg-[#031934] erth-3d-frame">
+              <div className="rounded-xl overflow-hidden border border-[#0877C9]/30 aspect-video bg-[#012041] erth-3d-frame">
                 <SafeImage
+                  key={displayedHeroImage}
                   src={displayedHeroImage}
                   alt={isAr ? activeArticle.title.ar : activeArticle.title.en}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover t-view-enter"
                 />
               </div>
 
               {/* Article Body */}
-              <div className="space-y-3 text-sm sm:text-base text-slate-700 dark:text-sky-50/90 leading-relaxed">
+              <div className="space-y-3 text-sm sm:text-base text-[#3E5C7A] dark:text-[#AFC4D8] leading-relaxed">
                 {activeArticle.body.map((para, i) => (
                   <p key={i}>{isAr ? para.ar : para.en}</p>
                 ))}
               </div>
 
               <div className="text-center py-2">
-                <p className="font-display font-bold text-base text-[#F28C28] dark:text-[#FFA64D]">
+                <p className="font-display font-bold text-base text-[#D97400] dark:text-[#FF8A00]">
                   {isAr ? activeArticle.quote.ar : activeArticle.quote.en}
                 </p>
               </div>
@@ -354,11 +360,12 @@ export const NewsPage: React.FC<NewsPageProps> = ({
                     <button
                       key={`${thumb}-${idx}`}
                       type="button"
+                      aria-label={`${isAr ? 'عرض الصورة' : 'View photo'} ${idx + 1}`}
                       onClick={() => setActiveGalleryImage(thumb)}
-                      className={`h-16 sm:h-20 rounded-lg overflow-hidden border-2 transition-all cursor-pointer ${
+                      className={`t-press h-16 sm:h-20 rounded-lg overflow-hidden border-2 transition-all cursor-pointer ${
                         selected
-                          ? 'border-[#F28C28] shadow-[0_6px_16px_rgba(242,140,40,0.35)]'
-                          : 'border-[#073568]/15 dark:border-sky-300/20 opacity-80 hover:opacity-100'
+                          ? 'border-[#FF8A00] shadow-[0_6px_16px_rgba(255,138,0,0.35)]'
+                          : 'border-[#0877C9]/25 opacity-80 hover:opacity-100 hover:border-[#0877C9]/55'
                       }`}
                     >
                       <SafeImage
@@ -374,20 +381,20 @@ export const NewsPage: React.FC<NewsPageProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('home')}
-                className="w-full py-3 rounded-xl erth-btn-vibrant font-bold text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
+                className="t-learn t-press w-full py-3 rounded-xl erth-btn-vibrant font-bold text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>{isAr ? 'العودة إلى قائمة الأخبار' : 'Back to News & Home'}</span>
-                <ArrowIcon className="w-4 h-4" />
+                <ArrowIcon className="w-4 h-4 t-learn-arrow" aria-hidden="true" />
               </button>
             </article>
           ) : (
             <div className="lg:col-span-6 rounded-2xl erth-glass erth-generative-surface p-10 flex flex-col items-center justify-center text-center gap-4">
-              <Newspaper className="w-10 h-10 text-[#F28C28] dark:text-[#FFA64D]" />
+              <Newspaper className="w-10 h-10 text-[#FF8A00]" />
               <div className="space-y-1">
-                <h2 className="font-display font-bold text-lg text-[#073568] dark:text-white">
+                <h2 className="font-display font-bold text-lg text-[#012041] dark:text-[#F4F7FB]">
                   {isAr ? 'لا توجد أخبار لعرضها حالياً' : 'No News Selected'}
                 </h2>
-                <p className="text-sm text-slate-600 dark:text-sky-100/80">
+                <p className="text-sm text-[#3E5C7A] dark:text-[#AFC4D8]">
                   {isAr
                     ? 'ستظهر تفاصيل الأخبار والتغطيات هنا فور نشرها من إدارة النادي.'
                     : 'Article details and photo coverage will appear here once published by the club.'}

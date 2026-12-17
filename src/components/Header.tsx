@@ -1,15 +1,21 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
+  Eye,
+  EyeOff,
   LayoutDashboard,
   LogIn,
   LogOut,
   Menu,
+  Moon,
+  Sun,
   User,
   UserPlus,
   X,
 } from 'lucide-react';
 import { AccountRole, Language, PageId, ThemeMode } from '../types';
 import { ErthLogo } from './ErthLogo';
+import { MotionModal } from './MotionModal';
+import { getCssDurationMs, prefersReducedMotion } from '../utils/motion';
 
 interface HeaderProps {
   currentPage: PageId;
@@ -40,6 +46,8 @@ export const Header: React.FC<HeaderProps> = ({
   onNavigate,
   language,
   onToggleLanguage,
+  theme,
+  onToggleTheme,
   activeRole,
   onSelectRole,
   isAuthenticated,
@@ -48,10 +56,14 @@ export const Header: React.FC<HeaderProps> = ({
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
+  const [accountMenuRendered, setAccountMenuRendered] = useState(false);
+  const [accountMenuClosing, setAccountMenuClosing] = useState(false);
   const [loginModalOpen, setLoginModalOpen] = useState(false);
   const [loginEmail, setLoginEmail] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const accountCloseTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -61,6 +73,48 @@ export const Header: React.FC<HeaderProps> = ({
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => {
+    if (!accountMenuOpen && !mobileMenuOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setAccountMenuOpen(false);
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [accountMenuOpen, mobileMenuOpen]);
+
+  useEffect(() => {
+    if (accountCloseTimerRef.current) {
+      window.clearTimeout(accountCloseTimerRef.current);
+      accountCloseTimerRef.current = null;
+    }
+
+    if (accountMenuOpen) {
+      setAccountMenuClosing(false);
+      setAccountMenuRendered(true);
+    } else if (accountMenuRendered) {
+      if (prefersReducedMotion()) {
+        setAccountMenuClosing(false);
+        setAccountMenuRendered(false);
+      } else {
+        setAccountMenuClosing(true);
+        const closeMs = getCssDurationMs('--dropdown-close-dur', 150);
+        accountCloseTimerRef.current = window.setTimeout(() => {
+          setAccountMenuClosing(false);
+          setAccountMenuRendered(false);
+        }, closeMs);
+      }
+    }
+
+    return () => {
+      if (accountCloseTimerRef.current) {
+        window.clearTimeout(accountCloseTimerRef.current);
+      }
+    };
+  }, [accountMenuOpen, accountMenuRendered]);
 
   const isAr = language === 'ar';
   const isTransparentHero = currentPage !== 'account' && !isScrolled;
@@ -85,13 +139,17 @@ export const Header: React.FC<HeaderProps> = ({
     onNavigate('account');
   };
 
+  const utilityBtnTone = isTransparentHero
+    ? 'border-[#0877C9]/45 bg-[#012B54]/65 hover:bg-[#012B54]/90 text-[#F4F7FB] hover:border-[#FF8A00]'
+    : 'border-[#0877C9]/30 dark:border-[#0877C9]/45 bg-[#FFFFFF]/80 hover:bg-[#FFFFFF] dark:bg-[#012B54]/75 dark:hover:bg-[#012B54] text-[#012041] dark:text-[#F4F7FB] hover:border-[#FF8A00]';
+
   return (
     <>
       <header
-        className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 ${
+        className={`fixed top-0 inset-x-0 z-40 transition-colors duration-[var(--duration-fast)] ease-[var(--ease-smooth-out)] ${
           isTransparentHero
-            ? 'bg-gradient-to-b from-[#031934]/70 via-[#073568]/28 to-transparent border-b border-white/10 backdrop-blur-[6px] shadow-none'
-            : 'border-b border-[#073568]/12 dark:border-white/15 bg-white/82 dark:bg-[#041a35]/80 backdrop-blur-2xl shadow-[0_12px_36px_rgba(7,53,104,0.12)] dark:shadow-[0_14px_40px_rgba(1,10,24,0.65)]'
+            ? 'bg-gradient-to-b from-[#012041]/85 via-[#012B54]/45 to-transparent border-b border-[#0877C9]/30 backdrop-blur-[8px] shadow-none'
+            : 'border-b border-[#0877C9]/25 dark:border-[#0877C9]/40 bg-[#F4F7FB]/88 dark:bg-[#012041]/88 backdrop-blur-2xl shadow-[0_12px_36px_rgba(1,32,65,0.12)] dark:shadow-[0_14px_40px_rgba(1,16,36,0.72)]'
         }`}
       >
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
@@ -99,22 +157,25 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={() => handleNavClick('home')}
-            className="flex items-center gap-3 text-start shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F28C28] rounded-xl p-1"
+            className="flex items-center gap-3 text-start shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF8A00] rounded-xl p-1 t-press cursor-pointer"
           >
-            <ErthLogo size="sm" className="w-[46px] h-[46px] group-hover:scale-105 drop-shadow-[0_6px_14px_rgba(7,53,104,0.35)] transition-transform" />
+            <ErthLogo
+              size="sm"
+              className="w-[46px] h-[46px] group-hover:scale-105 drop-shadow-[0_6px_14px_rgba(1,32,65,0.4)] transition-transform duration-[var(--duration-fast)] ease-[var(--ease-smooth-out)]"
+            />
             <div className="leading-tight">
               <div
-                className={`font-display font-bold text-base sm:text-lg whitespace-nowrap transition-colors ${
-                  isTransparentHero ? 'text-white drop-shadow-sm' : 'text-[#073568] dark:text-white'
+                className={`font-display font-bold text-base sm:text-lg whitespace-nowrap transition-colors duration-[var(--duration-quick)] ${
+                  isTransparentHero
+                    ? 'text-[#F4F7FB] drop-shadow-sm'
+                    : 'text-[#012041] dark:text-[#F4F7FB]'
                 }`}
               >
                 {isAr ? 'نادي إرث' : 'Erth Club'}
               </div>
               <div
-                className={`text-[11px] font-medium whitespace-nowrap transition-colors ${
-                  isTransparentHero
-                    ? 'text-sky-100/95'
-                    : 'text-[#073568]/80 dark:text-[#38bdf8]'
+                className={`text-[11px] font-medium whitespace-nowrap transition-colors duration-[var(--duration-quick)] ${
+                  isTransparentHero ? 'text-[#FF8A00]' : 'text-[#D97400] dark:text-[#FF8A00]'
                 }`}
               >
                 {isAr
@@ -136,57 +197,96 @@ export const Header: React.FC<HeaderProps> = ({
                   key={item.id}
                   type="button"
                   onClick={() => handleNavClick(item.id)}
-                  className={`relative py-2 text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F28C28] rounded ${
+                  aria-current={active ? 'page' : undefined}
+                  className={`relative py-2.5 text-sm font-medium transition-colors duration-[var(--duration-quick)] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF8A00] rounded ${
                     active
                       ? isTransparentHero
-                        ? 'text-[#FFA64D] font-bold'
-                        : 'text-[#F28C28] dark:text-[#FFA64D] font-bold'
+                        ? 'text-[#FF8A00] font-bold'
+                        : 'text-[#D97400] dark:text-[#FF8A00] font-bold'
                       : isTransparentHero
-                        ? 'text-white/90 hover:text-white'
-                        : 'text-[#073568]/85 hover:text-[#073568] dark:text-sky-50/85 dark:hover:text-white'
+                        ? 'text-[#F4F7FB] hover:text-[#FF8A00]'
+                        : 'text-[#012041] hover:text-[#0877C9] dark:text-[#AFC4D8] dark:hover:text-[#F4F7FB]'
                   }`}
                 >
                   {isAr ? item.ar : item.en}
-                  {active && (
-                    <span className="absolute inset-x-0 -bottom-[1px] h-[2.5px] bg-gradient-to-l from-[#FFA64D] via-[#F28C28] to-[#D97214] rounded-full shadow-[0_0_12px_rgba(242,140,40,0.85)]" />
-                  )}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute inset-x-0 -bottom-[1px] h-[2.5px] bg-[#FF8A00] rounded-full shadow-[0_0_12px_rgba(255,138,0,0.85)] transition-transform duration-[var(--duration-fast)] ease-[var(--ease-smooth-out)] origin-center ${
+                      active ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0'
+                    }`}
+                  />
                 </button>
               );
             })}
           </nav>
 
-          {/* Utility Zone: Segmented Language Toggle + Frosted Sign In / Orange Join CTA */}
-          <div className="flex items-center gap-2.5 shrink-0">
+          {/* Utility Zone: Theme Toggle + Language Toggle + Auth / Account */}
+          <div className="flex items-center gap-2 shrink-0">
+            {/* Light / Dark Theme Switcher with transitions.dev Icon Swap */}
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              aria-label={
+                theme === 'dark'
+                  ? isAr
+                    ? 'التبديل إلى الوضع النهاري'
+                    : 'Switch to Light Mode'
+                  : isAr
+                    ? 'التبديل إلى الوضع الليلي'
+                    : 'Switch to Dark Mode'
+              }
+              aria-pressed={theme === 'dark'}
+              title={
+                theme === 'dark'
+                  ? isAr
+                    ? 'الوضع النهاري'
+                    : 'Light Mode'
+                  : isAr
+                    ? 'الوضع الليلي'
+                    : 'Dark Mode'
+              }
+              className={`h-10 w-10 rounded-full border backdrop-blur-xl flex items-center justify-center cursor-pointer t-press shadow-[inset_0_1px_0_rgba(244,247,251,0.18)] ${utilityBtnTone}`}
+            >
+              <span className="t-icon-swap" data-state={theme === 'dark' ? 'a' : 'b'}>
+                <span className="t-icon" data-icon="a" aria-hidden="true">
+                  <Sun className="w-4 h-4 text-[#FF8A00]" />
+                </span>
+                <span className="t-icon" data-icon="b" aria-hidden="true">
+                  <Moon className="w-4 h-4 text-[#0877C9]" />
+                </span>
+              </span>
+            </button>
+
             {/* Segmented EN | AR Language Switcher */}
             <button
               type="button"
               onClick={onToggleLanguage}
               title={isAr ? 'Switch to English' : 'التبديل إلى العربية'}
               aria-label={isAr ? 'تبديل اللغة' : 'Switch Language'}
-              className={`h-9 p-1 rounded-full border backdrop-blur-xl flex items-center gap-0.5 cursor-pointer transition-all shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] ${
+              className={`h-10 p-1 rounded-full border backdrop-blur-xl flex items-center gap-0.5 cursor-pointer t-press shadow-[inset_0_1px_0_rgba(244,247,251,0.18)] ${
                 isTransparentHero
-                  ? 'border-white/30 bg-white/12 hover:border-white/55'
-                  : 'border-[#073568]/18 dark:border-white/20 bg-white/75 dark:bg-[#073568]/50 hover:border-[#F28C28] dark:hover:border-[#F28C28]'
+                  ? 'border-[#0877C9]/45 bg-[#012B54]/60 hover:border-[#FF8A00]'
+                  : 'border-[#0877C9]/30 dark:border-[#0877C9]/45 bg-[#FFFFFF]/80 dark:bg-[#012B54]/80 hover:border-[#FF8A00] dark:hover:border-[#FF8A00]'
               }`}
             >
               <span
-                className={`px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide transition-all ${
+                className={`px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide transition-colors duration-[var(--duration-quick)] ${
                   !isAr
-                    ? 'bg-gradient-to-l from-[#FFA64D] to-[#F28C28] text-white shadow-[0_4px_12px_rgba(242,140,40,0.45)]'
+                    ? 'bg-[#FF8A00] text-[#F4F7FB] shadow-[0_4px_12px_rgba(255,138,0,0.45)]'
                     : isTransparentHero
-                      ? 'text-white/85'
-                      : 'text-[#073568]/80 dark:text-sky-100/80'
+                      ? 'text-[#AFC4D8]'
+                      : 'text-[#3E5C7A] dark:text-[#AFC4D8]'
                 }`}
               >
                 EN
               </span>
               <span
-                className={`px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide transition-all ${
+                className={`px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide transition-colors duration-[var(--duration-quick)] ${
                   isAr
-                    ? 'bg-gradient-to-l from-[#FFA64D] to-[#F28C28] text-white shadow-[0_4px_12px_rgba(242,140,40,0.45)]'
+                    ? 'bg-[#FF8A00] text-[#F4F7FB] shadow-[0_4px_12px_rgba(255,138,0,0.45)]'
                     : isTransparentHero
-                      ? 'text-white/85'
-                      : 'text-[#073568]/80 dark:text-sky-100/80'
+                      ? 'text-[#AFC4D8]'
+                      : 'text-[#3E5C7A] dark:text-[#AFC4D8]'
                 }`}
               >
                 AR
@@ -199,21 +299,17 @@ export const Header: React.FC<HeaderProps> = ({
                 <button
                   type="button"
                   onClick={handleOpenLogin}
-                  className={`h-9 px-4 rounded-full border backdrop-blur-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] ${
-                    isTransparentHero
-                      ? 'border-white/35 bg-white/12 hover:bg-white/22 text-white'
-                      : 'border-[#073568]/18 dark:border-white/20 bg-white/75 hover:bg-white dark:bg-[#073568]/50 dark:hover:bg-[#073568]/80 text-[#073568] dark:text-white'
-                  }`}
+                  className={`h-10 px-4 rounded-full border backdrop-blur-xl text-xs font-bold t-press flex items-center gap-1.5 cursor-pointer whitespace-nowrap shadow-[inset_0_1px_0_rgba(244,247,251,0.18)] ${utilityBtnTone}`}
                 >
-                  <LogIn className="w-3.5 h-3.5" />
+                  <LogIn className="w-3.5 h-3.5 text-[#FF8A00]" aria-hidden="true" />
                   <span>{isAr ? 'تسجيل الدخول' : 'Sign In'}</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => handleNavClick('membership')}
-                  className="h-9 px-4 rounded-full erth-btn-vibrant text-xs font-bold flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+                  className="h-10 px-4 rounded-full erth-btn-vibrant text-xs font-bold flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
                 >
-                  <UserPlus className="w-3.5 h-3.5" />
+                  <UserPlus className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>{isAr ? 'انضم إلينا' : 'Join Now'}</span>
                 </button>
               </div>
@@ -223,32 +319,40 @@ export const Header: React.FC<HeaderProps> = ({
                   type="button"
                   onClick={() => setAccountMenuOpen((prev) => !prev)}
                   aria-label={isAr ? 'حسابي' : 'My Account'}
+                  aria-expanded={accountMenuOpen}
+                  aria-haspopup="menu"
                   title={isAr ? 'حسابي' : 'My Account'}
-                  className={`h-9 px-3.5 rounded-full border transition-all flex items-center gap-2 cursor-pointer text-xs font-bold ${
+                  className={`h-10 px-3.5 rounded-full border t-press flex items-center gap-2 cursor-pointer text-xs font-bold ${
                     currentPage === 'account' || accountMenuOpen
-                      ? 'border-[#F28C28] bg-gradient-to-l from-[#FFA64D] to-[#F28C28] text-white shadow-[0_6px_22px_rgba(242,140,40,0.48)]'
-                      : isTransparentHero
-                        ? 'border-white/35 bg-white/12 hover:bg-white/22 backdrop-blur-xl text-white hover:border-[#F28C28]'
-                        : 'border-[#073568]/18 dark:border-white/20 bg-white/75 dark:bg-[#073568]/50 backdrop-blur-xl text-[#073568] dark:text-white hover:border-[#F28C28]'
+                      ? 'border-[#FF8A00] bg-[#FF8A00] text-[#F4F7FB] shadow-[0_6px_22px_rgba(255,138,0,0.48)]'
+                      : `${utilityBtnTone} backdrop-blur-xl`
                   }`}
                 >
-                  <User className="w-3.5 h-3.5" />
+                  <User className="w-3.5 h-3.5" aria-hidden="true" />
                   <span className="hidden sm:inline">{isAr ? 'حسابي' : 'Account'}</span>
                 </button>
 
-                {accountMenuOpen && (
+                {accountMenuRendered && (
                   <>
                     <div
                       className="fixed inset-0 z-30"
                       onClick={() => setAccountMenuOpen(false)}
                     />
                     <div
-                      className={`absolute top-11 ${
+                      role="menu"
+                      data-origin={isAr ? 'top-left' : 'top-right'}
+                      className={`t-dropdown ${
+                        accountMenuOpen && !accountMenuClosing
+                          ? 'is-open'
+                          : accountMenuClosing
+                            ? 'is-closing'
+                            : ''
+                      } absolute top-11 ${
                         isAr ? 'left-0' : 'right-0'
                       } z-40 w-64 rounded-2xl erth-glass p-2`}
                     >
-                      <div className="px-3 py-2 border-b border-sky-900/10 dark:border-sky-300/18">
-                        <p className="text-xs font-semibold text-slate-500 dark:text-sky-200/75">
+                      <div className="px-3 py-2 border-b border-[#0877C9]/25">
+                        <p className="text-xs font-semibold text-[#3E5C7A] dark:text-[#AFC4D8]">
                           {isAr ? 'حسابك في نادي إرث' : 'Your Erth Account'}
                         </p>
                       </div>
@@ -256,30 +360,33 @@ export const Header: React.FC<HeaderProps> = ({
                       <div className="mt-1.5 space-y-1">
                         <button
                           type="button"
+                          role="menuitem"
                           onClick={() => handleNavClick('account')}
                           className="w-full text-start px-3 py-2.5 rounded-xl text-sm font-semibold erth-btn-vibrant flex items-center gap-2.5 cursor-pointer"
                         >
-                          <LayoutDashboard className="w-4 h-4 shrink-0" />
+                          <LayoutDashboard className="w-4 h-4 shrink-0" aria-hidden="true" />
                           <span>{isAr ? 'فتح لوحة الحساب' : 'Open Account Portal'}</span>
                         </button>
                         <button
                           type="button"
+                          role="menuitem"
                           onClick={() => handleNavClick('membership')}
-                          className="w-full text-start px-3 py-2 rounded-xl text-xs font-semibold text-[#073568] dark:text-sky-50 hover:bg-[#073568]/8 dark:hover:bg-white/10 transition-colors flex items-center gap-2.5 cursor-pointer"
+                          className="w-full text-start px-3 py-2 rounded-xl text-xs font-semibold text-[#012041] dark:text-[#F4F7FB] hover:bg-[#0877C9]/12 dark:hover:bg-[#0877C9]/20 t-press flex items-center gap-2.5 cursor-pointer"
                         >
-                          <UserPlus className="w-4 h-4 text-[#F28C28] dark:text-[#FFA64D] shrink-0" />
+                          <UserPlus className="w-4 h-4 text-[#FF8A00] shrink-0" aria-hidden="true" />
                           <span>{isAr ? 'بوابة العضوية' : 'Membership'}</span>
                         </button>
                         <button
                           type="button"
+                          role="menuitem"
                           onClick={() => {
                             onSignOut();
                             setAccountMenuOpen(false);
                             onNavigate('home');
                           }}
-                          className="w-full text-start px-3 py-2 rounded-xl text-xs font-medium text-red-600 dark:text-red-300 hover:bg-red-500/10 transition-colors flex items-center gap-2.5 cursor-pointer"
+                          className="w-full text-start px-3 py-2 rounded-xl text-xs font-medium text-red-600 dark:text-red-300 hover:bg-red-500/10 t-press flex items-center gap-2.5 cursor-pointer"
                         >
-                          <LogOut className="w-4 h-4 shrink-0" />
+                          <LogOut className="w-4 h-4 shrink-0" aria-hidden="true" />
                           <span>{isAr ? 'تسجيل الخروج' : 'Sign Out'}</span>
                         </button>
                       </div>
@@ -295,150 +402,220 @@ export const Header: React.FC<HeaderProps> = ({
                 type="button"
                 onClick={handleOpenLogin}
                 aria-label={isAr ? 'تسجيل الدخول' : 'Sign In'}
-                className={`sm:hidden h-9 w-9 rounded-full border backdrop-blur-xl flex items-center justify-center cursor-pointer ${
-                  isTransparentHero
-                    ? 'border-white/35 bg-white/12 text-white'
-                    : 'border-[#073568]/18 dark:border-white/20 bg-white/75 dark:bg-[#073568]/50 text-[#073568] dark:text-white'
-                }`}
+                className={`sm:hidden h-10 w-10 rounded-full border backdrop-blur-xl flex items-center justify-center cursor-pointer t-press ${utilityBtnTone}`}
               >
-                <User className="w-4 h-4" />
+                <User className="w-4 h-4 text-[#FF8A00]" aria-hidden="true" />
               </button>
             )}
 
-            {/* Mobile Drawer Button */}
+            {/* Mobile Drawer Button with transitions.dev Icon Swap */}
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              aria-label={isAr ? 'القائمة' : 'Menu'}
-              className={`lg:hidden h-9 w-9 rounded-xl border backdrop-blur-xl flex items-center justify-center cursor-pointer ${
-                isTransparentHero
-                  ? 'border-white/35 bg-white/12 text-white'
-                  : 'border-[#073568]/18 dark:border-white/20 bg-white/75 dark:bg-[#073568]/50 text-[#073568] dark:text-white'
-              }`}
+              aria-label={mobileMenuOpen ? (isAr ? 'إغلاق القائمة' : 'Close menu') : (isAr ? 'القائمة' : 'Menu')}
+              aria-expanded={mobileMenuOpen}
+              className={`lg:hidden h-10 w-10 rounded-xl border backdrop-blur-xl flex items-center justify-center cursor-pointer t-press ${utilityBtnTone}`}
             >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              <span className="t-icon-swap" data-state={mobileMenuOpen ? 'b' : 'a'}>
+                <span className="t-icon" data-icon="a" aria-hidden="true">
+                  <Menu className="w-5 h-5" />
+                </span>
+                <span className="t-icon" data-icon="b" aria-hidden="true">
+                  <X className="w-5 h-5" />
+                </span>
+              </span>
             </button>
           </div>
         </div>
 
-        {/* Mobile Nav Drawer */}
-        {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-[#073568]/12 dark:border-white/15 bg-white/92 dark:bg-[#041a35]/94 backdrop-blur-2xl px-4 py-3 space-y-1 shadow-[0_18px_40px_rgba(7,53,104,0.2)]">
+        {/* Mobile Nav Drawer using transitions.dev Panel Reveal */}
+        <div
+          aria-hidden={!mobileMenuOpen}
+          className={`lg:hidden overflow-hidden ${mobileMenuOpen ? 'pointer-events-auto' : 'pointer-events-none h-0'}`}
+        >
+          <div
+            data-open={mobileMenuOpen ? 'true' : 'false'}
+            className="t-panel-slide border-t border-[#0877C9]/25 dark:border-[#0877C9]/40 bg-[#F4F7FB]/95 dark:bg-[#012041]/95 backdrop-blur-2xl px-4 py-3 space-y-1 shadow-[0_18px_40px_rgba(1,32,65,0.22)]"
+          >
             {NAV_ITEMS.map((item) => {
               const active = currentPage === item.id;
               return (
                 <button
                   key={item.id}
                   type="button"
+                  tabIndex={mobileMenuOpen ? 0 : -1}
                   onClick={() => handleNavClick(item.id)}
-                  className={`w-full text-start px-3 py-2.5 rounded-xl text-sm font-medium transition-colors cursor-pointer ${
+                  aria-current={active ? 'page' : undefined}
+                  className={`w-full text-start px-3 py-2.5 rounded-xl text-sm font-medium t-press cursor-pointer ${
                     active
                       ? 'erth-btn-vibrant'
-                      : 'text-[#073568] dark:text-sky-50 hover:bg-[#073568]/6 dark:hover:bg-white/10'
+                      : 'text-[#012041] dark:text-[#F4F7FB] hover:bg-[#0877C9]/10 dark:hover:bg-[#012B54]'
                   }`}
                 >
                   {isAr ? item.ar : item.en}
                 </button>
               );
             })}
-            <div className="pt-2 border-t border-[#073568]/10 dark:border-white/15 grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={handleOpenLogin}
-                className="px-3 py-2.5 rounded-xl text-sm font-bold erth-btn-vibrant text-center cursor-pointer"
-              >
-                {isAr ? 'تسجيل الدخول' : 'Sign In'}
-              </button>
-              <button
-                type="button"
-                onClick={() => handleNavClick('membership')}
-                className="px-3 py-2.5 rounded-xl text-sm font-bold border border-[#073568]/35 dark:border-[#38bdf8] text-[#073568] dark:text-[#38bdf8] text-center cursor-pointer"
-              >
-                {isAr ? 'الانضمام' : 'Join Now'}
-              </button>
+            <div className="pt-2 border-t border-[#0877C9]/25 grid grid-cols-2 gap-2">
+              {isAuthenticated ? (
+                <>
+                  <button
+                    type="button"
+                    tabIndex={mobileMenuOpen ? 0 : -1}
+                    onClick={() => handleNavClick('account')}
+                    className="px-3 py-2.5 rounded-xl text-sm font-bold erth-btn-vibrant text-center cursor-pointer"
+                  >
+                    {isAr ? 'لوحة الحساب' : 'My Account'}
+                  </button>
+                  <button
+                    type="button"
+                    tabIndex={mobileMenuOpen ? 0 : -1}
+                    onClick={() => {
+                      onSignOut();
+                      setMobileMenuOpen(false);
+                      onNavigate('home');
+                    }}
+                    className="px-3 py-2.5 rounded-xl text-sm font-bold border border-red-500/45 text-red-600 dark:text-red-300 hover:bg-red-500/10 text-center t-press cursor-pointer"
+                  >
+                    {isAr ? 'تسجيل الخروج' : 'Sign Out'}
+                  </button>
+                </>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    tabIndex={mobileMenuOpen ? 0 : -1}
+                    onClick={handleOpenLogin}
+                    className="px-3 py-2.5 rounded-xl text-sm font-bold erth-btn-vibrant text-center cursor-pointer"
+                  >
+                    {isAr ? 'تسجيل الدخول' : 'Sign In'}
+                  </button>
+                  <button
+                    type="button"
+                    tabIndex={mobileMenuOpen ? 0 : -1}
+                    onClick={() => handleNavClick('membership')}
+                    className="px-3 py-2.5 rounded-xl text-sm font-bold border border-[#0877C9]/45 text-[#012041] dark:text-[#AFC4D8] hover:border-[#FF8A00] text-center t-press cursor-pointer"
+                  >
+                    {isAr ? 'الانضمام' : 'Join Now'}
+                  </button>
+                </>
+              )}
             </div>
-          </div>
-        )}
-      </header>
-
-      {/* Sign In Modal */}
-      {loginModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#021226]/78 backdrop-blur-md">
-          <div className="w-full max-w-md rounded-2xl erth-glass erth-generative-surface p-6">
-            <div className="flex items-center justify-between border-b border-[#073568]/12 dark:border-white/15 pb-3 mb-5">
-              <div className="flex items-center gap-2.5">
-                <ErthLogo size="sm" />
-                <div>
-                  <h2 className="font-display font-bold text-base text-[#073568] dark:text-white">
-                    {isAr ? 'تسجيل الدخول — نادي إرث' : 'Sign In — Erth Club'}
-                  </h2>
-                  <p className="text-xs text-slate-500 dark:text-sky-200/75">
-                    {isAr ? 'أدخل بياناتك لتسجيل الدخول' : 'Enter your credentials to sign in'}
-                  </p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setLoginModalOpen(false)}
-                className="p-1.5 rounded-lg hover:bg-[#073568]/8 dark:hover:bg-white/10 cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            <form onSubmit={handleLoginSubmit} className="space-y-4">
-              <div>
-                <label className="block text-xs font-bold text-[#073568] dark:text-sky-50 mb-1.5">
-                  {isAr ? 'البريد الإلكتروني' : 'Email'}
-                </label>
-                <input
-                  type="email"
-                  required
-                  value={loginEmail}
-                  onChange={(e) => setLoginEmail(e.target.value)}
-                  placeholder="name@example.com"
-                  className="w-full h-10 px-3.5 rounded-xl border border-[#073568]/18 dark:border-white/20 bg-white/80 dark:bg-[#03172e]/65 text-sm text-[#073568] dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-100/45 focus:outline-none focus:border-[#F28C28] dark:focus:border-[#F28C28]"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold text-[#073568] dark:text-sky-50 mb-1.5">
-                  {isAr ? 'كلمة المرور' : 'Password'}
-                </label>
-                <input
-                  type="password"
-                  required
-                  value={loginPassword}
-                  onChange={(e) => setLoginPassword(e.target.value)}
-                  placeholder="••••••••"
-                  className="w-full h-10 px-3.5 rounded-xl border border-[#073568]/18 dark:border-white/20 bg-white/80 dark:bg-[#03172e]/65 text-sm text-[#073568] dark:text-white placeholder:text-slate-400 dark:placeholder:text-sky-100/45 focus:outline-none focus:border-[#F28C28] dark:focus:border-[#F28C28]"
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="w-full py-2.5 rounded-xl erth-btn-vibrant font-bold text-sm cursor-pointer"
-              >
-                {isAr ? 'دخول إلى الحساب' : 'Sign In'}
-              </button>
-
-              <div className="pt-2 border-t border-sky-900/10 dark:border-sky-300/18 text-center text-xs text-slate-600 dark:text-sky-100/80">
-                {isAr ? 'ليس لديك عضوية بعد؟' : "Don't have a membership yet?"}{' '}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setLoginModalOpen(false);
-                    onNavigate('membership');
-                  }}
-                  className="font-bold text-[#0284c7] dark:text-[#38bdf8] hover:underline cursor-pointer"
-                >
-                  {isAr ? 'الانضمام إلى نادي إرث' : 'Join Erth Club'}
-                </button>
-              </div>
-            </form>
           </div>
         </div>
-      )}
+      </header>
+
+      {/* Sign In Modal with Transitions.dev + Focus Trap */}
+      <MotionModal
+        isOpen={loginModalOpen}
+        onClose={() => setLoginModalOpen(false)}
+        ariaLabelledBy="header-login-title"
+        maxWidthClass="max-w-md"
+      >
+        <div className="flex items-center justify-between border-b border-[#0877C9]/25 pb-3 mb-5">
+          <div className="flex items-center gap-2.5">
+            <ErthLogo size="sm" />
+            <div>
+              <h2 id="header-login-title" className="font-display font-bold text-base text-[#012041] dark:text-[#F4F7FB]">
+                {isAr ? 'تسجيل الدخول — نادي إرث' : 'Sign In — Erth Club'}
+              </h2>
+              <p className="text-xs text-[#3E5C7A] dark:text-[#AFC4D8]">
+                {isAr ? 'أدخل بياناتك لتسجيل الدخول' : 'Enter your credentials to sign in'}
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => setLoginModalOpen(false)}
+            aria-label={isAr ? 'إغلاق' : 'Close'}
+            className="w-10 h-10 rounded-xl text-[#012041] dark:text-[#F4F7FB] hover:bg-[#0877C9]/15 flex items-center justify-center t-press cursor-pointer"
+          >
+            <X className="w-5 h-5" aria-hidden="true" />
+          </button>
+        </div>
+
+        <form onSubmit={handleLoginSubmit} className="space-y-4">
+          <div>
+            <label htmlFor="header-login-email" className="block text-xs font-bold text-[#012041] dark:text-[#F4F7FB] mb-1.5">
+              {isAr ? 'البريد الإلكتروني' : 'Email'}
+            </label>
+            <input
+              id="header-login-email"
+              type="email"
+              autoComplete="email"
+              required
+              value={loginEmail}
+              onChange={(e) => setLoginEmail(e.target.value)}
+              placeholder="name@example.com"
+              className="t-input w-full h-11 px-3.5 rounded-xl border border-[#0877C9]/35 dark:border-[#0877C9]/45 bg-[#FFFFFF]/90 dark:bg-[#012041]/85 text-sm text-[#012041] dark:text-[#F4F7FB] placeholder:text-[#3E5C7A]/60 dark:placeholder:text-[#AFC4D8]/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF8A00]/75 focus:border-[#FF8A00]"
+            />
+          </div>
+
+          <div>
+            <label htmlFor="header-login-password" className="block text-xs font-bold text-[#012041] dark:text-[#F4F7FB] mb-1.5">
+              {isAr ? 'كلمة المرور' : 'Password'}
+            </label>
+            <div className="relative">
+              <input
+                id="header-login-password"
+                type={showPassword ? 'text' : 'password'}
+                autoComplete="current-password"
+                required
+                value={loginPassword}
+                onChange={(e) => setLoginPassword(e.target.value)}
+                placeholder="••••••••"
+                className={`t-input w-full h-11 rounded-xl border border-[#0877C9]/35 dark:border-[#0877C9]/45 bg-[#FFFFFF]/90 dark:bg-[#012041]/85 text-sm text-[#012041] dark:text-[#F4F7FB] placeholder:text-[#3E5C7A]/60 dark:placeholder:text-[#AFC4D8]/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF8A00]/75 focus:border-[#FF8A00] ${
+                  isAr ? 'pr-3.5 pl-11' : 'pl-3.5 pr-11'
+                }`}
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                aria-label={
+                  showPassword
+                    ? isAr
+                      ? 'إخفاء كلمة المرور'
+                      : 'Hide password'
+                    : isAr
+                      ? 'إظهار كلمة المرور'
+                      : 'Show password'
+                }
+                className={`absolute inset-y-0 ${isAr ? 'left-1' : 'right-1'} my-auto w-9 h-9 rounded-lg flex items-center justify-center text-[#3E5C7A] dark:text-[#AFC4D8] hover:text-[#FF8A00] t-press cursor-pointer`}
+              >
+                <span className="t-icon-swap" data-state={showPassword ? 'b' : 'a'}>
+                  <span className="t-icon" data-icon="a" aria-hidden="true">
+                    <Eye className="w-4 h-4" />
+                  </span>
+                  <span className="t-icon" data-icon="b" aria-hidden="true">
+                    <EyeOff className="w-4 h-4" />
+                  </span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            className="w-full py-3 rounded-xl erth-btn-vibrant font-bold text-sm cursor-pointer"
+          >
+            {isAr ? 'دخول إلى الحساب' : 'Sign In'}
+          </button>
+
+          <div className="pt-2 border-t border-[#0877C9]/25 text-center text-xs text-[#3E5C7A] dark:text-[#AFC4D8]">
+            {isAr ? 'ليس لديك عضوية بعد؟' : "Don't have a membership yet?"}{' '}
+            <button
+              type="button"
+              onClick={() => {
+                setLoginModalOpen(false);
+                onNavigate('membership');
+              }}
+              className="font-bold text-[#D97400] dark:text-[#FF8A00] hover:underline cursor-pointer"
+            >
+              {isAr ? 'الانضمام إلى نادي إرث' : 'Join Erth Club'}
+            </button>
+          </div>
+        </form>
+      </MotionModal>
     </>
   );
 };

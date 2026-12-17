@@ -23,7 +23,7 @@ export const ErthLogo: React.FC<ErthLogoProps> = ({ size = 'md', className = '' 
           src={ERTH_LOGO_PATH}
           alt="شعار نادي إرث"
           referrerPolicy="no-referrer"
-          className="w-full h-full object-contain drop-shadow-[0_8px_20px_rgba(7,53,104,0.35)]"
+          className="w-full h-full object-contain drop-shadow-[0_8px_20px_rgba(1,32,65,0.45)]"
         />
       </div>
     );
@@ -63,18 +63,18 @@ export const AvatarIllustration: React.FC<AvatarIllustrationProps> = ({
   }[size];
 
   const bgGradients = [
-    'from-[#073568] to-[#03172e]',
-    'from-[#0b4585] to-[#041d3b]',
-    'from-[#073568] to-[#04182e]',
-    'from-[#0d4d94] to-[#051e3b]',
-    'from-[#083c75] to-[#03172b]',
+    'from-[#012B54] to-[#012041]',
+    'from-[#0877C9]/85 to-[#012041]',
+    'from-[#012B54] to-[#012041]',
+    'from-[#0877C9]/75 to-[#012B54]',
+    'from-[#012B54] to-[#012041]',
   ];
   const bg = bgGradients[variant % bgGradients.length];
 
   return (
     <div
       aria-label={name}
-      className={`relative shrink-0 ${dims} rounded-full overflow-hidden bg-gradient-to-b ${bg} border-2 border-[#F28C28]/90 shadow-[0_8px_22px_rgba(7,53,104,0.35),0_0_18px_rgba(242,140,40,0.35),inset_0_1px_4px_rgba(255,255,255,0.28)] flex items-center justify-center ${className}`}
+      className={`relative shrink-0 ${dims} rounded-full overflow-hidden bg-gradient-to-b ${bg} border-2 border-[#FF8A00]/90 shadow-[0_8px_22px_rgba(1,32,65,0.45),0_0_18px_rgba(255,138,0,0.35),inset_0_1px_4px_rgba(244,247,251,0.22)] flex items-center justify-center ${className}`}
     >
       <svg viewBox="0 0 80 80" className="w-full h-full" aria-hidden="true">
         <defs>
@@ -99,7 +99,7 @@ export const AvatarIllustration: React.FC<AvatarIllustrationProps> = ({
               <path
                 d="M22 34 Q40 28 58 34"
                 fill="none"
-                stroke="#f97316"
+                stroke="#FF8A00"
                 strokeWidth="1.2"
                 strokeDasharray="2 2"
                 opacity="0.65"
@@ -132,7 +132,7 @@ export const AvatarIllustration: React.FC<AvatarIllustrationProps> = ({
             <path
               d="M22 45 C22 24 30 18 40 18 C50 18 58 24 58 45"
               fill="none"
-              stroke="#38bdf8"
+              stroke="#0877C9"
               strokeWidth="1.2"
               opacity="0.55"
             />
